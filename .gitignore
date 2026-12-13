@@ -17,3 +17,18 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 .DS_Store
+# Common loose files from private application sessions
+*.rtf
+*.doc
+*.odt
+*.msg
+*.xlsx
+*.txt
+*.json
+!examples/search.json
+!examples/packet.json
+!examples/events.json
+*.html
+!assets/board.html
+!docs/index.html
+!docs/packet.html

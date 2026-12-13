@@ -1,0 +1,35 @@
+{
+  "fictional": true,
+  "key": "kite:17",
+  "company": "Kite Index",
+  "role": "Service Design Lead",
+  "url": "https://jobs.example.org/kite/17",
+  "checked": "2026-04-19",
+  "name": "Alex Example",
+  "contact": "alex@example.org",
+  "summary": "Service coordinator with experience designing a change to a pickup service, comparing pilot results and explaining the findings to a director.",
+  "positions": [
+    {
+      "title": "Service Coordinator",
+      "employer": "Paper Comet Library",
+      "dates": "",
+      "bullets": [
+        "Reviewed expired holds and proposed sending reminders one day before pickup deadlines.",
+        "Worked with the product manager on a two-branch pilot. Across those branches, the share of uncollected holds fell from 22% to 13% over comparable four-week periods.",
+        "Briefed the director on the pilot results. The team later expanded reminders to 12 branches."
+      ]
+    }
+  ],
+  "education": [],
+  "answers": [
+    {
+      "question": "Describe a service change you proposed.",
+      "answer": "At Paper Comet Library, I reviewed holds that had expired before customers collected them. I proposed a reminder one day before the pickup deadline. I worked with the product manager on a two-branch pilot. The product manager approved the launch."
+    },
+    {
+      "question": "How did you assess and communicate the outcome?",
+      "answer": "At the two pilot branches, 44 of 200 holds went uncollected in the four weeks before the pilot, compared with 26 of 200 during it. That was a drop of nine percentage points. I briefed our director on the results. The team later expanded reminders to 12 branches."
+    }
+  ],
+  "interview": "Kite Index wants to know whether the reminders worked. How would you explain the nine-point drop to a sponsor, and what else would you need to measure before drawing conclusions about all 12 branches?"
+}

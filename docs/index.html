@@ -18,6 +18,10 @@ header{padding:21px 0;border-bottom:1px solid #d4d6d6}
 nav{font-size:13px;color:var(--gray);gap:20px}
 a{color:var(--blue);text-underline-offset:4px}
 nav a{text-decoration:none;font-weight:650}
+nav{flex-wrap:wrap}
+#start{font-size:14px;max-width:70ch;padding:12px 0 24px}
+#start summary{display:list-item;cursor:pointer;font-weight:650;color:var(--blue)}
+#start p{margin:12px 0}
 nav a:hover{text-decoration:underline}
 #demo{color:#794710;background:#f7eacb;border-radius:5px;padding:4px 9px;font-size:12px;font-weight:700}
 #review{display:grid;grid-template-columns:1.52fr 1fr;gap:3.5%;margin:38px 0 48px;align-items:start}
@@ -183,6 +187,21 @@ const date = day => new Date(day+'T00:00:00Z').toLocaleDateString('en-GB',
   {timeZone:'UTC',year:'numeric',month:'short',day:'numeric'})
 $('demo').hidden = !data.demo
 $('date').textContent = 'As of ' + date(as_of)
+if(data.demo){
+  const help = el('details')
+  help.id = 'start'
+  const sample = el('a','','See the sample CV and form answers ↗')
+  sample.href='https://alfiezgx-dev.github.io/job-search-skills/packet.html'
+  const guide=el('a','','Start with your own CV ↗')
+  guide.href='https://github.com/alfiezgx-dev/job-search-skills#use-with-an-agent'
+  help.append(el('summary','','How did a library coordinator make this shortlist?'),
+    el('p','','The candidate proposed a change to pickup reminders. Uncollected holds fell from 22% to 13% at two pilot branches. The team expanded reminders to 12 branches. The CV keeps the two figures separate and leaves out an unsupported estimate of hours saved.'),
+    sample,el('p','','This public example uses invented data. To analyse your own CV, attach it privately to an assistant with the job-search skill.'),guide)
+  $('review').after(help)
+  const open = el('a','','Sample CV ↗')
+  open.href=sample.href
+  $('date').after(open)
+}
 const colors = [['#dbe5ff','#214aba'],['#faebcd','#82541c'],['#d6eee9','#196257'],
                 ['#eae3fb','#6145a3'],['#f9dfd9','#9a4230']]
 function identity(r,i){
@@ -255,6 +274,13 @@ function receipt(r){
     const list = el('ul')
     for(const gap of r.gaps) list.append(el('li','',gap))
     section('Evidence gaps').append(list)
+  }
+  if(data.demo && r.key==='kite:17'){
+    const wrap = el('div','block')
+    const packet=el('a','','Preview the application packet ↗')
+    packet.href = 'https://alfiezgx-dev.github.io/job-search-skills/packet.html'
+    wrap.append(packet)
+    box.append(wrap)
   }
   if(!data.demo && r.url){
     try{

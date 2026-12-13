@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Alex Example · CV</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f6f1;color:#13243c;font:16px/1.53 system-ui,sans-serif;overflow-wrap:anywhere}
+main,.wrap{width:min(1120px,92%);margin:auto}
+.top{background:#13243c;color:white;padding:2rem 0}
+.wrap,.actions{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+h1,h2,h3,p,ul{margin:0}
+h1,.name{font:normal clamp(2.1rem,5vw,3rem)/1.12 Georgia,serif;letter-spacing:-.03em}
+h2{font-size:1.26rem;margin-bottom:.8rem}h3{font-size:1.03rem;line-height:1.42}
+.label,article h2{color:#08684f;font-size:.81rem;font-weight:750;letter-spacing:.11em;text-transform:uppercase}
+.top .label{color:#8debc7;margin-bottom:.55rem}.meta{font-size:.875rem;color:#d4deed;margin-top:.65rem}
+button,a{display:inline-block;font:600 .94rem/1.3 system-ui,sans-serif;cursor:pointer;border:0;
+border-radius:.5rem;text-decoration:none;padding:.75rem 1rem;background:#204edd;color:white}
+a{background:#b4f1d8;color:#13243c}button:hover,a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid #ee9946;outline-offset:3px}
+main{display:grid;grid-template-columns:1.45fr 1fr;gap:1.5rem;padding:1.8rem 0}
+article,.panel{background:white;border:1px solid #dcdedc;padding:clamp(1.2rem,3vw,2.4rem);border-radius:.7rem}
+article{border-top:5px solid #08684f}article h2{margin-top:1.6rem;border-top:1px solid #dcdedc;padding-top:1rem}
+article header p{color:#46556b}article header span{float:right}
+ul{padding-left:1.2rem}li{margin-top:.55rem}li::marker{color:#08684f}
+.job+.job,.answer+.answer{border-top:1px solid #dcdedc;margin-top:1.3rem;padding-top:1.3rem}
+aside,.left{display:grid;align-content:start;gap:1.5rem;min-width:0}
+.panel{padding:1.35rem}.practice{background:#e3f4ec;border-color:#c3dfcf}
+p,li{white-space:pre-line}.answer p,#update{margin:.65rem 0 1rem}
+.panel button{background:#edf1ff;color:#204edd}.panel [role=status]{font-size:.9rem;color:#08684f}
+label{display:flex;gap:.75rem;align-items:flex-start;cursor:pointer;margin-top:.75rem}
+input{flex:none;width:1.15rem;height:1.15rem;margin:.21rem 0 0;accent-color:#08684f}
+.note{font-size:.92rem;color:#46556b;margin-top:.8rem}
+@media(max-width:850px){main{grid-template-columns:1fr}.actions{justify-content:start;gap:.65rem}
+article header span{float:none;display:block}}
+@page{margin:17mm}
+@media print{
+.screen{display:none!important}
+body{background:white;color:black;font:11pt/1.42 Arial,sans-serif}
+main,.left,article{display:block;width:auto;padding:0;border:0;margin:0}
+article h2,article header,article h3{break-after:avoid}
+li,p{break-inside:avoid}
+.name{font-size:25pt}
+}
+</style></head>
+<body><header class="top screen"><div class="wrap"><div>
+<p class="label">Fictional example · Kite Index</p><h1>Service Design Lead</h1>
+<p class="meta">jobs.example.org · Demo dated 2026-04-19</p></div>
+<div class="actions"><button id="print">Print CV / Save PDF</button>
+<a href="https://alfiezgx-dev.github.io/job-search-skills/">View shortlist ↗</a></div>
+</div></header>
+<main><div class="left"><article aria-label="CV">
+<header><p class="name">Alex Example</p><p>alex@example.org</p></header>
+<h2>Profile</h2><p>Service coordinator with experience designing a change to a pickup service, comparing pilot results and explaining the findings to a director.</p><h2>Experience</h2><section class="job"><header><h3>Service Coordinator</h3>
+<p>Paper Comet Library <span></span></p></header><ul><li>Reviewed expired holds and proposed sending reminders one day before pickup deadlines.</li><li>Worked with the product manager on a two-branch pilot. Across those branches, the share of uncollected holds fell from 22% to 13% over comparable four-week periods.</li><li>Briefed the director on the pilot results. The team later expanded reminders to 12 branches.</li></ul></section>
+</article>
+<section class="screen practice panel"><h2>Practise for the interview</h2><p>Kite Index wants to know whether the reminders worked. How would you explain the nine-point drop to a sponsor, and what else would you need to measure before drawing conclusions about all 12 branches?</p></section>
+</div><aside class="screen">
+<section class="panel"><h2>Before you submit</h2>
+<label><input type="checkbox">Verify the live listing, location and job ID. Check for any previous application.</label>
+<label><input type="checkbox">Check every claim and date. Save the CV as PDF with browser headers and footers off. Keep this HTML private.</label>
+<label><input type="checkbox">Review the attachment, imported fields, work eligibility, authorship rules and consent choices.</label>
+<label><input type="checkbox">Make the final decision and submit the application yourself on the employer’s site.</label>
+<p class="note">Ticks stay on this page. Only the CV prints.</p></section>
+<section class="panel"><h2>Application answers</h2><section class="answer"><h3>Describe a service change you proposed.</h3><p id="a1">At Paper Comet Library, I reviewed holds that had expired before customers collected them. I proposed a reminder one day before the pickup deadline. I worked with the product manager on a two-branch pilot. The product manager approved the launch.</p>
+<button data-copy="a1" aria-label="Copy answer 1">Copy answer</button>
+<span role="status"></span></section><section class="answer"><h3>How did you assess and communicate the outcome?</h3><p id="a2">At the two pilot branches, 44 of 200 holds went uncollected in the four weeks before the pilot, compared with 26 of 200 during it. That was a drop of nine percentage points. I briefed our director on the results. The team later expanded reminders to 12 branches.</p>
+<button data-copy="a2" aria-label="Copy answer 2">Copy answer</button>
+<span role="status"></span></section></section>
+<section class="panel"><h2>Update your agent</h2>
+<p>Copy this note, replace the brackets and paste it into your chat. Keep receipts private. If the page timed out, check the outcome before retrying.</p>
+<p id="update">kite:17 · Kite Index · Service Design Lead · [date] · [prepared / sent / confirmed / uncertain] · [brief observation]</p>
+<button data-copy="update">Copy status template</button> <span role="status"></span></section>
+</aside></main><script>
+document.getElementById('print').addEventListener('click', () => window.print());
+for (const button of document.querySelectorAll('[data-copy]')) {
+  button.addEventListener('click', async () => {
+    const source = document.getElementById(button.dataset.copy);
+    const status = button.nextElementSibling;
+    try {
+      await navigator.clipboard.writeText(source.textContent);
+      status.textContent = 'Copied';
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(source);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      status.textContent = 'Text selected. Use Copy, Ctrl+C or ⌘C.';
+    }
+  });
+}
+</script></body></html>

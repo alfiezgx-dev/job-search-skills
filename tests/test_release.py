@@ -1,0 +1,46 @@
+"""Protect the published demo and catch broken first-run instructions."""
+from pathlib import Path
+import json
+import re
+import unittest
+from urllib.parse import urlsplit
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class ReleaseTests(unittest.TestCase):
+    def test_docs_links(self):
+        for path in [*ROOT.glob('*.md'), *ROOT.glob('docs/*.md'), *ROOT.glob('skills/**/*.md'),
+                     *ROOT.glob('examples/*.md')]:
+            for link in re.findall(r'\]\(([^)]+)\)', path.read_text(encoding="utf-8")):
+                if link.startswith('https://'):
+                    continue
+                target, _, anchor = link.partition('#')
+                dest = (path.parent / target).resolve() if target else path
+                self.assertTrue(dest.is_relative_to(ROOT) and dest.is_file(), (path, link))
+                if anchor:
+                    text = dest.read_text(encoding="utf-8")
+                    headings = [h.lower().replace(" ", "-") for h in re.findall(r'^#+ (.+)$', text, re.M)]
+                    self.assertIn(anchor, headings)
+
+    def test_public_files_are_known(self):
+        """Keep real searches, exported receipts and private documents out of Pages."""
+        names = {p.relative_to(ROOT / 'docs').as_posix()
+                 for p in (ROOT / 'docs').rglob('*') if p.is_file()}
+        self.assertEqual(names, {'.nojekyll', 'index.html', 'ledger.md', 'packet.html', 'shortlist.md'})
+
+    def test_fixture_domains(self):
+        path = ROOT / 'examples'
+        search = json.loads((path / 'search.json').read_text(encoding='utf-8'))
+        packet = json.loads((path / 'packet.json').read_text(encoding='utf-8'))
+        self.assertIs(packet["fictional"], True)
+        for record in [*search['jobs'], packet]:
+            self.assertIn(urlsplit(record['url']).hostname, {'jobs.example.org', 'example.org'})
+        self.assertTrue(packet["contact"].endswith('@example.org'))
+
+    def test_demo_has_no_contact_links_or_mailbox_addresses(self):
+        for path in (ROOT / 'docs').glob('*.html'):
+            html = path.read_text(encoding="utf-8")
+            self.assertNotIn('mailto:', html.lower())
+            for domain in re.findall(r'[\w.+-]+@([\w.-]+\.[a-zA-Z]{2,})', html):
+                self.assertEqual(domain, 'example.org')

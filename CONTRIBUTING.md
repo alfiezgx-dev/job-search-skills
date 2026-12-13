@@ -8,3 +8,15 @@ The best contribution is a tricky, **fictional** job search decision with a clea
 - To change the public example, edit only the synthetic fixtures or board template. Rebuild with `python3 hunt.py demo --out docs/index.html --replace`. Never write a personal board into `docs/`.
 - Run `python3 -m unittest discover -s tests -v` from the project root. Keep documentation links relative, except links to hosted examples and external tools.
 - For vulnerability reports avoid public personal details and use GitHub private reporting if available. A public issue can describe a general concern without disclosing sensitive content.
+
+## Regenerate the fictional packet
+
+Generate a new preview from the fictional fixture in a temporary directory. Review the content before replacing the public example.
+
+```sh
+folder="$(mktemp -d)"
+python3 skills/job-search/scripts/packet.py examples/packet.json --out "$folder/packet.html"
+diff -u docs/packet.html "$folder/packet.html"
+```
+
+The tests check the names of public files, reserved example domains, regenerated output and documentation links. They cannot detect every piece of personal information. Review the entire diff and all images before committing.

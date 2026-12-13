@@ -1,0 +1,4 @@
+interface:
+  display_name: "Job Search"
+  short_description: "Go from a CV to a shortlist, application kit and tracker"
+  default_prompt: "Use $job-search with my attached CV. Explain my strengths, find credible openings, prepare my first application and track next steps."

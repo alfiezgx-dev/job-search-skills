@@ -1,0 +1,123 @@
+# Job Search, with Receipts
+
+[**Explore the shortlist**](https://alfiezgx-dev.github.io/job-search-skills/) · [**Preview an application**](https://alfiezgx-dev.github.io/job-search-skills/packet.html) · [简体中文](README.zh-CN.md) · [Get started](#use-with-an-agent)
+
+[![Offline tests](https://github.com/alfiezgx-dev/job-search-skills/actions/workflows/test.yml/badge.svg)](https://github.com/alfiezgx-dev/job-search-skills/actions/workflows/test.yml) [![MIT](https://img.shields.io/badge/license-MIT-186450)](LICENSE) ![Python](https://img.shields.io/badge/Python-3.10%2B-2450c7)
+
+**Attach one CV to your AI assistant. Get a clear account of your strengths, a shortlist you can challenge and a tailored application you can print.**
+
+You can start without a target title. The assistant looks for decisions you've made, finds teams facing similar problems and tells you what a recruiter might question. You choose where to apply and submit on the employer's site. Bring back a short status note to update your tracker.
+
+> **Five jobs match every skill on paper. Only one belongs on the shortlist.**
+> One closed. One is in an excluded industry. One needs a sponsorship check. You already applied to another. Meanwhile, the role at 75% is missing only a preference.
+
+[![Interactive job review showing five full matches and why a 75 percent match still qualifies](assets/preview.jpg)](https://alfiezgx-dev.github.io/job-search-skills/)
+
+Try **Mossline** to see a full match put on hold. Select **Lumen Desk** to find the missing qualification. Then open the [Kite Index packet](https://alfiezgx-dev.github.io/job-search-skills/packet.html) and try print preview. Only the CV prints. Every example is fictional.
+
+## Use with an agent
+
+**Start here.** Install [job-search](skills/job-search/SKILL.md) with the [Skills CLI](https://github.com/vercel-labs/skills) from a trusted project folder. Review the files first. The CLI currently requires Node.js 22.20+. Choose your agent when prompted.
+
+```sh
+npx skills add alfiezgx-dev/job-search-skills --skill job-search
+```
+
+Attach a redacted CV **in your private assistant**, never on GitHub. Give it this prompt.
+
+> Use job-search with my attached CV. Show what I do unusually well and why. Find up to three live roles where I could defend my experience in an interview. Prepare the strongest application, give me the official link and start a tracker. Keep my information private. I will submit it myself.
+
+Location and hard exclusions help if you know them. The assistant can start with just a CV and flag unresolved details. With web access it can check official listings. Offline it works from supplied descriptions and labels live availability unknown. It never needs a mailbox password or access to a hiring account.
+
+**No CLI?** Read the [main instructions](skills/job-search/SKILL.md), [review rules](skills/job-search/references/review.md) and [packet guide](skills/job-search/references/application.md). Share them in a private assistant that can read attachments and ask for the results in chat. File creation and browsing depend on the host. The public website runs a fictional example only.
+
+## From first draft to interview
+
+| Your input | What you get |
+| --- | --- |
+| An attachment or a project story | Positioning, evidence-backed strengths, rewritten bullets, one weakness and an adjacent role family |
+| Optional location, hard constraints and preferences | Employer links with check dates, priority, strongest evidence, recruiter objection and one next action per role |
+| A viable listing | A role-specific CV, copyable answers where permitted, a printable view and an interview question |
+| A short observation such as “the form timed out” | An updated history, duplicate protection and a concrete check before any retry |
+
+**The candidate controls submission.** Open the official listing, review the attachment and imported fields, complete the form and submit yourself. Personal declarations and questions requiring independent authorship stay with you. The software never submits a form. A click is insufficient proof of delivery.
+
+## Pick the part you need
+
+The main skill works on its own. For specialised steps, run `npx skills add alfiezgx-dev/job-search-skills` and select any of the following with your preferred client, such as Codex or Claude Code.
+
+| Skill | Useful when | Example request |
+| --- | --- | --- |
+| [resume-evidence](skills/resume-evidence/SKILL.md) | Your title hides your contribution | “I proposed it, someone else approved it and the team scaled it. Write two defensible bullets.” |
+| [shortlist-jobs](skills/shortlist-jobs/SKILL.md) | You want to change sectors | “Find a different team solving the same problem. Show one job to skip even though it matches.” |
+| [track-applications](skills/track-applications/SKILL.md) | You have drafts, duplicate receipts or interviews | “One portal receipt, two emails and a timeout across two jobs. What actually got through?” |
+
+Claim IDs link a fact to its source. Job keys connect a listing to its application history. See the [worked example](examples/story.md) and [sample records](examples/search.json).
+
+## Try it offline
+
+Python 3.10+ and Git are enough. No package install, account or API key.
+
+```sh
+git clone https://github.com/alfiezgx-dev/job-search-skills.git
+cd job-search-skills
+python3 hunt.py demo
+```
+
+Open `out/demo.html`. On Windows, use `py -3` in place of `python3`. Run again with `--replace` to overwrite a generated board.
+
+```text
+shortlist=2  verify=2  skip=2  tracked=1
+```
+
+Eight inputs become seven distinct roles. The demo runs real scoring and builds a temporary SQLite history from six fictional events. A portal receipt plus an email receipt count once. You can [follow the example](examples/story.md) from the original notes to the CV and change a single condition to see the result move.
+
+To generate the printable example too, run the following command and open `out/packet.html`.
+
+```sh
+python3 skills/job-search/scripts/packet.py examples/packet.json --out out/packet.html
+```
+
+## Bring your own search
+
+The assistant does the interpretation and can prepare the structured data. The optional Python commands below are for people who want to inspect or rerun each step. The bundled reader accepts UTF-8 TXT, Markdown and DOCX body text. Text PDFs require local `pdftotext` or `pypdf`. Scans need OCR. The reader returns unredacted, numbered source lines.
+
+```sh
+python3 skills/job-search/scripts/intake.py ~/job-hunt/cv.docx --out ~/job-hunt/lines.txt
+```
+
+
+1. Ask the assistant to extract evidence and create a private JSON file matching [the screening format](docs/shortlist.md). Confirm the roles, the evidence linked to each requirement, and the hard constraints. Keep the file outside this checkout.
+2. Build the board. Review the strongest fit, the biggest gap and each reason to hold back.
+3. Record a job with a stable key and a dated observation. Rebuild to avoid putting tracked roles back on the shortlist.
+
+```sh
+# Replace these example paths, key and role with your own. The first command needs your JSON file.
+python3 hunt.py board ~/job-hunt/search.json --out ~/job-hunt/board.html
+
+python3 skills/track-applications/scripts/ledger.py --db ~/job-hunt/jobs.db \
+  add kite:17 prepared --company "Kite Index" --role "Service Design Lead" --material cv-v1
+
+python3 hunt.py board ~/job-hunt/search.json --db ~/job-hunt/jobs.db \
+  --out ~/job-hunt/board.html --replace
+```
+
+[Screening reference](docs/shortlist.md) · [Ledger commands and proof labels](docs/ledger.md) · [Candidate checklist](skills/track-applications/references/submission.md)
+
+## What a score means
+
+Coverage is the share of requirement weight supported by a sourced, verified claim. Give three points to the core outcome and one to a preference. If you can prove only the first, coverage is 75%. Each requirement counts once. An unresolved must-have still requires a check.
+
+A candidate's own account can be a source. The tool validates the supplied structure, not the underlying facts. It cannot infer that a CV claim proves a responsibility. A person or agent must make that connection. Coverage says nothing about the probability of an interview.
+
+**Privacy.** The Python tools make no network calls. Opening an external link visits its website. An external AI assistant has its own data handling policies. Your local database and HTML report are unencrypted. Anyone with the report can read the embedded data. Keep personal input, outputs and real receipts outside Git and out of public issues. Never write your own board into `docs/`.
+
+## Help improve the decisions
+
+```sh
+python3 -m unittest discover -s tests -v
+```
+
+If the tool caught a misleading match, [share a fictional version of the case](https://github.com/alfiezgx-dev/job-search-skills/issues/new?template=example.md). A clear counterexample makes a great regression test. Star the repository if you want to find it again.
+
+[Contributing](CONTRIBUTING.md) · [MIT license](LICENSE)
