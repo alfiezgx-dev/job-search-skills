@@ -1,0 +1,19 @@
+# Local job hunts, generated reports and private attachments
+private/
+.private/
+out/
+*.db
+*.db-*
+*.sqlite*
+*.pdf
+*.docx
+*.eml
+*.csv
+.env
+.env.*
+# Local tool state
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
