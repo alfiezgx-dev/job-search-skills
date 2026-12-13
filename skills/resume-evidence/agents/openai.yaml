@@ -1,0 +1,4 @@
+interface:
+  display_name: "Resume Evidence"
+  short_description: "Turn career stories into defensible CV claims"
+  default_prompt: "Use $resume-evidence to find my strongest transferable skills and draft CV bullets I can defend."

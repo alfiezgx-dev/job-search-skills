@@ -1,0 +1,4 @@
+interface:
+  display_name: "Shortlist Jobs"
+  short_description: "Check real openings against evidence and constraints"
+  default_prompt: "Use $shortlist-jobs to verify roles, show evidence and gaps, and pick a shortlist without submitting."

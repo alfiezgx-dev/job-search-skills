@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Job Search, with Receipts</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#13243c;--blue:#204edd;--jade:#08684f;--gray:#566478;--line:#dce0e4;--paper:#f7f6f1}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.45 system-ui,sans-serif;overflow-wrap:anywhere}
+main,header{width:min(1176px,92%);margin:auto}
+header,.flex,.brand,nav,.pill,#filters,summary{display:flex;align-items:center;gap:10px}
+header,.flex{justify-content:space-between}
+header{padding:21px 0;border-bottom:1px solid #d4d6d6}
+.brand{font-size:19px;font-weight:720;letter-spacing:-.7px}
+.brand svg{width:34px}
+nav{font-size:13px;color:var(--gray);gap:20px}
+a{color:var(--blue);text-underline-offset:4px}
+nav a{text-decoration:none;font-weight:650}
+nav a:hover{text-decoration:underline}
+#demo{color:#794710;background:#f7eacb;border-radius:5px;padding:4px 9px;font-size:12px;font-weight:700}
+#review{display:grid;grid-template-columns:1.52fr 1fr;gap:3.5%;margin:38px 0 48px;align-items:start}
+h1,h2,h3,p{margin:0}
+h1,h2{font:normal 46px/1.1 Georgia,serif;letter-spacing:-1.7px}
+h2{font-size:36px}
+button,input{font:inherit;color:inherit}
+button,summary{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+label{position:relative;display:flex;align-items:center}
+label svg{position:absolute;left:13px;width:17px;color:var(--gray);pointer-events:none}
+input{padding:10px 12px 10px 39px;width:240px;border-radius:9px;border:1px solid #cfd4dc;background:#fff;font-size:14px}
+input::placeholder{color:#646f7f}
+#filters{gap:6px;flex-wrap:wrap;margin:23px 0 19px}
+#filters button{font-size:14px;font-weight:600;padding:7px 13px;border-radius:24px;border:1px solid var(--line);background:#fff}
+#filters span{margin-left:7px;font-weight:450;opacity:.83}
+#filters button:hover{border-color:var(--blue)}
+#filters [aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:white}
+.box{border-radius:14px;border:1px solid var(--line);background:white;overflow:hidden}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 23% 19% 12px;align-items:center;gap:10px;padding:15px 19px}
+.head,.micro{font:600 11px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:1.35px;color:var(--gray)}
+.head{padding-block:12px;background:#fcfcfb}
+.row{width:100%;background:#fff;text-align:left;border:none;border-top:1px solid #e7e9eb}
+.row:hover{background:#f6f8fe}
+.row[aria-pressed=true]{box-shadow:inset 4px 0 var(--blue);background:#eef3ff}
+.row:focus-visible{outline-offset:-4px}
+.identity{display:flex;align-items:center;gap:13px;font-weight:670;line-height:1.35;letter-spacing:-.24px}
+.mark{display:grid;place-items:center;flex:none;width:39px;height:39px;border-radius:10px;font-size:14px;letter-spacing:-.5px}
+small,.note{display:block;font-size:13px;color:var(--gray);font-weight:450;letter-spacing:0;margin-top:3px}
+.note{margin:13px 3px 0;max-width:65ch}
+.score{display:flex;align-items:center;gap:9px;font-size:13px;font-variant-numeric:tabular-nums;font-weight:630}
+.bar{width:51%;height:6px;border-radius:6px;background:#e4e8f1}
+.bar span{display:block;background:#466ced;border-radius:6px;height:100%}
+.pill{width:fit-content;gap:5px;font-weight:650;font-size:12px;border-radius:6px;padding:4px 9px;white-space:nowrap}
+.shortlist,.confirmed,.interview,.offer,.verified{color:var(--jade);background:#dff5eb}
+.verify,.prepared,.uncertain,.inferred,.unverified{color:#845009;background:#fff0d3}
+.skip,.rejected,.withdrawn{color:#536071;background:#eef0f3}
+.tracked,.sent{color:#264ab6;background:#e6edff}
+.arrow{width:9px;height:9px;border:solid #a7afbc;border-width:2px 2px 0 0;transform:rotate(45deg)}
+[aria-pressed=true] .arrow{border-color:var(--blue)}
+#receipt{border-top:6px solid var(--ink);border-radius:5px;filter:drop-shadow(0 5px 9px #18233712);scroll-margin-top:22px}
+.paper{position:relative;background:#fff;min-height:265px;padding:25px 28px 30px}
+.paper:after{position:absolute;content:'';left:0;right:0;bottom:-8px;height:9px;background:linear-gradient(135deg,#fff 50%,transparent 51%) 0 0/16px 100%,linear-gradient(-135deg,#fff 50%,transparent 51%) 0 0/16px 100%}
+.paper .micro{color:var(--blue);font-size:12px;letter-spacing:1.6px}
+.barcode{width:79px;height:20px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 5px,transparent 5px 7px,var(--ink) 7px 11px,transparent 11px 13px,var(--ink) 13px 14px,transparent 14px 17px)}
+.block{margin-top:21px;padding-top:19px;border-top:1px dashed #bcc4ce}
+.company{font-size:14px;color:var(--gray);font-weight:550;margin-bottom:4px}
+.paper h2{font:700 24px/1.2 system-ui,sans-serif;letter-spacing:-.9px}
+.stamp{flex:none;transform:rotate(-7deg);border:3px double currentColor;border-radius:5px;font:700 13px/1.4 ui-monospace,monospace;letter-spacing:1px;text-transform:uppercase;background:white;padding:5px 8px}
+.paper h3{font-size:15px;letter-spacing:-.2px;margin-bottom:9px}
+.paper p,.paper li,summary{font-size:14px;line-height:1.55}
+.paper .block+p{margin-top:13px;color:#435064}
+.paper p+p{margin-top:6px}
+ul{margin:0;padding-left:18px}
+li::marker{color:#bd7d19}
+summary{align-items:baseline;list-style:none;gap:9px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';color:var(--blue);margin-left:auto;font-size:16px}
+[open] summary:after{content:'−'}
+summary:hover{color:var(--blue)}
+.id{font:600 12px/1.5 ui-monospace,monospace;padding:2px 6px;background:#edf2ff;color:#254db5;border-radius:4px;flex-shrink:0;max-width:30%}
+details+details{margin-top:14px}
+.source{margin-top:7px;display:flex;align-items:baseline;gap:8px}
+.source .pill{font-size:11px;padding:2px 6px}
+.back{display:none}
+.empty{padding:32px 18px;text-align:center;color:var(--gray)}
+#applications{border-top:1px solid #d4d6d6;padding:32px 0 50px}
+#summary{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.entry{grid-template-columns:minmax(0,1fr) 25% 25%;border-top:1px solid var(--line);font-size:14px}
+.entry:first-child{border-top:none}
+.late,.late small{color:#993c20}
+@media(max-width:1120px){
+ #review{gap:2%;grid-template-columns:1.5fr 1fr}
+ .grid{padding:13px;gap:6px}
+ .paper{padding:21px}
+ #filters button{padding:7px 10px}
+ .identity{gap:9px}
+ .score{gap:6px}
+}
+@media(max-width:950px){
+ main,header{width:min(700px,92%)}
+ #review{display:block;margin-top:24px}
+ #receipt{margin-top:28px}
+ .back{display:inline-block;margin-top:20px}
+ nav{gap:10px}
+ header{flex-wrap:wrap}
+}
+@media(max-width:600px){
+ header{padding:15px 0;gap:14px}
+ nav,.top label,input{width:100%}
+ nav a{margin-left:auto}
+ .top{display:block}
+ h1,h2{font-size:36px;margin-bottom:16px}
+ input{font-size:16px}
+ #filters{margin:14px 0;gap:5px}
+ #filters button{font-size:12px;padding:6px 9px}
+ #filters span{margin-left:4px}
+ .grid{grid-template-columns:minmax(0,1fr) 52px 83px;padding:14px 10px}
+ .head{font-size:10px;letter-spacing:0}
+ .mark,.bar,.arrow{display:none}
+ .pill{padding:4px 6px;font-size:11px}
+ .identity{font-size:14px}
+ .paper h2{margin:0;font-size:21px}
+ .stamp{font-size:11px}
+ .entry{grid-template-columns:minmax(0,1fr) 86px 80px;font-size:13px}
+}
+@media(max-width:395px){
+ nav{font-size:12px;gap:6px}
+ #demo{padding:4px 6px}
+ .paper .block.flex{align-items:start;flex-direction:column-reverse;gap:14px}
+ .stamp{transform:rotate(-3deg)}
+ .entry{grid-template-columns:minmax(0,1fr) 86px}
+ .entry>span:last-child{display:flex;align-items:baseline;gap:8px;grid-column:1/-1}
+}
+@media(prefers-reduced-motion:no-preference){button{transition:background-color .16s ease}}
+</style>
+<header>
+ <div class="brand">
+  <svg aria-hidden="true" viewBox="0 0 36 40" fill="none"><path d="M3 2h30v36l-5-3-5 3-5-3-5 3-5-3-5 3Z" fill="#204edd" stroke="#204edd" stroke-width="2" stroke-linejoin="round"/><path d="M10 10h16m-16 5h9m-8 9 5 4 9-9" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  Job Search, with Receipts
+ </div>
+ <nav><span hidden id="demo">Demo data</span><span id="date"></span><a href="#applications">Applications ↓</a></nav>
+</header>
+<main>
+ <section id="review" aria-label="Role review">
+  <div>
+   <div class="flex top">
+    <h1>Role review</h1>
+    <label>
+     <svg aria-hidden="true" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.8" fill="none"><circle cx="8.5" cy="8.5" r="6"/><path d="m13 13 5 5"/></svg>
+     <input type="search" id="search" aria-label="Search company or role" placeholder="Search company or role" autocomplete="off">
+    </label>
+   </div>
+   <div id="filters" role="group" aria-label="Filter by decision"></div>
+   <div class="box">
+    <div class="grid head"><span>Role &amp; company</span><span>Coverage</span><span>Decision</span></div>
+    <div id="roles"></div>
+   </div>
+   <p class="note">Coverage is the weighted share of job requirements backed by verified evidence.</p>
+  </div>
+  <aside id="receipt" tabindex="-1" aria-label="Decision receipt" aria-live="polite"></aside>
+ </section>
+ <section id="applications">
+  <div class="flex"><h2>Applications</h2><a href="#review">Role review ↑</a></div>
+  <div id="summary"></div>
+  <div id="ledger" class="box"></div>
+ </section>
+</main>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+'use strict'
+const $ = id => document.getElementById(id)
+const data = JSON.parse($('data').textContent)
+const {rows, ledger, evidence, as_of} = data
+const el = (tag, cls='', text='') => {
+  const node = document.createElement(tag)
+  node.className = cls
+  node.textContent = text
+  return node
+}
+const title = str => str[0].toUpperCase() + str.slice(1)
+const date = day => new Date(day+'T00:00:00Z').toLocaleDateString('en-GB',
+  {timeZone:'UTC',year:'numeric',month:'short',day:'numeric'})
+$('demo').hidden = !data.demo
+$('date').textContent = 'As of ' + date(as_of)
+const colors = [['#dbe5ff','#214aba'],['#faebcd','#82541c'],['#d6eee9','#196257'],
+                ['#eae3fb','#6145a3'],['#f9dfd9','#9a4230']]
+function identity(r,i){
+  const wrap = el('span','identity')
+  if(i !== undefined){
+    const initials = r.company.trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase()
+    const mark = el('span','mark',initials)
+    mark.setAttribute('aria-hidden','true')
+    const [background,color] = colors[i%colors.length]
+    Object.assign(mark.style,{background,color})
+    wrap.append(mark)
+  }
+  const role = el('span','',r.role)
+  role.append(el('small','',r.company))
+  wrap.append(role)
+  return wrap
+}
+const icons = {shortlist:'✓',verify:'?',skip:'−',tracked:'↗'}
+let filter='all', selected
+for(const key of ['all',...Object.keys(icons)]){
+  const count = rows.filter(r=>key==='all'||r.verdict===key).length
+  const btn = el('button','',title(key))
+  btn.append(el('span','',count))
+  btn.dataset.value = key
+  btn.onclick = ()=>{ filter=key; render() }
+  $('filters').append(btn)
+}
+function receipt(r){
+  const box = el('div','paper')
+  $('receipt').replaceChildren(box)
+  const head = el('div','flex micro','Decision receipt')
+  head.append(el('span','barcode'))
+  box.append(head)
+  if(!r){
+    box.append(el('p','block','Select a role to see the decision and its evidence.'))
+    return
+  }
+  const section = name => {
+    const div = el('div','block')
+    div.append(el('h3','',name))
+    box.append(div)
+    return div
+  }
+  const line = el('div','flex block')
+  const job = el('div')
+  job.append(el('div','company',r.company),el('h2','',r.role))
+  line.append(job,el('span','stamp '+r.verdict,title(r.verdict)))
+  box.append(line)
+  for(const reason of r.reasons) box.append(el('p','',reason))
+  const record = ledger.find(a=>a.key===r.key)
+  if(record){
+    const label = 'Application stage · '+title(record.stage)
+    box.append(el('p','',label+(record.due?' · Follow-up '+date(record.due):'')))
+  }
+  const matches = section('Matched evidence · '+r.matched.length)
+  if(!r.matched.length) matches.append(el('p','','No linked evidence.'))
+  for(const id of r.matched){
+    const item = evidence.find(e=>e.id===id)
+    const details = el('details')
+    const summary = el('summary')
+    summary.append(el('span','id',id),el('span','',item?.claim||'Evidence unavailable'))
+    const source = el('small','source')
+    if(item) source.append(el('span','pill '+item.status,title(item.status)))
+    source.append(el('span','',item?.source||'Missing source'))
+    details.open = id===r.matched[0]
+    details.append(summary,source)
+    matches.append(details)
+  }
+  if(r.gaps.length){
+    const list = el('ul')
+    for(const gap of r.gaps) list.append(el('li','',gap))
+    section('Evidence gaps').append(list)
+  }
+  if(!data.demo && r.url){
+    try{
+      const url = new URL(r.url)
+      if(url.protocol==='https:' && !url.username && !url.password){
+        const link = el('a','','View posting ↗')
+        link.href = url.href
+        link.target = '_blank'
+        link.rel = 'noopener noreferrer'
+        const wrap = el('div','block')
+        wrap.append(link)
+        box.append(wrap)
+      }
+    }catch{}
+  }
+  const back = el('a','back','↑ Back to roles')
+  back.href='#review'
+  box.append(back)
+}
+function render(){
+  for(const b of $('filters').children) b.setAttribute('aria-pressed',b.dataset.value===filter)
+  const query = $('search').value.trim().toLowerCase()
+  const shown = rows.filter(r=>(filter==='all'||r.verdict===filter) &&
+    (r.company+' '+r.role).toLowerCase().includes(query))
+  if(!shown.includes(selected)) selected=shown[0]
+  const list = $('roles')
+  list.replaceChildren()
+  for(const r of shown){
+    const btn = el('button','grid row')
+    btn.setAttribute('aria-pressed',r===selected)
+    btn.setAttribute('aria-controls','receipt')
+    const coverage = r.coverage==null?'Coverage unavailable':r.coverage+'% coverage'
+    btn.setAttribute('aria-label',[r.role,r.company,coverage,title(r.verdict)].join(', '))
+    const score = el('span','score')
+    const bar = el('span','bar')
+    const ink = el('span')
+    ink.style.width = Math.max(0,Math.min(100,r.coverage))+'%'
+    bar.append(ink)
+    score.append(bar,r.coverage==null?'—':r.coverage+'%')
+    const pill=el('span','pill '+r.verdict,title(r.verdict))
+    pill.prepend(el('span','',icons[r.verdict]))
+    btn.append(identity(r,rows.indexOf(r)),score,pill,el('span','arrow'))
+    btn.onclick = ()=>{
+      selected=r
+      for(const b of list.children) b.setAttribute('aria-pressed',b===btn)
+      receipt(r)
+      if(matchMedia('(max-width:950px)').matches || $('receipt').getBoundingClientRect().top < -20){
+        $('receipt').focus({preventScroll:true})
+        $('receipt').scrollIntoView()
+      }
+    }
+    list.append(btn)
+  }
+  if(!shown.length) list.append(el('div','empty','No roles match this view.'))
+  receipt(selected)
+}
+$('search').oninput=render
+render()
+for(const stage of new Set(ledger.map(r=>r.stage))){
+  const count = ledger.filter(r=>r.stage===stage).length
+  $('summary').append(el('span','pill '+stage,title(stage)+' '+count))
+}
+if(!ledger.length) $('ledger').append(el('p','empty','No applications recorded.'))
+for(const r of [...ledger].sort((a,b)=>(a.due||'z').localeCompare(b.due||'z'))){
+  const line = el('div','grid entry')
+  const late = r.due && r.due<as_of
+  const follow = el('span',late?'late':'',r.due?date(r.due):'—')
+  follow.append(el('small','',!r.due?'No follow-up':late?'Follow-up overdue':r.due===as_of?'Follow-up today':'Follow-up due'))
+  line.append(identity(r),el('span','pill '+r.stage,title(r.stage)),follow)
+  $('ledger').append(line)
+}
+</script>
+</html>

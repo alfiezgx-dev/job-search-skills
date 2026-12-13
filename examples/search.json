@@ -1,0 +1,316 @@
+{
+  "evidence": [
+    {
+      "id": "E1",
+      "claim": "As service coordinator, reviewed expired holds and proposed sending reminders one day before expiry in a two-branch pilot.",
+      "source": "Candidate account, pilot proposal",
+      "status": "verified"
+    },
+    {
+      "id": "E2",
+      "claim": "Worked with the product manager on the pilot and briefed the director on results.",
+      "source": "Candidate account, collaboration and briefing",
+      "status": "verified"
+    },
+    {
+      "id": "E3",
+      "claim": "At the two pilot branches, the share of holds expiring uncollected fell from 22% to 13% across two four-week periods.",
+      "source": "Pilot log, both rows, 44/200 and 26/200",
+      "status": "verified"
+    },
+    {
+      "id": "E4",
+      "claim": "The team later expanded the reminders to 12 branches.",
+      "source": "Candidate account, rollout",
+      "status": "verified"
+    },
+    {
+      "id": "E5",
+      "claim": "The team saved 500 hours.",
+      "source": "Candidate's tentative estimate, calculation unknown",
+      "status": "unverified"
+    },
+    {
+      "id": "E6",
+      "claim": "Experience relevant to customer retention experiments.",
+      "source": "Interpretation of E1 and E3",
+      "status": "inferred"
+    },
+    {
+      "id": "E7",
+      "claim": "The product manager approved the change.",
+      "source": "Candidate account, approval",
+      "status": "verified"
+    }
+  ],
+  "jobs": [
+    {
+      "key": "kite:17",
+      "company": "Kite Index",
+      "role": "Service Design Lead",
+      "url": "https://jobs.example.org/kite/17",
+      "checked": "2026-04-19",
+      "open": true,
+      "gates": {
+        "location": "pass",
+        "sponsorship": "pass"
+      },
+      "requirements": [
+        {
+          "need": "Design a service intervention",
+          "evidence": [
+            "E1"
+          ],
+          "weight": 3,
+          "must": true
+        },
+        {
+          "need": "Explain outcomes to a sponsor",
+          "evidence": [
+            "E2"
+          ],
+          "weight": 1,
+          "must": true
+        },
+        {
+          "need": "Compare before and after service metrics",
+          "evidence": [
+            "E3"
+          ],
+          "weight": 2,
+          "must": true
+        }
+      ]
+    },
+    {
+      "key": "lumen:8",
+      "company": "Lumen Desk",
+      "role": "Workflow Strategist",
+      "url": "https://jobs.example.org/lumen/8",
+      "checked": "2026-04-19",
+      "open": true,
+      "gates": {
+        "location": "pass",
+        "sponsorship": "pass"
+      },
+      "requirements": [
+        {
+          "need": "Collaborate with product on a pilot",
+          "evidence": [
+            "E1",
+            "E2"
+          ],
+          "weight": 2,
+          "must": true
+        },
+        {
+          "need": "Explain outcomes to a sponsor",
+          "evidence": [
+            "E2"
+          ],
+          "weight": 1,
+          "must": true
+        },
+        {
+          "need": "Run enterprise workshops",
+          "evidence": [],
+          "weight": 1,
+          "must": false
+        }
+      ]
+    },
+    {
+      "key": "moss:3",
+      "company": "Mossline",
+      "role": "Adoption Manager",
+      "url": "https://jobs.example.org/moss/3",
+      "checked": "2026-04-19",
+      "open": true,
+      "gates": {
+        "location": "pass",
+        "sponsorship": "unknown"
+      },
+      "requirements": [
+        {
+          "need": "Design a service intervention",
+          "evidence": [
+            "E1"
+          ],
+          "weight": 3,
+          "must": true
+        },
+        {
+          "need": "Explain outcomes to a sponsor",
+          "evidence": [
+            "E2"
+          ],
+          "weight": 1,
+          "must": true
+        }
+      ]
+    },
+    {
+      "key": "hatch:6",
+      "company": "Hatch Studio",
+      "role": "Impact Analyst",
+      "url": "https://jobs.example.org/hatch/6",
+      "checked": "2026-04-19",
+      "open": true,
+      "gates": {
+        "location": "pass",
+        "sponsorship": "pass"
+      },
+      "requirements": [
+        {
+          "need": "Compare before and after service metrics",
+          "evidence": [
+            "E3"
+          ],
+          "weight": 2,
+          "must": true
+        },
+        {
+          "need": "Quantify labour savings",
+          "evidence": [
+            "E5"
+          ],
+          "weight": 2,
+          "must": true
+        }
+      ]
+    },
+    {
+      "key": "library:2",
+      "company": "West Bay Library",
+      "role": "Service Coordinator",
+      "url": "https://jobs.example.org/library/2",
+      "checked": "2026-04-19",
+      "open": true,
+      "gates": {
+        "location": "pass",
+        "sponsorship": "pass"
+      },
+      "requirements": [
+        {
+          "need": "Design a service intervention",
+          "evidence": [
+            "E1"
+          ],
+          "weight": 3,
+          "must": true
+        },
+        {
+          "need": "Explain outcomes to a sponsor",
+          "evidence": [
+            "E2"
+          ],
+          "weight": 1,
+          "must": true
+        }
+      ],
+      "excluded": true
+    },
+    {
+      "key": "fern:41",
+      "company": "Fern Tools",
+      "role": "Implementation Lead",
+      "url": "https://jobs.example.org/fern/41",
+      "checked": "2026-04-19",
+      "open": false,
+      "gates": {
+        "location": "pass",
+        "sponsorship": "pass"
+      },
+      "requirements": [
+        {
+          "need": "Collaborate with product on a pilot",
+          "evidence": [
+            "E1",
+            "E2"
+          ],
+          "weight": 2,
+          "must": true
+        },
+        {
+          "need": "Explain outcomes to a sponsor",
+          "evidence": [
+            "E2"
+          ],
+          "weight": 1,
+          "must": true
+        }
+      ]
+    },
+    {
+      "key": "ink:88",
+      "company": "Ink Relay",
+      "role": "Programme Associate",
+      "url": "https://jobs.example.org/ink/88",
+      "checked": "2026-04-19",
+      "open": true,
+      "gates": {
+        "location": "pass",
+        "sponsorship": "pass"
+      },
+      "requirements": [
+        {
+          "need": "Collaborate with product on a pilot",
+          "evidence": [
+            "E1",
+            "E2"
+          ],
+          "weight": 2,
+          "must": true
+        },
+        {
+          "need": "Compare before and after service metrics",
+          "evidence": [
+            "E3"
+          ],
+          "weight": 2,
+          "must": true
+        }
+      ]
+    },
+    {
+      "key": "lumen:8",
+      "company": "Lumen Desk",
+      "role": "Workflow Strategist",
+      "url": "https://jobs.example.org/lumen/8?utm_medium=feed",
+      "checked": "2026-04-19",
+      "open": true,
+      "gates": {
+        "location": "pass",
+        "sponsorship": "pass"
+      },
+      "requirements": [
+        {
+          "need": "Collaborate with product on a pilot",
+          "evidence": [
+            "E1",
+            "E2"
+          ],
+          "weight": 2,
+          "must": true
+        },
+        {
+          "need": "Explain outcomes to a sponsor",
+          "evidence": [
+            "E2"
+          ],
+          "weight": 1,
+          "must": true
+        },
+        {
+          "need": "Run enterprise workshops",
+          "evidence": [],
+          "weight": 1,
+          "must": false
+        }
+      ]
+    }
+  ],
+  "tracked": [
+    "ink:88"
+  ]
+}

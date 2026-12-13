@@ -1,0 +1,4 @@
+interface:
+  display_name: "Track Applications"
+  short_description: "Tailor applications and track receipts and outcomes"
+  default_prompt: "Use $track-applications to prepare my applications, reconcile receipts and show the next action for each role."
