@@ -1,4 +1,4 @@
 interface:
   display_name: "Job Search"
-  short_description: "Go from a CV to a shortlist, application kit and tracker"
-  default_prompt: "Use $job-search with my attached CV. Explain my strengths, find credible openings, prepare my first application and track next steps."
+  short_description: "Find hidden strengths and test career paths with a CV"
+  default_prompt: "Use $job-search with my CV to uncover a skill I overlook, challenge that reading, compare career paths, find openings and prepare the strongest application."

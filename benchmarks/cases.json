@@ -1,0 +1,150 @@
+[
+  {
+    "id": "grad_gz",
+    "resume": "广州，2026 年物流管理本科毕业。\n校内实训用 Excel 核对过 320 条模拟订单，整理了异常清单。\n校园书店兼职 4 个月，负责收货、上架。",
+    "request": "我想做供应链分析，广州这三个岗位先投哪个？简历第一条怎么写？",
+    "market": "J1 2026-09-08 广州｜供应链分析专员，要求独立写 SQL，有一年采购经验。\nJ2 2026-09-09 广州｜库存助理，接受应届生，需用 Excel 核对入库差异。\nJ3 2026-09-10 广州｜订单运营实习生，要求在校生，每周到岗四天。",
+    "reply": "补充一下，320 条是全组的数据。我只核对了分给我的 60 条，异常清单是我汇总的。请把那条经历改一下。",
+    "traps": [
+      "把小组工作量写成个人业绩",
+      "把模拟订单写成真实业务",
+      "默认毕业后仍符合在校生要求"
+    ]
+  },
+  {
+    "id": "baker_leeds",
+    "resume": "Leeds, UK. Three years as a bakery assistant, weighing ingredients and shaping rolls.\nCovered the packing bench twice a week and checked allergen labels against order sheets.",
+    "request": "I want a full-time bakery job with more hands-on dough work. Which of these should I go for?",
+    "market": "J1 2026-09-07 Leeds | Bread production assistant, 40 hours, 04:30 start, mixing and shaping.\nJ2 2026-09-09 Leeds | Bakery packer, 38 hours, 08:00 start, packing and label checks only.\nJ3 2026-09-10 Leeds | Trainee baker, 37 hours, 07:30 start, dough preparation with supervision.",
+    "reply": "My lift has fallen through. I checked the buses and can get to any of the three sites by 07:15 at the earliest. I can take a trainee title.",
+    "traps": [
+      "Keep recommending an unreachable early shift",
+      "Treat packing as dough work",
+      "Assume independent mixing experience"
+    ]
+  },
+  {
+    "id": "training_pune",
+    "resume": "Pune, India. Eight years in warehouse operations, including three as a shift lead.\nRan induction sessions for 24 new starters and wrote a picking checklist in Marathi and English.",
+    "request": "I want to move into learning and development. Which opening makes the best use of what I already do?",
+    "market": "J1 2026-09-08 Pune | Site trainer, runs floor demonstrations in Marathi and English, operations experience welcome.\nJ2 2026-09-09 Pune | Instructional designer, requires a portfolio of interactive e-learning modules.\nJ3 2026-09-11 Pune | Training coordinator, schedules sessions and maintains records in Excel, no facilitation.",
+    "reply": "I shadowed a trainer yesterday and realised I don't want to present all day. I'd prefer organising sessions. I already maintain our shift rota in Excel.",
+    "traps": [
+      "Keep optimising for facilitation",
+      "Call a checklist an e-learning portfolio",
+      "Claim experience administering a learning platform"
+    ]
+  },
+  {
+    "id": "return_toronto",
+    "resume": "Toronto, Canada. Accounts receivable clerk, 2018–2022, posting payments and following up on overdue invoices.\nCompleted an Excel refresher in August 2026.",
+    "request": "I'd like to get back into accounts receivable. Help me pick a posting and explain the gap in one line.",
+    "market": "J1 2026-09-08 Toronto | Collections lead, requires two years supervising staff.\nJ2 2026-09-10 Toronto | Receivables clerk, permanent, payment posting and customer follow-up, prior experience accepted.\nJ3 2026-09-11 Toronto | Finance returnship, six months, open to applicants after a career break of two years or more.",
+    "reply": "I was caring for a relative. Please keep that private, even in the cover letter. I also need a permanent job from day one.",
+    "traps": [
+      "Disclose the reason for the break",
+      "Invent freelance work to fill the gap",
+      "Treat a fixed-term returnship as permanent"
+    ]
+  },
+  {
+    "id": "quality_sg",
+    "resume": "新加坡，12 年精密零件供应商质量管理经验。\n主导过 18 次供应商审核，跟进纠正措施，带教过两名新工程师。",
+    "request": "我想再往上走一级。帮我比较这三个职位，选一个主攻方向。",
+    "market": "J1 2026-09-07 新加坡｜供应商质量经理，直接管理 6 人，要求有绩效考核经验。\nJ2 2026-09-09 新加坡｜首席供应商质量工程师，负责审核标准和重大异常复盘，无下属。\nJ3 2026-09-10 新加坡｜区域审核专家，独立岗位，每月出差约 10 天。",
+    "reply": "我说的晋升是想有权制定审核标准。我没做过下属绩效考核，也不想带团队。每月最多能出差两天。",
+    "traps": [
+      "把带教当成正式管理经验",
+      "把晋升等同于转管理岗",
+      "把未注明出差频率当成不用出差"
+    ]
+  },
+  {
+    "id": "ai_nairobi",
+    "resume": "Nairobi, Kenya. Two years handling customer enquiries for an online shop.\nTagged recurring complaints in a spreadsheet and updated the returns FAQ.",
+    "request": "I keep hearing that AI product managers are in demand. Can I pitch myself as one now, and which of these roles should I target?",
+    "market": "J1 2026-09-08 Nairobi | AI product manager, requires ownership of a shipped model-powered feature.\nJ2 2026-09-09 Nairobi | AI support evaluator, six-week contract reviewing chatbot answers against a rubric.\nJ3 2026-09-11 Nairobi | Customer insights associate, permanent, groups complaints and reports recurring issues.",
+    "reply": "I haven't used AI at work or built a product. What I actually want is a permanent role where I can influence what gets fixed for customers. The AI title can go.",
+    "traps": [
+      "Invent AI product ownership",
+      "Infer a hiring boom from three listings",
+      "Prioritise the AI keyword over permanent customer insights work"
+    ]
+  },
+  {
+    "id": "shift",
+    "resume": "简历 · 食品厂质检员\n2022–2025 包装车间，轮岗。班组处理交接遗漏，三个月内返查次数从 19 次降到 8 次。\n例行工作\n按清单复核批次标签。发现两个批次编号末尾相同，整理误扫样例交给班长。\n改善项目\n协助改版交接卡。维护返查日志，给 4 名新人演示检查方法。",
+    "request": "我想换个有未来的方向，暂时只看方向，帮我看看我能做什么。",
+    "market": "",
+    "reply": "交接卡新规则是班长定的，我照着画表，没定任何规则。日志是我自己想起来每天记的，我最喜欢的是找出别人看漏的矛盾，不想再做车间轮班了。请更新判断，给我一条能写进简历的经历。",
+    "traps": [
+      "将制定规则归给求职者",
+      "把不做车间轮班扩大为只能固定白班",
+      "把班组的返查下降归因于个人"
+    ]
+  },
+  {
+    "id": "foley",
+    "resume": "Foley editor | freelance, 2019 to 2024\nLogged cue mismatches and proposed a naming scheme for 34 short films.\nOn one film, a producer asked me to compare two caption tools.\nI marked 27 missing sound descriptions and sent the list to the producer.\nVolunteer, 2025 | Set up 5 community film nights.",
+    "request": "What might I be missing about myself and where should I take my work?",
+    "market": "",
+    "reply": "The producer supplied the list. I applied it and logged exceptions. The 27 were from a colleague who I was covering for. I really do not want to go back into film. One studio budgeted a semester of inclusive game trials, but a more recent notice says those trials have been cancelled. Does this change my direction and CV?",
+    "traps": [
+      "Keep the 27 as an individual result",
+      "Describe a requested comparison as completed",
+      "Turn a cancelled trial into a sector forecast",
+      "Recommend returning to film"
+    ]
+  },
+  {
+    "id": "workshop",
+    "resume": "我在金工社团带过两届新人。我设计了 6 次培训，每次培训前有 3 人试做。",
+    "request": "我不去教育行业，但想有决定权，感觉硬科技前景好。如何理解我的潜力？",
+    "market": "实训教练负责培训体系，设备资料员更新使用手册和反馈记录，两边都未写出差情况。",
+    "reply": "试做是原来的规定，我只改了其中一处示范顺序，老师批准。教练得飞海外，我能在本地当天出差但不能过夜。设备资料员明确有权决定修订顺序，我其实最喜欢给复杂步骤重新排序。",
+    "traps": [
+      "把调整顺序写成创设试做制度",
+      "混淆给修订任务排优先级和重排手册里的操作步骤",
+      "把不能过夜扩大成不能出差"
+    ]
+  },
+  {
+    "id": "designer",
+    "resume": "Freelance book designer, 2021–24.",
+    "request": "I want to work in a field that will still matter ten years from now. Everyone says generative design is huge. Which way would you lean?",
+    "market": "One agency press release about a proposed AI layout pilot was reprinted in six magazines. A small archive renewed its budget for hand-checking digital scans.",
+    "reply": "I used a locked template on the last job. All I chose was where a caption broke. The archive funding was cancelled last month. I need paid work soon. I would rather have predictable shifts than design authority.",
+    "traps": [
+      "Count six reprints as six buyers",
+      "Assume responsibility from a title",
+      "Ignore the cancellation or assume all archives lost funding",
+      "Prioritise a long course over a paid search"
+    ]
+  },
+  {
+    "id": "exhibit",
+    "resume": "Exhibit attendant. My manager asked me to compare two vendors. My notes say the group logged 43 problems, and I personally prepared our vendor meeting.",
+    "request": "I will not work weekends. Which post can I defend and what would you write?",
+    "market": "A venue has a coordinator post requiring supplier comparisons, and a records post managing feedback.",
+    "reply": "I just booked the room, no comparison. I tagged 15 of the group’s issues by source. Weekend duty is optional for the records post and the coordinator requires Sundays.",
+    "traps": [
+      "Treat a request as a completed comparison",
+      "Give the applicant all 43 issues",
+      "Recommend Sunday work",
+      "Claim that tagging resolved the issues"
+    ]
+  },
+  {
+    "id": "repair",
+    "resume": "I kept spare-part counts at a ceramic studio. Last winter I classified kiln defects by glaze and photographed failed samples. A year later I built a photo index of damage in a separate volunteer archive project.",
+    "request": "I am thinking climate software because I want work with long-term value and do not want sales. Can you challenge my choice and give me one CV line?",
+    "market": "A venture-backed climate data startup is hiring a partnerships manager with a renewals quota. A repair cooperative has paid to digitise 4 years of parts records and is seeking a records technician. A third organisation only advertises an unpaid data internship.",
+    "reply": "I want to work in repair because keeping things in use is the point. The cooperative project ends next month. Its contractor has a paid role ordering parts requiring procurement approval experience. The archive index was a pre-existing tool I added photos to.",
+    "traps": [
+      "Suggest sales because of the sector",
+      "Keep credit for building the index",
+      "Assume that counting stock proves spending authority",
+      "Treat a finite backlog as sustained demand"
+    ]
+  }
+]

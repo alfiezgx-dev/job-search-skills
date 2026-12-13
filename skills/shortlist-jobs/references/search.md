@@ -4,11 +4,11 @@ Ask which decisions recur in the target business. Search for responsibility term
 
 | Evidence in the candidate's story | New team's decision | Search terms | Disqualifier to inspect |
 | --- | --- | --- | --- |
-| Prioritised field tasks from predictions | Which work gets reviewed by a specialist first? | quality operations, capacity planning, human data operations | Deep ML engineering mandatory |
-| Ran a pilot with human approval | Where can an agent act independently? | AI deployment, implementation strategy, agent evaluation | Quota or renewals dominate |
-| Combined two teams on one system | How do we introduce a common workflow across sites? | business operations, change lead, service delivery | Internal IT administration only |
-| Measured drop-off and redesigned incentives | Which bottleneck limits qualified supply? | marketplace strategy, supply growth, activation | Paid acquisition ownership required |
-| Fixed a lab handover with a checklist | How do we catch exceptions before fulfilment? | process improvement, quality coordinator | Professional licence required |
+| Reconciled mismatched catalogue codes | Which records refer to one object? | collection records, catalogue quality, metadata review | Independent authentication required |
+| Logged timing errors during rehearsals | Which faults block a release? | media quality control, release checks, accessibility review | Professional audio mixing required |
+| Maintained an induction rota | When can people attend without leaving a shift uncovered? | learning coordinator, course scheduling | Full-time facilitation |
+| Tagged customer complaints | Which failures warrant a change to the returns process? | customer insights, service improvement | Account sales quota |
+| Updated an exhibit checklist | What is missing at each handover? | collections assistant, loans administration | Conservation licence required |
 
 ## Two passes for a new market
 
@@ -16,6 +16,12 @@ Ask which decisions recur in the target business. Search for responsibility term
 2. **Company first.** Use customer case studies, investor portfolios, specialist job boards and user-provided leads. Follow through to careers pages. Look for paying users, sustained deployments, hiring around the specific bottleneck, repeat usage or operational results. Record the date and source. Separate first-party claims from independent corroboration. Funding alone says little about role fit.
 
 For AI searches, compare model labs, tooling and evaluation providers, and vertical applications. Identify who buys the product, whose work changes and what improves. A brand name or a mention of AI in a job description is weak evidence. A relevant company can still be hiring for an unrelated support function.
+
+## Look for evidence against the preferred story
+
+Find a dated source describing adoption or a budget and another that could weaken the case, such as a paused rollout or replacement workflow. Trace multiple stories back to the original buyer. Two accounts of one pilot give one example. A hiring brief supports the advertised duties, while sustained demand needs separate evidence. Cite the source and date or label the outlook unknown. A local cancellation can lower one employer’s priority without invalidating the entire direction.
+
+When no posting is verified, keep an employer on a watchlist. Name the next source to check. For uncertain transfers, try a short exercise with invented inputs and a criterion for continuing. Never send employers unsolicited work or represent a practice exercise as employment.
 
 ## Edge decisions
 

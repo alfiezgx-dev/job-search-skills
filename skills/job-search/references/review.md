@@ -3,7 +3,7 @@
 ## Research beyond titles
 
 - Search for the decisions or bottlenecks in the candidate's strongest work. Look for teams with a concrete need, such as improving completion, changing a workflow, or catching errors before launch. Try the employer's own term for the same problem.
-- Search a second way through employers with evidence of a relevant product, customer or deployment. Distinguish a growing company from a good job. Quote or paraphrase the responsibility that connects the role to the candidate.
+- Search a second way through employers with evidence of a relevant product, customer or deployment. Distinguish a growing company from a good job. Quote or paraphrase the responsibility that connects the role to the candidate. Verify whether “responsible for” means recommending, approving, implementing or maintaining. If unclear, flag the distinction and suggest asking who decided the most recent change.
 - Follow directories, snippets and job aggregators to the official careers site or its linked applicant tracking system. Read the body, workplace terms and live application route. Record check date, country, requisition ID and a public HTTPS link without personal tokens. Compare the ID and duties across reposts. Honour hiring limits. Never bypass site restrictions.
 - Before attributing results, split the evidence into specific claims. Each has an ID, a source and a status. Use verified for a fact supported by the person's account or CV, inferred for an interpretation, and unverified for a missing or inconsistent fact. Only the first can substantiate a requirement.
 

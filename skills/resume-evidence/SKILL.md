@@ -18,6 +18,14 @@ If starting from scratch, offer this fill-in prompt. Let the user skip unknowns.
 
 With partial evidence, draft what is supportable now. Ask one or two questions that would most change the wording. For example, “Which decision could you make without approval?” or “Which sites and dates does that figure cover?” Avoid requesting confidential records when a summary will do.
 
+## Discover a strength without inventing it
+
+For a broad CV review or pivot, read one episode without its title. Who faced what constraint, what choice was available, what did this person do and what evidence remained? Offer a less obvious interpretation of one action and a plausible rival account. Distinguish proposing a rule, applying it and noticing an exception. Verify repeated skill with a second independent episode. One incident supports a promising lead. A class exercise, volunteer shift or personal project can count at its stated scope.
+
+Separate demonstrated work, the tasks the candidate wants to repeat or stop and what they want to learn. Keep preferences unknown until expressed. Progress might mean technical discretion, a steadier schedule or a different team. Do not impose a management track. Connect one problem to a different setting and explain where the analogy breaks.
+
+After giving usable wording, ask one neutral question about an actual decision if the answer changes the claim. Accept uncertainty or correction. Revise the wording, preserve what remains supported and say which direction the change affects. Never expand a narrow exclusion, infer a work preference from a skill or include private explanations of a career break without permission.
+
 ## Build a claim record
 
 Give each distinct claim a stable ID. Record the source precisely enough to revisit it, such as a CV section, report row or specific user statement. Separate personal actions, team results and interpretations. A team that measured a result does not establish that this candidate personally did the measurement. A job posting supplies hiring criteria only.

@@ -38,3 +38,7 @@ python3 scripts/proof.py check SEARCH.json INDEX1.json --packet PACKET.json --js
 Exit 0 means no change detected in the requested checks. Exit 1 means review, and exit 2 means invalid input. The first command compares recorded links with the current evidence, without rereading drafts. The second also detects edited or added text. Changes to source labels also trigger review. Each index stores hashes, IDs and field paths. It is an audit aid, not encryption or proof of authenticity.
 
 Return the affected job, version, passage, reason and next action. For drafts, recheck the meaning of the revised claim against each job and correct only the affected passages. Run the shortlist again. Create a fresh version and index. For previously sent material, preserve what was sent and prepare an honest clarification for the candidate to review. Never alter history, silently replace a submission or contact anyone.
+
+## Offline practice
+
+For a historical simulation only, set `"fictional":true` in the draft before indexing and use a reserved example.org listing. Supply `--rehearse-on YYYY-MM-DD` on the checked packet command. Use the same review date for the path comparison and shortlist. The output shows a non-clickable mock address. Keep practice history separate. Never backdate a real application or use a rehearsal to bypass an expired check.

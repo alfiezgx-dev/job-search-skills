@@ -99,3 +99,40 @@ class PacketTests(unittest.TestCase):
     def test_reproducible_public_packet(self):
         self.assertTrue(self.data["fictional"])
         self.assertEqual(packet.render(self.data), (ROOT / 'docs/packet.html').read_text(encoding="utf-8"))
+
+    def test_rehearsal_is_clearly_separate_and_has_no_destination(self):
+        from datetime import date
+        day = date(2026, 4, 20)
+        page = packet.render(self.data, rehearsal=day)
+        self.assertIn("Do not submit", page)
+        self.assertIn("Practice only", page)
+        self.assertNotIn("Before you submit", page)
+        self.assertNotIn("submit the application", page)
+        self.assertIn("Mock listing · " + self.data["url"], page)
+        self.assertNotIn("<a ", page)
+        for draft in (dict(self.data, fictional=False),
+                      dict(self.data, url="https://example.org.another.org/listing"),
+                      dict(self.data, url="https://otherexample.org/job")):
+            with self.assertRaises(ValueError):
+                packet.render(draft, rehearsal=day)
+        for bad in (date(2026, 1, 1), date(9999, 1, 1)):
+            with self.assertRaises(ValueError):
+                packet.render(self.data, rehearsal=bad)
+
+    def test_rehearsal_requires_current_evidence_at_the_chosen_date(self):
+        import proof
+        from datetime import date
+        with tempfile.TemporaryDirectory() as work:
+            target = Path(work) / "rehearsal.html"
+            idx = Path(work) / "index.json"
+            search = DEMO.parent / "search.json"
+            proof.save(idx, proof.index(proof.read(search), self.data,
+                                        proof.read(DEMO.parent / "support.json"), "practice"))
+            cmd = [sys.executable, packet.__file__, DEMO, "--out", target, "--rehearse-on"]
+            checks = ["--index", idx, "--search", search]
+            for bad in (["2026-04-20"], ["2026-05-01", *checks], ["2026-02-31", *checks]):
+                self.assertNotEqual(subprocess.run(cmd + bad, capture_output=True).returncode, 0)
+                self.assertFalse(target.exists())
+            subprocess.run(cmd + ["2026-04-20", *checks], capture_output=True, check=True)
+            self.assertEqual(target.read_text(encoding="utf-8"),
+                             packet.render(self.data, rehearsal=date(2026, 4, 20)))

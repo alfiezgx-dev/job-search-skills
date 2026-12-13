@@ -14,6 +14,14 @@ Return decisions the candidate can act on. Search and screening alone give no au
 3. State what would make a job a poor use of a limited application slot. Capture deal breakers, target responsibilities, seniority, working pattern, travel, pay basis and any current or future work-authorisation constraints the candidate provided. Avoid collecting identity documents. If unknown, research first and flag only material gaps.
 4. Read the private application log if available. Separate prior submissions, ambiguous outcomes and unsubmitted drafts. Preserve earlier exclusions and reapplication windows. For a rescan, show new, changed and already tracked roles separately.
 
+## Test the direction before ranking
+
+Separate the work the candidate has done, the work they actually want to repeat and what they want to learn. Preserve exact exclusions. Rejecting overnight trips leaves daytime travel unresolved. A more senior title may give less influence over the decision the candidate values. “Responsible for standards” can mean drafting, approving or following them. Check who made the latest decision.
+
+For a broad search compare a close role with a cross-sector alternative. Apply the same standard to each. Identify who has the problem, who pays to resolve it, the constraint, the choice this hire owns and the consequence of a poor choice. Match a specific past action and name the first point where the analogy fails. Imagine the fashionable label disappearing. Which task still matters, who might absorb it, and which dated observation would change the ranking?
+
+Read [the market checks](references/search.md) for a new market. Keep demand, eligibility and personal interest separate. If the best match conflicts with a preference, surface the trade-off. Ask one neutral question about the daily work if it changes the choice. When an answer arrives, explain what changed and what survived. Keep an experiment for an unproven direction outside the live shortlist.
+
 ## Search by problem
 
 Generate at least two different search paths for a broad search. Use the [search playbook](references/search.md) to expand titles, locate growth companies and distinguish genuine deployment from sales. Follow a narrow request exactly.

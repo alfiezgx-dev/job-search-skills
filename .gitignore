@@ -38,3 +38,6 @@ __pycache__/
 !examples/questions.json
 !assets/decisions.html
 !docs/decisions.html
+!docs/discovery.html
+!examples/directions.json
+!benchmarks/cases.json

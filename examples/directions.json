@@ -1,0 +1,36 @@
+{
+  "routes": [
+    {
+      "id": "service",
+      "problem": "Reduce preventable missed appointments",
+      "preference": "seek",
+      "preference_source": "Candidate wants service design in a new sector",
+      "episodes": [{"id":"pilot","evidence":["E1","E2"]}],
+      "jobs": ["kite:17","moss:3","library:2","fern:41","ink:88"],
+      "alternative": "The candidate may have suggested timing without controlling implementation.",
+      "question": "What happened after you suggested the reminder, and who could change it?",
+      "change": "As booking systems automate reminders, exceptions may become more important.",
+      "signals": [
+        {"kind":"use","origin":"west","at":"2026-03-08","source":"Fictional booking office review, page 6","detail":"Clerks review reminder failures each week."},
+        {"kind":"budget","origin":"west","at":"2026-04-04","source":"Fictional booking office minutes, item 3","detail":"The same office funded another quarter of exception review."}
+      ],
+      "experiment": "Sort ten invented booking failures in 20 minutes and propose one timing change.",
+      "reconsider": "Reconsider if the system vendor makes all changes and local teams only file tickets."
+    },
+    {
+      "id": "workshops",
+      "problem": "Teach teams how to use a changed workflow",
+      "preference": "unknown",
+      "episodes": [],
+      "jobs": ["lumen:8"],
+      "alternative": "Briefing a sponsor may have involved no teaching.",
+      "question": "What did you do, if anything, to help staff practise?",
+      "change": "A vendor proposes peer workshops as new sites join.",
+      "signals": [
+        {"kind":"pitch","origin":"vendor","at":"2026-04-01","source":"Fictional announcement","detail":"The plan has no approved dates or budget."}
+      ],
+      "experiment": "Try a short walkthrough with a peer and see if they can complete a mock task.",
+      "reconsider": "Look elsewhere if repeating walkthroughs feels draining."
+    }
+  ]
+}

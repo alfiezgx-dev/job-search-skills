@@ -131,7 +131,7 @@ for (const button of document.querySelectorAll('[data-copy]')) {
 """
 
 
-def render(data):
+def render(data, *, rehearsal=None):
     if not isinstance(data, dict) or not isinstance(data.get("fictional", False), bool):
         raise ValueError("Expected a packet object with an optional boolean fictional flag")
     role, company, name, contact, summary, interview = (
@@ -151,6 +151,33 @@ def render(data):
     destination = ('<a href="https://alfiezgx-dev.github.io/job-search-skills/">View shortlist ↗</a>'
                    if data.get("fictional") else
                    f'<a href="{url}" target="_blank" rel="noopener noreferrer">Open listing ↗</a>')
+    checklist = f"""<section class="panel"><h2>Before you submit</h2>
+<label><input type="checkbox">Verify the live listing, location and job ID. Check for any previous application.</label>
+<label><input type="checkbox">Check every claim and date. Save the CV as PDF with browser headers and footers off. Keep this HTML private.</label>
+<label><input type="checkbox">Review the attachment, imported fields, work eligibility, authorship rules and consent choices.</label>
+<label><input type="checkbox">Make the final decision and submit the application yourself on the employer’s site.</label>
+<p class="note">Ticks stay on this page. Only the CV prints.</p></section>
+{answers}
+<section class="panel"><h2>Update your agent</h2>
+<p>Copy this note, replace the brackets and paste it into your chat. Keep receipts private. If the page timed out, check the outcome before retrying.</p>
+<p id="update">{key}{company} · {role} · [date] · [prepared / sent / confirmed / uncertain] · [brief observation]</p>
+<button data-copy="update">Copy status template</button> <span role="status"></span></section>
+"""
+    if rehearsal is not None:
+        if (data.get("fictional") is not True or not isinstance(rehearsal, date)
+                or rehearsal > date.today() or rehearsal < date.fromisoformat(data["checked"])
+                or not (host == "example.org" or host.endswith(".example.org"))):
+            raise ValueError("Rehearse only dated fictional example.org packets")
+        label = f"Fictional rehearsal · {rehearsal.isoformat()} · Do not submit"
+        destination = f'<span class="meta">Mock listing · {url}</span>'
+        checklist = f"""<section class="panel"><h2>Practice only</h2>
+<p>This exercise uses invented data. Keep it separate from your application history.</p>
+<label><input type="checkbox">Confirm that the role and examples belong together.</label>
+<label><input type="checkbox">Check who made each decision and which figures belong to the team.</label>
+<label><input type="checkbox">Identify one answer that would change the recommendation.</label>
+</section>
+{answers}
+"""
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -168,18 +195,7 @@ def render(data):
 </article>
 <section class="screen practice panel"><h2>Practise for the interview</h2><p>{interview}</p></section>
 </div><aside class="screen">
-<section class="panel"><h2>Before you submit</h2>
-<label><input type="checkbox">Verify the live listing, location and job ID. Check for any previous application.</label>
-<label><input type="checkbox">Check every claim and date. Save the CV as PDF with browser headers and footers off. Keep this HTML private.</label>
-<label><input type="checkbox">Review the attachment, imported fields, work eligibility, authorship rules and consent choices.</label>
-<label><input type="checkbox">Make the final decision and submit the application yourself on the employer’s site.</label>
-<p class="note">Ticks stay on this page. Only the CV prints.</p></section>
-{answers}
-<section class="panel"><h2>Update your agent</h2>
-<p>Copy this note, replace the brackets and paste it into your chat. Keep receipts private. If the page timed out, check the outcome before retrying.</p>
-<p id="update">{key}{company} · {role} · [date] · [prepared / sent / confirmed / uncertain] · [brief observation]</p>
-<button data-copy="update">Copy status template</button> <span role="status"></span></section>
-</aside></main><script>{SCRIPT}</script></body></html>
+{checklist}</aside></main><script>{SCRIPT}</script></body></html>
 """
 
 
@@ -189,6 +205,8 @@ def main(argv=None):
     parser.add_argument("--out", type=Path, required=True, help="new private HTML file")
     parser.add_argument("--index", type=Path, help="reviewed proof index for this packet")
     parser.add_argument("--search", type=Path, help="current search file to check against the index")
+    parser.add_argument("--rehearse-on", metavar="YYYY-MM-DD",
+                        help="historical check for indexed fictional example.org packets only")
     args = parser.parse_args(argv)
     try:
         target = args.out.expanduser()
@@ -198,9 +216,15 @@ def main(argv=None):
         draft = proof.read(args.packet.expanduser())
         if bool(args.index) != bool(args.search):
             raise ValueError("Supply both --index and --search for a checked packet")
+        rehearsal = None
+        if args.rehearse_on is not None:
+            if not args.index or not isinstance(draft, dict) or draft.get("fictional") is not True:
+                raise ValueError("Rehearsal requires a fictional packet, --search and --index")
+            from shortlist import day
+            rehearsal = day(args.rehearse_on, "--rehearse-on")
         if args.index:
-            proof.preflight(proof.read(args.search), proof.read(args.index), draft, date.today())
-        page = render(draft)
+            proof.preflight(proof.read(args.search), proof.read(args.index), draft, rehearsal or date.today())
+        page = render(draft, rehearsal=rehearsal)
         target.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
         fd = os.open(target, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
         with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as stream:

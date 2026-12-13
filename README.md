@@ -4,9 +4,27 @@
 
 [![Offline tests](https://github.com/alfiezgx-dev/job-search-skills/actions/workflows/test.yml/badge.svg)](https://github.com/alfiezgx-dev/job-search-skills/actions/workflows/test.yml) [![MIT](https://img.shields.io/badge/license-MIT-186450)](LICENSE) ![Python](https://img.shields.io/badge/Python-3.10%2B-2450c7)
 
-**Which missing detail in your CV could change where you apply?**
+**What did your job title leave out?**
 
-Start with one CV in your AI assistant. Find the work behind your job title, check live openings, prepare an application and track replies. When a fact changes, see which drafts and interview questions need another look.
+Attach a CV in your private assistant. Get an overlooked strength, a second possible explanation and one question that separates them. Compare the work you want with what employers actually need. Then check openings, draft an application and track replies.
+
+## One line. Three possible careers.
+
+> “Tracked lighting faults between shows.”
+
+[**Try the 60-second conversation →**](https://alfiezgx-dev.github.io/job-search-skills/discovery.html) · [中文体验](https://alfiezgx-dev.github.io/job-search-skills/discovery.html?lang=zh) · [Replay 12 career changes](benchmarks/discovery.md)
+
+A theatre assistant wants a change. What happened the last time a light failed?
+
+| What the person actually did | An option outside theatre | What still needs proof |
+| --- | --- | --- |
+| Spotted the same fixture ID on two reports | Maintenance records | Diagnosing the fault |
+| Routed the ticket and checked receipt | Repair coordination | Setting repair priorities |
+| Corrected the CV. They counted spare bulbs | Parts inventory | Ordering stock |
+
+Now change the employer's plans. If repairs move to a contractor, the next company to research changes. The CV stays intact. A funded workshop still needs a verified opening. If the person dislikes this kind of work, keep the evidence and change the search.
+
+The [conversation guide](skills/job-search/references/discovery.md) compares two paths, checks who benefits and who pays, and proposes a small experiment. The [direction check](skills/job-search/references/directions.md) tracks what changed after a correction. With only a job title, expect a tentative reading and a question.
 
 ## Three questions. Only two change the shortlist.
 
@@ -41,11 +59,11 @@ npx skills add alfiezgx-dev/job-search-skills --skill job-search
 
 Attach a redacted CV **in your private assistant**, never on GitHub. Give it this prompt.
 
-> Use job-search with my attached CV. Explain my strongest evidence. What one question could change the most promising decisions? Find up to three live roles where I could defend my experience in an interview. Prepare the strongest application, give me the official link and start a tracker. Keep my information private. I will submit it myself.
+> Use job-search with my attached CV. Find a strength I may have overlooked. Challenge your own interpretation. What would change your mind? Compare a close role and an unexpected path by the daily work and evidence of demand. Find up to three live roles where I could defend my experience in an interview. Prepare the strongest application, give me the official link and start a tracker. Keep my information private. I will submit it myself.
 
 Location and hard exclusions help if you know them. The assistant can start with just a CV and flag unresolved details. With web access it can check official listings. Offline it works from supplied descriptions and labels live availability unknown. It never needs a mailbox password or access to a hiring account.
 
-**No CLI?** Read the [main instructions](skills/job-search/SKILL.md), [review rules](skills/job-search/references/review.md) and [packet guide](skills/job-search/references/application.md). Share them in a private assistant that can read attachments and ask for the results in chat. File creation and browsing depend on the host. The public website runs a fictional example only.
+**No CLI?** Read the [main instructions](skills/job-search/SKILL.md), [conversation guide](skills/job-search/references/discovery.md), [review rules](skills/job-search/references/review.md) and [packet guide](skills/job-search/references/application.md). Share them in a private assistant that can read attachments and ask for the results in chat. File creation and browsing depend on the host. The public website runs a fictional example only.
 
 ## From first draft to interview
 

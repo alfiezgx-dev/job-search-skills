@@ -1,6 +1,6 @@
 # Find a question worth asking across several jobs
 
-Start with the candidate's actual goals. Compare only roles they would seriously consider. Do not mix employers they ruled out into a target count. A large number of similar jobs can otherwise make a weak direction look attractive.
+Start with the candidate's actual goals. Compare only roles they would seriously consider. First test the desired work and the demand hypothesis with [the discovery conversation](discovery.md). Do not mix employers they ruled out into a target count. A large number of similar jobs can otherwise make a weak direction look attractive.
 
 ## See the decision behind the title
 

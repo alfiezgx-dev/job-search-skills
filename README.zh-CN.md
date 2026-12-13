@@ -2,9 +2,27 @@
 
 [**体验 12 个岗位、3 个问题**](https://alfiezgx-dev.github.io/job-search-skills/decisions.html?lang=zh) · [岗位看板](https://alfiezgx-dev.github.io/job-search-skills/) · [申请材料](https://alfiezgx-dev.github.io/job-search-skills/packet.html) · [English](README.md) · [MIT 许可](LICENSE)
 
-**如果只能补问你一件事，问什么最可能改变选岗结果？**
+**有些你每天都在做的事，可能正是另一个行业最需要的能力。**
 
-把简历交给自己的 AI 助手。它会从你真正做过的决策出发，找出值得争取的岗位、准备第一份申请，并用后续反馈检验求职方向。
+在自己的 AI 助手里上传一份简历。先看看哪段经历可能被低估，还有什么解释也说得通。再结合你愿意反复做的工作、雇主正在解决的问题和招聘要求，找出值得尝试的方向，准备申请，跟进结果。
+
+## 一句简历，三种可能
+
+> “在演出间隙跟进灯具故障。”
+
+[**体验一分钟转行对话 →**](https://alfiezgx-dev.github.io/job-search-skills/discovery.html?lang=zh) · [查看 12 个双轮案例和复测方法](benchmarks/discovery.md)
+
+一位剧院灯光助理想转行。回想上一次故障，这个人究竟做了什么？
+
+| 回答 | 可以探索的其他工作 | 仍然缺少的证据 |
+| --- | --- | --- |
+| 核对两场演出的报修单，发现同一盏灯反复出错 | 设备维修档案 | 是否会判断故障原因 |
+| 把工单交给值班技师，确认收到 | 维修服务协调 | 是否决定过维修优先级 |
+| 更正简历，实际只清点过备用灯泡 | 备件库存管理 | 是否负责订货 |
+
+再改变雇主的经营计划。维修业务外包后，值得研究的雇主变了，简历仍然成立。即便有预算，也需要核实是否真的在招人。若求职者不想继续做这类工作，就保留能力证据，换一个方向。
+
+[对话方法](skills/job-search/references/discovery.md)会把两条路放在一起比较，追问谁受益、谁愿意付钱、岗位能做什么决定，再设计一个低成本的小实验。[方向核查](skills/job-search/references/directions.md)用来说明一次纠正改变了哪些判断。只有职位名称时，先给出有保留的解读，再请你回忆一个具体场景。
 
 ## 试试这三个问题
 
@@ -41,11 +59,11 @@ npx skills add alfiezgx-dev/job-search-skills --skill job-search
 
 在**自己的助手会话**里上传一份脱敏简历，发这句话就可以开始。
 
-> 请用 job-search 分析我的简历，解释我最有说服力的优势，找出最值得回忆和核实的一段经历。找出最多三个值得争取面试的在招岗位，解释招聘方可能担心什么。为首选岗位准备简历、申请问答、官方投递入口和进度表。个人信息保密，由我本人提交。
+> 请用 job-search 分析我的简历，找出一个我可能低估的能力，也给出另一种解释。问我一个能改变判断的问题。从日常工作和真实需求出发，比较一个相近方向和一个意想不到的方向。找出最多三个值得争取面试的在招岗位，解释招聘方可能担心什么。为首选岗位准备简历、申请问答、官方投递入口和进度表。个人信息保密，由我本人提交。
 
 如果知道目标地区、明确不去的行业或其他硬性要求，可以一起写上。只给简历也能开始，缺失条件会标为待核实。联网助手会核对公司招聘页面。没有联网能力时，可以对给定岗位做分析，实时招聘状态会保留为未知。
 
-不用命令行也可以把[主流程](skills/job-search/SKILL.md)、[筛选说明](skills/job-search/references/review.md)和[申请材料说明](skills/job-search/references/application.md)一起交给能读附件的助手，要求它在对话里返回结果。能否联网、创建文件和长期保存进度取决于所用客户端。**不要把真实简历上传到 GitHub、公开演示或 Issue。**
+不用命令行也可以把[主流程](skills/job-search/SKILL.md)、[对话方法](skills/job-search/references/discovery.md)、[筛选说明](skills/job-search/references/review.md)和[申请材料说明](skills/job-search/references/application.md)一起交给能读附件的助手，要求它在对话里返回结果。能否联网、创建文件和长期保存进度取决于所用客户端。**不要把真实简历上传到 GitHub、公开演示或 Issue。**
 
 ## 每一步能拿到什么
 
