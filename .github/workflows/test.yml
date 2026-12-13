@@ -24,3 +24,5 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: python -m unittest discover -s tests -v
       - run: python hunt.py demo
+      - run: python benchmarks/replay.py --jobs 40 --questions 5 --repeats 1
+      - run: python examples/render_decisions.py && git diff --exit-code -- docs/decisions.html

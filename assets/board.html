@@ -200,7 +200,9 @@ if(data.demo){
   $('review').after(help)
   const open = el('a','','Sample CV ↗')
   open.href=sample.href
-  $('date').after(open)
+  const decisions=el('a','','Try 3 questions')
+  decisions.href='https://alfiezgx-dev.github.io/job-search-skills/decisions.html'
+  $('date').after(decisions,open)
 }
 const colors = [['#dbe5ff','#214aba'],['#faebcd','#82541c'],['#d6eee9','#196257'],
                 ['#eae3fb','#6145a3'],['#f9dfd9','#9a4230']]

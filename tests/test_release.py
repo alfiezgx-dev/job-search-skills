@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 class ReleaseTests(unittest.TestCase):
     def test_docs_links(self):
         for path in [*ROOT.glob('*.md'), *ROOT.glob('docs/*.md'), *ROOT.glob('skills/**/*.md'),
-                     *ROOT.glob('examples/*.md')]:
+                     *ROOT.glob('examples/*.md'), *ROOT.glob('benchmarks/*.md')]:
             for link in re.findall(r'\]\(([^)]+)\)', path.read_text(encoding="utf-8")):
                 if link.startswith('https://'):
                     continue
@@ -27,14 +27,16 @@ class ReleaseTests(unittest.TestCase):
         """Keep real searches, exported receipts and private documents out of Pages."""
         names = {p.relative_to(ROOT / 'docs').as_posix()
                  for p in (ROOT / 'docs').rglob('*') if p.is_file()}
-        self.assertEqual(names, {'.nojekyll', 'index.html', 'ledger.md', 'packet.html', 'shortlist.md'})
+        self.assertEqual(names, {'.nojekyll', 'index.html', 'ledger.md', 'packet.html', 'shortlist.md',
+                                 'leverage.md', 'decisions.html', 'outcomes.md'})
 
     def test_fixture_domains(self):
         path = ROOT / 'examples'
         search = json.loads((path / 'search.json').read_text(encoding='utf-8'))
         packet = json.loads((path / 'packet.json').read_text(encoding='utf-8'))
         self.assertIs(packet["fictional"], True)
-        for record in [*search['jobs'], packet]:
+        portfolio = json.loads((path / "portfolio.json").read_text(encoding="utf-8"))
+        for record in [*search['jobs'], *portfolio['jobs'], packet]:
             self.assertIn(urlsplit(record['url']).hostname, {'jobs.example.org', 'example.org'})
         self.assertTrue(packet["contact"].endswith('@example.org'))
 

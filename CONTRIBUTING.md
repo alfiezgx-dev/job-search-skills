@@ -20,3 +20,7 @@ diff -u docs/packet.html "$folder/packet.html"
 ```
 
 The tests check the names of public files, reserved example domains, regenerated output and documentation links. They cannot detect every piece of personal information. Review the entire diff and all images before committing.
+
+## Test a shortlist change
+
+Keep `examples/portfolio.json` and `examples/questions.json` fictional. After editing the template or case, run `python3 examples/render_decisions.py` and check both languages. The public page must match the engine output. Keep the two bundled copies of `shortlist.py` identical so either skill can run independently. Use [the replay benchmark](benchmarks/README.md) to compare decision sets before citing any speed changes.

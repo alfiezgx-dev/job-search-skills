@@ -4,7 +4,6 @@
 import argparse
 from datetime import date
 from html import escape
-import json
 import os
 from pathlib import Path
 import re
@@ -188,19 +187,27 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("packet", type=Path)
     parser.add_argument("--out", type=Path, required=True, help="new private HTML file")
+    parser.add_argument("--index", type=Path, help="reviewed proof index for this packet")
+    parser.add_argument("--search", type=Path, help="current search file to check against the index")
     args = parser.parse_args(argv)
     try:
         target = args.out.expanduser()
         if target.suffix.lower() != ".html":
             raise ValueError("Choose a new .html file")
-        page = render(json.loads(args.packet.expanduser().read_text(encoding="utf-8-sig")))
+        import proof
+        draft = proof.read(args.packet.expanduser())
+        if bool(args.index) != bool(args.search):
+            raise ValueError("Supply both --index and --search for a checked packet")
+        if args.index:
+            proof.preflight(proof.read(args.search), proof.read(args.index), draft, date.today())
+        page = render(draft)
         target.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
         fd = os.open(target, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
         with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as stream:
             stream.write(page)
     except FileExistsError:
         parser.error("Output already exists. Choose a new --out path.")
-    except (ValueError, OSError) as exc:
+    except (ValueError, OSError, TypeError, RecursionError) as exc:
         parser.error(str(exc))
 
 

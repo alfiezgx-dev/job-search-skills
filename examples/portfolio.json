@@ -1,0 +1,430 @@
+{
+  "evidence": [
+    {
+      "id": "E1",
+      "claim": "As service coordinator, reviewed expired holds and proposed sending reminders one day before expiry in a two-branch pilot.",
+      "source": "Candidate account, pilot proposal",
+      "status": "verified"
+    },
+    {
+      "id": "E2",
+      "claim": "Worked with the product manager on the pilot and briefed the director on results.",
+      "source": "Candidate account, collaboration and briefing",
+      "status": "verified"
+    },
+    {
+      "id": "E3",
+      "claim": "At the two pilot branches, the share of holds expiring uncollected fell from 22% to 13% across two four-week periods.",
+      "source": "Pilot log, both rows, 44/200 and 26/200",
+      "status": "verified"
+    },
+    {
+      "id": "E4",
+      "claim": "The team later expanded the reminders to 12 branches.",
+      "source": "Candidate account, rollout",
+      "status": "verified"
+    },
+    {
+      "id": "E5",
+      "claim": "The team saved 500 hours.",
+      "source": "Candidate's tentative estimate, calculation unknown",
+      "status": "unverified"
+    },
+    {
+      "id": "E6",
+      "claim": "Experience relevant to customer retention experiments.",
+      "source": "Interpretation of E1 and E3",
+      "status": "inferred"
+    },
+    {
+      "id": "E7",
+      "claim": "The product manager approved the change.",
+      "source": "Candidate account, approval",
+      "status": "verified"
+    },
+    {
+      "id": "E8",
+      "claim": "Personally trained branch staff on the reminder process.",
+      "source": "Candidate notes, training role unclear",
+      "status": "unverified"
+    },
+    {
+      "id": "E9",
+      "claim": "Chose reminder timing by comparing alternatives.",
+      "source": "Candidate notes, choice of timing unclear",
+      "status": "unverified"
+    }
+  ],
+  "jobs": [
+    {
+      "key": "kite:17",
+      "company": "Kite Index",
+      "role": "Service Design Lead",
+      "url": "https://jobs.example.org/kite/17",
+      "checked": "2026-04-19",
+      "open": true,
+      "excluded": false,
+      "gates": {
+        "location": "pass"
+      },
+      "requirements": [
+        {
+          "need": "Propose an intervention after analysing a service problem",
+          "weight": 2,
+          "must": true,
+          "evidence": [
+            "E1"
+          ]
+        },
+        {
+          "need": "Share findings with a director",
+          "weight": 2,
+          "must": true,
+          "evidence": [
+            "E2"
+          ]
+        },
+        {
+          "need": "Compare rates in a service pilot",
+          "weight": 2,
+          "must": true,
+          "evidence": [
+            "E3"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "lumen:8",
+      "company": "Lumen Desk",
+      "role": "Workflow Strategist",
+      "url": "https://jobs.example.org/lumen/8",
+      "checked": "2026-04-19",
+      "open": true,
+      "excluded": false,
+      "gates": {
+        "location": "pass"
+      },
+      "requirements": [
+        {
+          "need": "Propose an intervention after analysing a service problem",
+          "weight": 2,
+          "must": true,
+          "evidence": [
+            "E1"
+          ]
+        },
+        {
+          "need": "Share findings with a director",
+          "weight": 2,
+          "must": true,
+          "evidence": [
+            "E2"
+          ]
+        },
+        {
+          "need": "Lead enterprise workshops",
+          "weight": 1,
+          "must": false,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "key": "loom:2",
+      "company": "Fable Loom",
+      "role": "Onboarding Specialist",
+      "url": "https://jobs.example.org/loom/2",
+      "checked": "2026-04-19",
+      "open": true,
+      "excluded": false,
+      "gates": {
+        "location": "pass"
+      },
+      "requirements": [
+        {
+          "need": "Propose an intervention after analysing a service problem",
+          "weight": 2,
+          "must": true,
+          "evidence": [
+            "E1"
+          ]
+        },
+        {
+          "need": "Train staff on a new process",
+          "weight": 2,
+          "must": true,
+          "evidence": [
+            "E8"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "studio:9",
+      "company": "Cloud Theatre",
+      "role": "Training Coordinator",
+      "url": "https://jobs.example.org/studio/9",
+      "checked": "2026-04-19",
+      "open": true,
+      "excluded": false,
+      "gates": {
+        "location": "pass"
+      },
+      "requirements": [
+        {
+          "need": "Share findings with a director",
+          "weight": 2,
+          "must": true,
+          "evidence": [
+            "E2"
+          ]
+        },
+        {
+          "need": "Train staff on a new process",
+          "weight": 2,
+          "must": true,
+          "evidence": [
+            "E8"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sail:25",
+      "company": "Linen Sail",
+      "role": "Adoption Lead",
+      "url": "https://jobs.example.org/sail/25",
+      "checked": "2026-04-19",
+      "open": true,
+      "excluded": false,
+      "gates": {
+        "location": "pass"
+      },
+      "requirements": [
+        {
+          "need": "Compare rates in a service pilot",
+          "weight": 2,
+          "must": true,
+          "evidence": [
+            "E3"
+          ]
+        },
+        {
+          "need": "Train staff on a new process",
+          "weight": 2,
+          "must": true,
+          "evidence": [
+            "E8"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "oak:1",
+      "company": "Oak Studio",
+      "role": "Service Planner",
+      "url": "https://jobs.example.org/oak/1",
+      "checked": "2026-04-19",
+      "open": true,
+      "excluded": false,
+      "gates": {
+        "location": "pass"
+      },
+      "requirements": [
+        {
+          "need": "Propose an intervention after analysing a service problem",
+          "weight": 2,
+          "must": true,
+          "evidence": [
+            "E1"
+          ]
+        },
+        {
+          "need": "Choose between alternative schedules",
+          "weight": 2,
+          "must": true,
+          "evidence": [
+            "E9"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "tally:8",
+      "company": "Tally Bay",
+      "role": "Change Lead",
+      "url": "https://jobs.example.org/tally/8",
+      "checked": "2026-04-19",
+      "open": true,
+      "excluded": false,
+      "gates": {
+        "location": "pass"
+      },
+      "requirements": [
+        {
+          "need": "Train staff on a new process",
+          "weight": 2,
+          "must": true,
+          "evidence": [
+            "E8"
+          ]
+        },
+        {
+          "need": "Choose between alternative schedules",
+          "weight": 2,
+          "must": true,
+          "evidence": [
+            "E9"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "fern:41",
+      "company": "Fern Tools",
+      "role": "Implementation Lead",
+      "url": "https://jobs.example.org/fern/41",
+      "checked": "2026-04-19",
+      "open": false,
+      "excluded": false,
+      "gates": {
+        "location": "pass"
+      },
+      "requirements": [
+        {
+          "need": "Propose an intervention after analysing a service problem",
+          "weight": 2,
+          "must": true,
+          "evidence": [
+            "E1"
+          ]
+        },
+        {
+          "need": "Train staff on a new process",
+          "weight": 2,
+          "must": true,
+          "evidence": [
+            "E8"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "west:2",
+      "company": "West Bay Library",
+      "role": "Branch Coordinator",
+      "url": "https://jobs.example.org/west/2",
+      "checked": "2026-04-19",
+      "open": true,
+      "excluded": true,
+      "gates": {
+        "location": "pass"
+      },
+      "requirements": [
+        {
+          "need": "Share findings with a director",
+          "weight": 2,
+          "must": true,
+          "evidence": [
+            "E2"
+          ]
+        },
+        {
+          "need": "Choose between alternative schedules",
+          "weight": 2,
+          "must": true,
+          "evidence": [
+            "E9"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ink:88",
+      "company": "Ink Relay",
+      "role": "Programme Associate",
+      "url": "https://jobs.example.org/ink/88",
+      "checked": "2026-04-19",
+      "open": true,
+      "excluded": false,
+      "gates": {
+        "location": "pass"
+      },
+      "requirements": [
+        {
+          "need": "Share findings with a director",
+          "weight": 2,
+          "must": true,
+          "evidence": [
+            "E2"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "moss:3",
+      "company": "Mossline",
+      "role": "Adoption Manager",
+      "url": "https://jobs.example.org/moss/3",
+      "checked": "2026-04-19",
+      "open": true,
+      "excluded": false,
+      "gates": {
+        "location": "pass",
+        "onsite days": "unknown"
+      },
+      "requirements": [
+        {
+          "need": "Compare rates in a service pilot",
+          "weight": 2,
+          "must": true,
+          "evidence": [
+            "E3"
+          ]
+        },
+        {
+          "need": "Train staff on a new process",
+          "weight": 2,
+          "must": true,
+          "evidence": [
+            "E8"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "hatch:6",
+      "company": "Hatch Studio",
+      "role": "Impact Analyst",
+      "url": "https://jobs.example.org/hatch/6",
+      "checked": "2026-04-19",
+      "open": true,
+      "excluded": false,
+      "gates": {
+        "location": "fail"
+      },
+      "requirements": [
+        {
+          "need": "Compare rates in a service pilot",
+          "weight": 2,
+          "must": true,
+          "evidence": [
+            "E3"
+          ]
+        },
+        {
+          "need": "Quantify labour savings",
+          "weight": 2,
+          "must": true,
+          "evidence": [
+            "E5"
+          ]
+        }
+      ]
+    }
+  ],
+  "tracked": [
+    "ink:88"
+  ]
+}

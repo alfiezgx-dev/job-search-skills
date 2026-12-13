@@ -1,0 +1,44 @@
+{
+  "applications": [
+    {
+      "key": "demo:1", "family": "delivery", "geography": "gb", "level": "mid",
+      "events": [
+        {"stage": "sent", "at": "2024-03-01"},
+        {"stage": "confirmed", "at": "2024-03-02"},
+        {"stage": "confirmed", "at": "2024-03-03"},
+        {"stage": "interview", "at": "2024-03-22"},
+        {"stage": "rejected", "at": "2024-03-28"}
+      ]
+    },
+    {
+      "key": "demo:2", "family": "delivery", "geography": "gb", "level": "mid",
+      "events": [{"stage": "confirmed", "at": "2024-03-07"}]
+    },
+    {
+      "key": "demo:3", "family": "operations", "geography": "gb", "level": "mid",
+      "events": [
+        {"stage": "confirmed", "at": "2024-03-01"},
+        {"stage": "interview", "at": "2024-03-23"}
+      ]
+    },
+    {
+      "key": "demo:4", "family": "operations", "geography": "gb", "level": "mid",
+      "events": [
+        {"stage": "sent", "at": "2024-03-08"},
+        {"stage": "rejected", "at": "2024-03-12"}
+      ]
+    },
+    {
+      "key": "demo:5", "family": "delivery", "geography": "gb", "level": "mid",
+      "events": [{"stage": "sent", "at": "2024-03-31"}]
+    },
+    {
+      "key": "demo:6", "family": "operations", "geography": "gb", "level": "mid",
+      "events": [{"stage": "uncertain", "at": "2024-02-01"}]
+    },
+    {
+      "key": "demo:7", "family": "delivery", "geography": "gb", "level": "mid",
+      "events": [{"stage": "prepared", "at": "2024-03-02"}]
+    }
+  ]
+}

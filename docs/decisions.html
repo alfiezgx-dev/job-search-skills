@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>What could change the shortlist? · Job Search, with Receipts</title>
+<meta name="description" content="Try three questions with a fictional job seeker. See which roles could open up with evidence and which ones stay off the shortlist.">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#13243c;--blue:#204edd;--green:#096448;--dim:#516076;--line:#d3d8de;--mono:ui-monospace,'SFMono-Regular',Consolas,monospace}
+body{margin:0;background:#f7f6f1;color:var(--ink);font:16px/1.5 system-ui,sans-serif;overflow-wrap:anywhere}
+header,main{width:min(1150px,91%);margin:auto}
+header,nav,.brand,.line,.choice,.job,.meter,summary{display:flex;align-items:center;gap:12px}
+header,.line,.job{justify-content:space-between}
+header{padding:20px 0;border-bottom:1px solid var(--line)}
+.brand{font-size:19px;font-weight:730;letter-spacing:-.7px}
+.brand svg{width:32px;flex:none}
+nav{gap:24px}
+a,button,summary{font:650 14px/1.4 system-ui,sans-serif;color:var(--blue);cursor:pointer}
+a{text-decoration:none;text-underline-offset:4px}
+a:hover{text-decoration:underline}
+button{background:none;border:none;padding:0}
+#language{color:var(--ink);border-left:1px solid #bec5cf;padding-left:22px}
+#language:hover,summary:hover{color:#1437a1;text-decoration:underline}
+#start{padding:11px 16px;border-radius:8px;color:white;background:var(--blue)}
+#start:hover{background:#153daf;text-decoration:none}
+:focus-visible{outline:3px solid #b35307;outline-offset:3px}
+main{display:grid;grid-template-columns:1fr 1.02fr;gap:7%;align-items:start;padding:42px 0 64px}
+main>*{min-width:0}
+h1,h2,h3,p,ul{margin:0}
+.micro{font:650 12px/1.4 var(--mono);letter-spacing:1.35px;text-transform:uppercase}
+#demo{display:flex;align-items:center;gap:10px;color:var(--blue)}
+#demo:before{content:'';width:27px;height:2px;background:currentColor}
+h1{font:normal clamp(48px,4.7vw,62px)/1.01 Georgia,'Times New Roman',serif;letter-spacing:-.046em;margin:19px 0 17px}
+h1 em{display:block;color:var(--blue)}
+:lang(zh-CN) h1{font-size:clamp(44px,4.2vw,55px);line-height:1.2;font-family:serif;letter-spacing:.01em}
+:lang(zh-CN) em{font-style:normal}
+#story{color:#41526a;max-width:49ch;line-height:1.55}
+.controls{margin:28px 0 10px}
+.controls h2{font-size:16px;letter-spacing:-.2px}
+.controls span,.note{font-size:13px;color:var(--dim)}
+#choices{display:grid;gap:8px;scroll-margin-top:16px}
+.choice{background:#fff;text-align:left;min-height:57px;padding:12px 15px;border:1px solid var(--line);border-radius:10px;color:var(--ink);font-size:15px;letter-spacing:-.15px;font-weight:590}
+.choice:hover{border-color:var(--blue)}
+.choice:before{content:'';flex:none;width:14px;height:14px;border:1.5px solid #a4afbf;border-radius:50%}
+.choice[aria-pressed=true]{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue);background:#edf2ff;color:#173fac}
+.choice[aria-pressed=true]:before{background:var(--blue);border-color:var(--blue);box-shadow:inset 0 0 0 3px white}
+.delta{margin-left:auto;font:700 16px/1.4 var(--mono);color:var(--green);white-space:nowrap;letter-spacing:0}
+.loss{color:#a03928}
+.neutral{color:var(--dim)}
+.note{margin-top:14px}
+#receipt{background:white;border-top:6px solid var(--ink);position:relative;padding:23px 30px 21px;border-radius:4px 4px 0 0;filter:drop-shadow(0 6px 12px #17284715);scroll-margin-top:15px}
+#receipt:after{content:'';position:absolute;left:0;right:0;bottom:-8px;height:9px;background:linear-gradient(135deg,#fff 50%,transparent 51%) 0 0/16px 100%,linear-gradient(-135deg,#fff 50%,transparent 51%) 0 0/16px 100%}
+#receipt h2{color:var(--blue)}
+.barcode{width:88px;height:21px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 5px,transparent 5px 7px,var(--ink) 7px 11px,transparent 11px 13px,var(--ink) 13px 14px,transparent 14px 17px)}
+#totals{display:flex;gap:20px;align-items:center;margin:20px 0 15px}
+.count{font-size:13px;color:var(--dim);font-weight:550}
+.count strong{display:block;font:normal 59px/1 Georgia,serif;color:var(--ink);margin-bottom:3px}
+#after{color:var(--blue)}
+#totals svg{width:44px;flex:none;margin-bottom:16px}
+#stamp{margin-left:auto;margin-right:4px;border:3px double currentColor;color:var(--green);padding:6px 9px;border-radius:4px;transform:rotate(-7deg);text-align:center;max-width:38%;letter-spacing:1px}
+#receipt.withdraw #stamp{color:#a03928}
+.meter{gap:4px;margin:12px 0 20px}
+.meter span{height:8px;border-radius:2px;background:#e4e8ee;flex:1}
+.meter .base{background:var(--ink)}
+.meter .add{background:var(--blue)}
+.meter .remove{background:repeating-linear-gradient(-45deg,#a03928 0 3px,#f6d5cd 3px 6px)}
+h3{font-size:16px;letter-spacing:-.2px;line-height:1.4}
+#ask{font-size:14px;color:#42516a;margin-top:5px}
+#changes{margin-top:18px;border-top:1px dashed #b5bdcc;padding-top:16px}
+ul{list-style:none;padding:0}
+.job{padding:11px 0;font-size:14px;font-weight:660;line-height:1.35;gap:7px}
+.job+.job{border-top:1px solid #e7e9ed}
+.job small{display:block;font-size:13px;color:var(--dim);font-weight:450;margin-top:3px}
+.tag{flex:none;padding:4px 8px;border-radius:5px;font-size:12px;font-weight:650;color:var(--dim);background:#eef0f3}
+.shortlist{color:var(--green);background:#def4eb}
+.verify{color:#854b09;background:#fff0d3}
+.tracked,.joint{color:#1b45bd;background:#e6edff}
+.joint{display:inline-block;margin:3px 0 0 6px;padding:2px 5px;font-size:11px}
+details{border-top:1px dashed #b5bdcc}
+summary{list-style:none;padding:14px 0 10px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';font-size:18px;margin-left:auto}
+details[open] summary:after{content:'−'}
+#back{display:none}
+@media(max-width:1050px){
+ main{gap:4%}
+ #receipt{padding:20px}
+ .choice{padding:11px 12px;gap:9px}
+ #totals{gap:12px}
+ #stamp{font-size:11px}
+}
+@media(max-width:820px){
+ main,header{width:min(580px,91%)}
+ header{flex-wrap:wrap;gap:9px;padding:14px 0}
+ .brand{font-size:17px;gap:8px}
+ .brand svg{width:27px}
+ nav{width:100%;justify-content:space-between;gap:10px}
+ nav a,#language{font-size:13px}
+ #language{position:absolute;right:max(4.5%,(100vw - 580px)/2);top:13px;padding:7px;border:none}
+ #start{padding:9px 12px}
+ main{display:block;padding:24px 0 40px}
+ #receipt{margin-top:22px}
+ #back{display:inline-block;margin-top:12px}
+ h1{font-size:clamp(39px,8.6vw,48px);margin:12px 0}
+ :lang(zh-CN) h1{font-size:35px}
+ #story{font-size:15px}
+ .controls{margin-top:18px}
+ .choice{font-size:14px;min-height:48px}
+ #choices{gap:6px}
+ .note{font-size:12px;margin-top:10px}
+}
+@media(max-width:460px){
+ #receipt{padding:17px}
+ .micro{font-size:11px;letter-spacing:1px}
+ .count{font-size:12px}
+ .count strong{font-size:49px}
+ #totals{gap:9px}
+ #totals svg{width:28px}
+ #stamp{padding:4px 5px;max-width:34%;font-size:10px}
+ .barcode{width:60px;height:17px}
+ .tag{font-size:11px;padding:4px 6px}
+ .job{font-size:13px}
+ .job small{font-size:12px}
+}
+@media(max-width:355px){
+ header,main{width:93%}
+ nav a,#language{font-size:12px}
+ #start{padding:8px}
+ nav{gap:5px}
+ .brand{font-size:15px}
+ h1{font-size:34px}
+ #receipt{padding:14px}
+ .job{flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:no-preference){.choice,#start{transition:background .16s,border-color .16s}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">
+  <svg aria-hidden="true" viewBox="0 0 36 40" fill="none"><path d="M3 2h30v36l-5-3-5 3-5-3-5 3-5-3-5 3Z" fill="#204edd" stroke="#204edd" stroke-width="2" stroke-linejoin="round"/><path d="M10 10h16m-16 5h9m-8 9 5 4 9-9" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  Job Search, with Receipts
+ </div>
+ <nav>
+  <a id="board" href="https://alfiezgx-dev.github.io/job-search-skills/">Sample board</a>
+  <a id="packet" href="https://alfiezgx-dev.github.io/job-search-skills/packet.html">Sample CV</a>
+  <button id="language" lang="zh-CN">中文</button>
+  <a id="start" href="https://github.com/alfiezgx-dev/job-search-skills#use-with-an-agent">Use your own CV ↗</a>
+ </nav>
+</header>
+<main>
+ <section>
+  <p class="micro" id="demo"></p>
+  <h1><span id="headline"></span> <em id="accent"></em></h1>
+  <p id="story"></p>
+  <div class="line controls"><h2 id="pick"></h2><span id="impact"></span></div>
+  <div id="choices" role="group" aria-labelledby="pick"></div>
+  <p id="privacy" class="note"></p>
+  <noscript>Enable JavaScript to try the fictional scenarios. 请启用 JavaScript 体验模拟场景。</noscript>
+ </section>
+ <section id="receipt" tabindex="-1" aria-labelledby="heading">
+  <div class="line"><h2 class="micro" id="heading"></h2><span class="barcode" aria-hidden="true"></span></div>
+  <div id="totals" role="status" aria-atomic="true">
+   <div class="count"><strong id="before"></strong><span id="current"></span></div>
+   <svg aria-hidden="true" viewBox="0 0 48 30" fill="none" stroke="#8491a4" stroke-width="2.5"><path d="M0 15h45M32 2l13 13-13 13"/></svg>
+   <div class="count"><strong id="after"></strong><span id="proposed"></span></div>
+   <span class="micro" id="stamp"></span>
+  </div>
+  <div class="meter" id="meter" aria-hidden="true"></div>
+  <h3 id="prompt"></h3>
+  <p id="ask"></p>
+  <h3 id="changes"></h3>
+  <ul id="changed"></ul>
+  <details id="fixed"><summary id="blockers"></summary><ul id="blocked"></ul></details>
+  <details id="rest"><summary id="others"></summary><ul id="same"></ul></details>
+  <a href="#choices" id="back"></a>
+ </section>
+</main>
+<script type="application/json" id="data">{"roles": [{"id": "kite:17", "company": "Kite Index", "role": "Service Design Lead", "role_zh": "\u670d\u52a1\u8bbe\u8ba1\u4e3b\u7ba1", "status": "shortlist", "reason": "Proposed the intervention", "reason_zh": "\u6709\u63d0\u51fa\u6539\u5584\u65b9\u6848\u7684\u8bc1\u636e"}, {"id": "lumen:8", "company": "Lumen Desk", "role": "Workflow Strategist", "role_zh": "\u5de5\u4f5c\u6d41\u7a0b\u7b56\u7565\u5e08", "status": "shortlist", "reason": "Design and collaboration documented", "reason_zh": "\u65b9\u6848\u8bbe\u8ba1\u4e0e\u534f\u4f5c\u5747\u6709\u636e\u53ef\u67e5"}, {"id": "loom:2", "company": "Fable Loom", "role": "Onboarding Specialist", "role_zh": "\u5165\u804c\u57f9\u8bad\u4e13\u5458", "status": "verify", "reason": "Needs a staff training example", "reason_zh": "\u7f3a\u5c11\u57f9\u8bad\u5458\u5de5\u7684\u5b9e\u4f8b"}, {"id": "moss:3", "company": "Mossline", "role": "Adoption Manager", "role_zh": "\u63a8\u5e7f\u7ecf\u7406", "status": "verify", "reason": "On-site days unresolved", "reason_zh": "\u5230\u5c97\u5929\u6570\u4ecd\u9700\u6838\u5b9e"}, {"id": "oak:1", "company": "Oak Studio", "role": "Service Planner", "role_zh": "\u670d\u52a1\u89c4\u5212\u5e08", "status": "verify", "reason": "Unclear who chose the timing", "reason_zh": "\u5c1a\u672a\u786e\u8ba4\u7531\u8c01\u9009\u62e9\u63d0\u9192\u65f6\u95f4"}, {"id": "sail:25", "company": "Linen Sail", "role": "Adoption Lead", "role_zh": "\u63a8\u5e7f\u5b9e\u65bd\u4e3b\u7ba1", "status": "verify", "reason": "Pilot results alone do not show coaching", "reason_zh": "\u8bd5\u70b9\u7ed3\u679c\u4e0d\u80fd\u8bc1\u660e\u5e26\u6559\u7ecf\u9a8c"}, {"id": "studio:9", "company": "Cloud Theatre", "role": "Training Coordinator", "role_zh": "\u57f9\u8bad\u534f\u8c03\u5458", "status": "verify", "reason": "Training responsibility unclear", "reason_zh": "\u5c1a\u672a\u786e\u8ba4\u672c\u4eba\u627f\u62c5\u57f9\u8bad\u804c\u8d23"}, {"id": "tally:8", "company": "Tally Bay", "role": "Change Lead", "role_zh": "\u53d8\u9769\u7ba1\u7406\u4e3b\u7ba1", "status": "verify", "reason": "Needs both training and timing decisions", "reason_zh": "\u57f9\u8bad\u548c\u9009\u62e9\u63d0\u9192\u65f6\u95f4\u4e24\u9879\u5747\u9700\u6838\u5b9e"}, {"id": "fern:41", "company": "Fern Tools", "role": "Implementation Lead", "role_zh": "\u5b9e\u65bd\u4e3b\u7ba1", "status": "skip", "reason": "Listing closed", "reason_zh": "\u5c97\u4f4d\u5df2\u5173\u95ed"}, {"id": "hatch:6", "company": "Hatch Studio", "role": "Impact Analyst", "role_zh": "\u6210\u6548\u5206\u6790\u5e08", "status": "skip", "reason": "Incompatible work location", "reason_zh": "\u5de5\u4f5c\u5730\u70b9\u4e0d\u7b26\u5408\u8981\u6c42"}, {"id": "west:2", "company": "West Bay Library", "role": "Branch Coordinator", "role_zh": "\u5206\u9986\u534f\u8c03\u5458", "status": "skip", "reason": "Outside the chosen sector", "reason_zh": "\u6c42\u804c\u8005\u5df2\u6392\u9664\u56fe\u4e66\u9986\u884c\u4e1a"}, {"id": "ink:88", "company": "Ink Relay", "role": "Programme Associate", "role_zh": "\u9879\u76ee\u4e13\u5458", "status": "tracked", "reason": "Already in the tracker", "reason_zh": "\u5df2\u5728\u8fdb\u5ea6\u8868\u4e2d"}], "scenarios": [{"id": "Q1", "kind": "question", "title": "Did Alex train staff?", "title_zh": "Alex \u4eb2\u81ea\u57f9\u8bad\u8fc7\u5458\u5de5\u5417\uff1f", "detail": "Check who ran the sessions and what staff practised. A team rollout alone cannot establish that Alex trained anyone.", "detail_zh": "\u6838\u5b9e\u8c01\u4e3b\u6301\u57f9\u8bad\u3001\u5458\u5de5\u7ec3\u4e60\u4e86\u4ec0\u4e48\u3002\u56e2\u961f\u63a8\u5e7f\u8fc7\u8fd9\u5957\u6d41\u7a0b\uff0c\u65e0\u6cd5\u5355\u72ec\u8bc1\u660e Alex \u4eb2\u81ea\u505a\u8fc7\u57f9\u8bad\u3002", "jobs": ["loom:2", "sail:25", "studio:9"]}, {"id": "Q2", "kind": "question", "title": "Who chose the timing?", "title_zh": "\u63d0\u9192\u65f6\u95f4\u662f\u8c01\u5b9a\u7684\uff1f", "detail": "Find out which schedules Alex compared and who chose the final one. Someone else could still have approved the pilot.", "detail_zh": "\u6838\u5b9e\u6bd4\u8f83\u8fc7\u54ea\u4e9b\u63d0\u9192\u65f6\u95f4\u3001\u8c01\u4f5c\u51fa\u9009\u62e9\u3002\u9009\u62e9\u63d0\u9192\u65f6\u95f4\u548c\u6279\u51c6\u8bd5\u70b9\u53ef\u4ee5\u7531\u4e0d\u540c\u7684\u4eba\u8d1f\u8d23\u3002", "jobs": ["oak:1"]}, {"id": "Q3", "kind": "question", "title": "Can we prove hours saved?", "title_zh": "\u80fd\u8bc1\u5b9e\u8282\u7701\u4e86\u591a\u5c11\u5de5\u65f6\u5417\uff1f", "detail": "Check the time log before using the estimate. Even solid evidence would leave a location conflict at Hatch Studio.", "detail_zh": "\u5199\u8fdb\u7b80\u5386\u524d\u987b\u6838\u5bf9\u5de5\u65f6\u8bb0\u5f55\u3002\u5373\u4f7f\u6570\u5b57\u5c5e\u5b9e\uff0cHatch Studio \u7684\u5de5\u4f5c\u5730\u70b9\u4ecd\u4e0d\u7b26\u5408\u8981\u6c42\u3002", "jobs": []}, {"id": "Q1 + Q2", "kind": "pair", "title": "What if both check out?", "title_zh": "\u4e24\u9879\u90fd\u80fd\u8bc1\u5b9e\u5462\uff1f", "detail": "Confirm training and the choice of timing independently. One employer needs both. The other four need one or the other.", "detail_zh": "\u5206\u522b\u6838\u5b9e\u57f9\u8bad\u804c\u8d23\u548c\u65f6\u95f4\u9009\u62e9\u3002\u56db\u4e2a\u5c97\u4f4d\u53ea\u7f3a\u5176\u4e2d\u4e00\u9879\uff0c\u53e6\u4e00\u4e2a\u5c97\u4f4d\u8981\u6c42\u4e24\u9879\u540c\u65f6\u6210\u7acb\u3002", "jobs": ["loom:2", "oak:1", "sail:25", "studio:9", "tally:8"]}, {"id": "E1", "kind": "withdraw", "title": "Withdraw the design claim", "title_zh": "\u64a4\u56de\u63d0\u51fa\u65b9\u6848\u7684\u8bf4\u6cd5", "detail": "Suppose Alex observed the pilot but never proposed it. Revisit both drafts. Keep the team's rollout separate from Alex's own contribution.", "detail_zh": "\u5047\u5982 Alex \u53ea\u89c2\u5bdf\u4e86\u8bd5\u70b9\uff0c\u5e76\u672a\u63d0\u51fa\u65b9\u6848\uff0c\u4e24\u4efd\u6750\u6599\u90fd\u5e94\u590d\u6838\u3002\u56e2\u961f\u63a8\u5e7f\u89c4\u6a21\u4ecd\u7136\u8981\u548c\u4e2a\u4eba\u8d21\u732e\u5206\u5f00\u8868\u8ff0\u3002", "jobs": ["kite:17", "lumen:8"]}]}</script>
+<script>
+'use strict'
+const $ = id => document.getElementById(id)
+const {roles,scenarios} = JSON.parse($('data').textContent)
+const baseline = roles.filter(r => r.status === 'shortlist').length
+const singles = new Set(scenarios.filter(s => s.kind === 'question').flatMap(s => s.jobs))
+const possible = new Set(scenarios.filter(s => s.kind !== 'withdraw').flatMap(s => s.jobs))
+const blocked = roles.filter(r => r.status !== 'shortlist' && !possible.has(r.id))
+let selected = scenarios[0]
+let zh = new URLSearchParams(location.search).get('lang')?.startsWith('zh') || false
+const t = (en,cn) => zh ? cn : en
+const field = (item,key) => zh ? item[key + '_zh'] || item[key] : item[key]
+const el = (tag,cls,label='') => {
+  const node = document.createElement(tag)
+  node.className = cls
+  node.textContent = label
+  return node
+}
+const put = (id,en,cn) => { $(id).textContent = t(en,cn) }
+const number = n => t(n + (n===1 ? ' role' : ' roles'), n+' 个岗位')
+function job(r,status,joint=false) {
+  const row = el('li','job')
+  const name = el('div','',field(r,'role'))
+  if(joint) name.append(el('span','joint',t('Needs both','两项缺一不可')))
+  const original = status === r.status ? '' : t('Originally · ','原判依据 · ')
+  const info = el('small','',r.company + ' · ' + original + field(r,'reason'))
+  const labels = {shortlist:t('Shortlist','入围'),verify:t('Check','待核实'),skip:t('Skip','跳过'),tracked:t('Tracked','已跟进')}
+  name.append(info)
+  row.append(name,el('span','tag '+status,labels[status]))
+  return row
+}
+function receipt(){
+  const s = selected
+  const losing = s.kind === 'withdraw'
+  const diff = s.jobs.length
+  const next = baseline + (losing ? -diff : diff)
+  for(const [index,b] of [...$('choices').children].entries()){
+    b.setAttribute('aria-pressed',String(scenarios[index] === s))
+  }
+  $('receipt').classList.toggle('withdraw',losing)
+  put('heading','Shortlist receipt · '+s.id,'入围凭据 · '+s.id)
+  $('before').textContent = baseline
+  $('after').textContent = next
+  put('current','On the shortlist','当前入围')
+  if(losing){
+    put('proposed','Without proof','撤回证据后')
+    put('stamp','At risk','可能落选')
+    put('prompt','What if Alex can’t defend this claim?','如果这项说法经不起追问呢？')
+    put('changes',number(diff)+' would need another check',number(diff)+' 需要重新核实')
+  }else{
+    put('proposed','With proof','补充证据后')
+    put('stamp','If verified','仅限证实后')
+    put('prompt',s.kind==='pair'?'Evidence needed for both answers':'What would count as evidence?',
+        s.kind==='pair'?'两项都需要证据':'需要什么证据？')
+    if(diff) put('changes',number(diff)+' would join the shortlist',number(diff)+' 将进入候选名单')
+    else put('changes','No new roles would qualify','没有新增入围岗位')
+  }
+  $('meter').replaceChildren(...roles.map((_,i) => el('span',i<Math.min(baseline,next) ? 'base' :
+    i<Math.max(baseline,next) ? (losing?'remove':'add') : '')))
+  $('ask').textContent = field(s,'detail')
+  const changed = s.jobs.map(id=>roles.find(r=>r.id===id))
+  if(s.kind==='pair') changed.sort((a,b)=>Number(singles.has(a.id))-Number(singles.has(b.id)))
+  $('changed').replaceChildren(...changed.map(r=>job(r,losing?'verify':'shortlist',s.kind==='pair'&&!singles.has(r.id))))
+  const rest = roles.filter(r => !blocked.includes(r) && !changed.includes(r))
+  put('blockers','Why '+number(blocked.length)+' stay out in every scenario','为什么这 '+number(blocked.length)+' 始终无法入围')
+  put('others',number(rest.length)+' unchanged in this scenario','本次推演中其余 '+number(rest.length)+' 保持原判')
+  $('blocked').replaceChildren(...blocked.map(r=>job(r,r.status)))
+  $('same').replaceChildren(...rest.map(r=>job(r,r.status)))
+  $('fixed').open = !diff
+}
+function render(){
+  document.documentElement.lang = zh?'zh-CN':'en'
+  document.title = t('What could change the shortlist?','哪些岗位能入围？')+' · Job Search, with Receipts'
+  $('language').lang = zh?'en':'zh-CN'
+  put('language','中文','English')
+  put('board','Sample board','岗位看板')
+  put('packet','Sample CV','简历样例')
+  put('start','Use your own CV ↗','用自己的简历试试 ↗')
+  put('demo','Fictional example · '+number(roles.length),'虚构示例 · '+number(roles.length))
+  put('headline','What could change','补上哪些证据，')
+  put('accent','the shortlist?','能多入围几家？')
+  put('story','Alex, a library coordinator, wants to switch fields. The team rolled out pickup reminders at 12 branches. Only two measured the results.',
+      'Alex 是图书馆服务协调员，想转行。团队把取书提醒推广到 12 家分馆，只有两家分馆记录了试点效果。')
+  put('pick','Try a scenario','选择一种情况')
+  put('impact','Change in roles','入围数变化')
+  put('privacy','The original shortlist stays at '+baseline+'. No uploads or saved changes.',
+      '原名单始终保留 '+baseline+' 个岗位。这里不会上传或保存任何内容。')
+  put('back','↑ Try another scenario','↑ 试试其他情况')
+  $('choices').replaceChildren(...scenarios.map(s=>{
+    const button = el('button','choice',field(s,'title'))
+    const n = s.jobs.length
+    const loss = s.kind==='withdraw'
+    button.append(el('span','delta '+(!n?'neutral':loss?'loss':''),!n?'0':(loss?'−':'+')+n))
+    button.setAttribute('aria-controls','receipt')
+    button.onclick = ()=>{
+      selected = s
+      receipt()
+      if(matchMedia('(max-width:820px)').matches || $('receipt').getBoundingClientRect().top < 0){
+        $('receipt').focus({preventScroll:true})
+        $('receipt').scrollIntoView()
+      }
+    }
+    return button
+  }))
+  receipt()
+}
+$('back').onclick = event=>{
+  event.preventDefault()
+  $('choices').querySelector('[aria-pressed=true]').focus({preventScroll:true})
+  $('choices').scrollIntoView()
+}
+$('language').onclick = ()=>{zh=!zh;render()}
+render()
+</script>
+</body>
+</html>

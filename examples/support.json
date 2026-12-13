@@ -1,0 +1,10 @@
+{
+  "summary": ["E1", "E2", "E3"],
+  "job.0": ["E1"],
+  "job.0.bullet.0": ["E1"],
+  "job.0.bullet.1": ["E2", "E3"],
+  "job.0.bullet.2": ["E2", "E4"],
+  "answer.0": ["E1", "E2", "E7"],
+  "answer.1": ["E2", "E3", "E4"],
+  "interview": ["E3", "E4"]
+}

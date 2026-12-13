@@ -32,3 +32,9 @@ __pycache__/
 !assets/board.html
 !docs/index.html
 !docs/packet.html
+!examples/outcomes.json
+!examples/support.json
+!examples/portfolio.json
+!examples/questions.json
+!assets/decisions.html
+!docs/decisions.html

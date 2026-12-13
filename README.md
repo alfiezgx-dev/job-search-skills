@@ -1,15 +1,31 @@
 # Job Search, with Receipts
 
-[**Explore the shortlist**](https://alfiezgx-dev.github.io/job-search-skills/) · [**Preview an application**](https://alfiezgx-dev.github.io/job-search-skills/packet.html) · [简体中文](README.zh-CN.md) · [Get started](#use-with-an-agent)
+[**Try 12 jobs and 3 questions**](https://alfiezgx-dev.github.io/job-search-skills/decisions.html) · [**Shortlist**](https://alfiezgx-dev.github.io/job-search-skills/) · [**Printable application**](https://alfiezgx-dev.github.io/job-search-skills/packet.html) · [简体中文](README.zh-CN.md) · [Install](#use-with-an-agent)
 
 [![Offline tests](https://github.com/alfiezgx-dev/job-search-skills/actions/workflows/test.yml/badge.svg)](https://github.com/alfiezgx-dev/job-search-skills/actions/workflows/test.yml) [![MIT](https://img.shields.io/badge/license-MIT-186450)](LICENSE) ![Python](https://img.shields.io/badge/Python-3.10%2B-2450c7)
 
-**Attach one CV to your AI assistant. Get a clear account of your strengths, a shortlist you can challenge and a tailored application you can print.**
+**Which missing detail in your CV could change where you apply?**
 
-You can start without a target title. The assistant looks for decisions you've made, finds teams facing similar problems and tells you what a recruiter might question. You choose where to apply and submit on the employer's site. Bring back a short status note to update your tracker.
+Start with one CV in your AI assistant. Find the work behind your job title, check live openings, prepare an application and track replies. When a fact changes, see which drafts and interview questions need another look.
 
-> **Five jobs match every skill on paper. Only one belongs on the shortlist.**
-> One closed. One is in an excluded industry. One needs a sponsorship check. You already applied to another. Meanwhile, the role at 75% is missing only a preference.
+## Three questions. Only two change the shortlist.
+
+Alex's team rolled out library reminders to 12 branches. Two branches measured the result. Alex wants to move into a different industry. Across [12 fictional openings](https://alfiezgx-dev.github.io/job-search-skills/decisions.html), two qualify today.
+
+| What could Alex substantiate? | Additional eligible roles | Why it matters |
+| --- | ---: | --- |
+| Personally trained staff | +3 | Three roles need a training example |
+| Compared schedules and chose the timing | +1 | One role requires a planning decision |
+| Both of the above | **+5** | One more employer needs both |
+| A large time saving | 0 | A location restriction still applies |
+
+**No answer changes the facts automatically.** Each scenario reruns the same checks. A candidate who did neither should say so. If Alex only observed the pilot, withdrawing the design claim reopens both original decisions for review.
+
+- **[Choose a question](docs/leverage.md)** by comparing single answers and pairs across all the jobs worth considering.
+- **[Correct one fact](skills/job-search/references/proof.md)** and find the affected passages in indexed CVs, application answers and interview prompts. Keep the original sent copies intact.
+- **[Compare interview results](docs/outcomes.md)** after equal follow-up. In the example, one job family looks worse on day 21. A day later the two are tied.
+
+[Reproduce the benchmark](benchmarks/README.md) · 400 synthetic roles, 143 scenarios, the same decisions as a full rescreen. Local computation took 72 ms versus 1,520 ms in one five-run comparison. Smaller examples saw smaller gains. No claim about interview rates.
 
 [![Interactive job review showing five full matches and why a 75 percent match still qualifies](assets/preview.jpg)](https://alfiezgx-dev.github.io/job-search-skills/)
 
@@ -25,7 +41,7 @@ npx skills add alfiezgx-dev/job-search-skills --skill job-search
 
 Attach a redacted CV **in your private assistant**, never on GitHub. Give it this prompt.
 
-> Use job-search with my attached CV. Show what I do unusually well and why. Find up to three live roles where I could defend my experience in an interview. Prepare the strongest application, give me the official link and start a tracker. Keep my information private. I will submit it myself.
+> Use job-search with my attached CV. Explain my strongest evidence. What one question could change the most promising decisions? Find up to three live roles where I could defend my experience in an interview. Prepare the strongest application, give me the official link and start a tracker. Keep my information private. I will submit it myself.
 
 Location and hard exclusions help if you know them. The assistant can start with just a CV and flag unresolved details. With web access it can check official listings. Offline it works from supplied descriptions and labels live availability unknown. It never needs a mailbox password or access to a hiring account.
 

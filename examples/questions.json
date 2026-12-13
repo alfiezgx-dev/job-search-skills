@@ -1,0 +1,19 @@
+{
+  "questions": [
+    {
+      "id": "Q1",
+      "claim": "E8",
+      "ask": "What was your own role in training branch staff, if any?"
+    },
+    {
+      "id": "Q2",
+      "claim": "E9",
+      "ask": "Who chose the timing, and how were alternatives compared?"
+    },
+    {
+      "id": "Q3",
+      "claim": "E5",
+      "ask": "What measurements support the time saved, if any?"
+    }
+  ]
+}
