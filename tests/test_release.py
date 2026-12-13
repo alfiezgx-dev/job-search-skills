@@ -28,7 +28,8 @@ class ReleaseTests(unittest.TestCase):
         names = {p.relative_to(ROOT / 'docs').as_posix()
                  for p in (ROOT / 'docs').rglob('*') if p.is_file()}
         self.assertEqual(names, {'.nojekyll', 'index.html', 'ledger.md', 'packet.html', 'shortlist.md',
-                                 'leverage.md', 'decisions.html', 'outcomes.md', 'discovery.html'})
+                                 'leverage.md', 'decisions.html', 'outcomes.md', 'discovery.html',
+                                 'explore.html', 'explore.css', 'explore.js', 'explore-engine.js'})
 
     def test_fixture_domains(self):
         path = ROOT / 'examples'

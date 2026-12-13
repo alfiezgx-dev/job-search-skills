@@ -41,3 +41,4 @@ __pycache__/
 !docs/discovery.html
 !examples/directions.json
 !benchmarks/cases.json
+!docs/explore.html

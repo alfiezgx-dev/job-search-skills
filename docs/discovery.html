@@ -197,6 +197,7 @@ html:lang(zh-CN) label,html:lang(zh-CN) p{line-height:1.6}
 </main>
 <footer>
  <p data-zh="全部为虚构示例。本页不接收简历，不保存或发送选择，也不查询实时职位。仅在自己的私人助手中使用脱敏简历。">Fictional example only. This page accepts no CVs, saves or sends no answers and checks no live vacancies. Use a redacted CV in your private assistant.</p>
+ <a id="explore" href="explore.html" data-zh="试试你自己的经历 →">Try your own sentence →</a>
  <a id="start" href="https://github.com/alfiezgx-dev/job-search-skills#use-with-an-agent" data-zh="查看安装指南 ↗">Install the skill ↗</a>
 </footer>
 <script>
@@ -276,6 +277,7 @@ function render() {
   document.title = (zh ? '“跟进”具体指什么？' : 'What did “tracked” mean?') + ' · Job Search, with Receipts'
   $('language').lang = zh ? 'en' : 'zh-CN'
   $('decisions').href = decisionsURL + (zh ? '?lang=zh' : '')
+  $('explore').href = 'explore.html' + (zh ? '?lang=zh' : '')
   $('start').href = zh ? 'https://github.com/alfiezgx-dev/job-search-skills/blob/main/README.zh-CN.md#开始使用' : installURL
   for (const [node, en] of labels) node.textContent = zh ? node.dataset.zh : en
   show('answer', paths)

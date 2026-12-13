@@ -1,12 +1,22 @@
 # Job Search, with Receipts
 
-[**Try 12 jobs and 3 questions**](https://alfiezgx-dev.github.io/job-search-skills/decisions.html) · [**Shortlist**](https://alfiezgx-dev.github.io/job-search-skills/) · [**Printable application**](https://alfiezgx-dev.github.io/job-search-skills/packet.html) · [简体中文](README.zh-CN.md) · [Install](#use-with-an-agent)
+[**Try one sentence →**](https://alfiezgx-dev.github.io/job-search-skills/explore.html) · [简体中文](README.zh-CN.md) · [Use your CV](#use-with-an-agent) · [Run a workshop](benchmarks/workshop.md)
 
 [![Offline tests](https://github.com/alfiezgx-dev/job-search-skills/actions/workflows/test.yml/badge.svg)](https://github.com/alfiezgx-dev/job-search-skills/actions/workflows/test.yml) [![MIT](https://img.shields.io/badge/license-MIT-186450)](LICENSE) ![Python](https://img.shields.io/badge/Python-3.10%2B-2450c7)
 
 **What did your job title leave out?**
 
-Attach a CV in your private assistant. Get an overlooked strength, a second possible explanation and one question that separates them. Compare the work you want with what employers actually need. Then check openings, draft an application and track replies.
+“I checked item labels against a stock list.” Where else might that be useful? Try a **museum collections** task. One label disagrees with the register. A second object is missing from it. What can you safely record?
+
+[**Start with your own sentence**](https://alfiezgx-dev.github.io/job-search-skills/explore.html) or pick a sample. No account or installation. Correct the first guess, compare two directions and try a 20-minute exercise. Decide separately whether you can do the work and whether you want to keep doing it.
+
+The page uses local rules for 12 types of work. It may miss your phrasing. Reject every suggestion if needed. Leave names and identifying details out. Your writing stays in the page. A share card contains a public invitation and, only if selected, two preset labels. Preview it before downloading.
+
+**Want a conversation instead?** Paste this into your own assistant.
+
+> Ask me about one ordinary task. Give me two possible explanations and ask a question that leaves room for a third. Use my answer to write one honest CV line. Suggest an unexpected job, the strongest reason it might not fit and a small way to try the work.
+
+To go further, [use a redacted CV privately](#use-with-an-agent), [compare 12 fictional openings](https://alfiezgx-dev.github.io/job-search-skills/decisions.html), [inspect the shortlist](https://alfiezgx-dev.github.io/job-search-skills/) or [open a printable application](https://alfiezgx-dev.github.io/job-search-skills/packet.html).
 
 ## One line. Three possible careers.
 
@@ -63,7 +73,7 @@ Attach a redacted CV **in your private assistant**, never on GitHub. Give it thi
 
 Location and hard exclusions help if you know them. The assistant can start with just a CV and flag unresolved details. With web access it can check official listings. Offline it works from supplied descriptions and labels live availability unknown. It never needs a mailbox password or access to a hiring account.
 
-**No CLI?** Read the [main instructions](skills/job-search/SKILL.md), [conversation guide](skills/job-search/references/discovery.md), [review rules](skills/job-search/references/review.md) and [packet guide](skills/job-search/references/application.md). Share them in a private assistant that can read attachments and ask for the results in chat. File creation and browsing depend on the host. The public website runs a fictional example only.
+**No CLI?** Read the [main instructions](skills/job-search/SKILL.md), [conversation guide](skills/job-search/references/discovery.md), [choices and practice](skills/job-search/references/choices.md), [review rules](skills/job-search/references/review.md) and [packet guide](skills/job-search/references/application.md). Share them in a private assistant that can read attachments and ask for the results in chat. File creation and browsing depend on the host. The public site offers local exercises and fictional jobs. It cannot review a CV or search live listings.
 
 ## From first draft to interview
 
@@ -73,6 +83,8 @@ Location and hard exclusions help if you know them. The assistant can start with
 | Optional location, hard constraints and preferences | Employer links with check dates, priority, strongest evidence, recruiter objection and one next action per role |
 | A viable listing | A role-specific CV, copyable answers where permitted, a printable view and an interview question |
 | A short observation such as “the form timed out” | An updated history, duplicate protection and a concrete check before any retry |
+
+**When should I stop editing?** If the missing evidence is only in your interview notes, it will never reach the CV reader. The [review guide](skills/job-search/references/choices.md) and [local check](skills/job-search/scripts/next_move.py) compare required claims with the indexed CV. Verify the wording and employer instructions yourself. When another edit would change no decision, move on to personal review.
 
 **The candidate controls submission.** Open the official listing, review the attachment and imported fields, complete the form and submit yourself. Personal declarations and questions requiring independent authorship stay with you. The software never submits a form. A click is insufficient proof of delivery.
 

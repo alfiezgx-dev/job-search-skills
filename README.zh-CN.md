@@ -1,10 +1,20 @@
 # 从一份简历开始求职
 
-[**体验 12 个岗位、3 个问题**](https://alfiezgx-dev.github.io/job-search-skills/decisions.html?lang=zh) · [岗位看板](https://alfiezgx-dev.github.io/job-search-skills/) · [申请材料](https://alfiezgx-dev.github.io/job-search-skills/packet.html) · [English](README.md) · [MIT 许可](LICENSE)
+[**写一句经历试试 →**](https://alfiezgx-dev.github.io/job-search-skills/explore.html?lang=zh) · [用简历求职](#开始使用) · [带一场工作坊](benchmarks/workshop.md#简体中文) · [English](README.md) · [MIT 许可](LICENSE)
 
 **有些你每天都在做的事，可能正是另一个行业最需要的能力。**
 
-在自己的 AI 助手里上传一份简历。先看看哪段经历可能被低估，还有什么解释也说得通。再结合你愿意反复做的工作、雇主正在解决的问题和招聘要求，找出值得尝试的方向，准备申请，跟进结果。
+“我核对货架标签和库存清单。” 这件事还能用在哪儿？试试**博物馆藏品助理**的工作。一件展品的标签和登记册对不上，另一件根本没登记。你会怎么记录，哪些地方需要请人核查？
+
+[**写一句脱敏经历，或选一个例子**](https://alfiezgx-dev.github.io/job-search-skills/explore.html?lang=zh)。无需注册或安装。你可以纠正第一轮猜测，比较两个方向，用 20 分钟试做一项任务。做完分开回答两个问题。做得怎么样？还想再做吗？
+
+网页用本地规则识别 12 类工作，可能听不懂你的表述。全部选项都可以否定。请略去姓名、雇主等识别信息。原文留在本页，分享卡默认只有公开邀请，可以自选加入两个预设标签，预览后自行下载。
+
+**想直接对话？** 把这句话复制到自己的助手里。
+
+> 先问我一件做过的小事。给两种可能的解释，再问一个允许第三种答案的问题。根据我的回答写一句经得起追问的简历表述，给一个意想不到的职业方向、它可能不适合我的最强理由和一个试做任务。
+
+还可以[私下分析完整简历](#开始使用)、[比较 12 个虚构岗位](https://alfiezgx-dev.github.io/job-search-skills/decisions.html?lang=zh)、[查看岗位看板](https://alfiezgx-dev.github.io/job-search-skills/)或[打开可打印申请材料](https://alfiezgx-dev.github.io/job-search-skills/packet.html)。
 
 ## 一句简历，三种可能
 
@@ -63,7 +73,7 @@ npx skills add alfiezgx-dev/job-search-skills --skill job-search
 
 如果知道目标地区、明确不去的行业或其他硬性要求，可以一起写上。只给简历也能开始，缺失条件会标为待核实。联网助手会核对公司招聘页面。没有联网能力时，可以对给定岗位做分析，实时招聘状态会保留为未知。
 
-不用命令行也可以把[主流程](skills/job-search/SKILL.md)、[对话方法](skills/job-search/references/discovery.md)、[筛选说明](skills/job-search/references/review.md)和[申请材料说明](skills/job-search/references/application.md)一起交给能读附件的助手，要求它在对话里返回结果。能否联网、创建文件和长期保存进度取决于所用客户端。**不要把真实简历上传到 GitHub、公开演示或 Issue。**
+不用命令行也可以把[主流程](skills/job-search/SKILL.md)、[对话方法](skills/job-search/references/discovery.md)、[方向取舍与试做](skills/job-search/references/choices.md)、[筛选说明](skills/job-search/references/review.md)和[申请材料说明](skills/job-search/references/application.md)一起交给能读附件的助手，要求它在对话里返回结果。能否联网、创建文件和长期保存进度取决于所用客户端。**不要把真实简历上传到 GitHub、公开演示或 Issue。**
 
 ## 每一步能拿到什么
 
@@ -73,6 +83,8 @@ npx skills add alfiezgx-dev/job-search-skills --skill job-search
 | 地区偏好和限制条件，可选 | 岗位原文、核验日期、优先级、进入面试的理由、可能被质疑之处 |
 | 一个满足关键条件的岗位 | 定制简历、可复制的申请回答、打印版、面试追问和官方入口 |
 | 一条简短的进度反馈 | 记录材料版本、投递结果、面试阶段、待核实项和下一步 |
+
+**什么时候可以停改？** 如果关键证据只在面试笔记里，初筛的人就看不到。[复核指南](skills/job-search/references/choices.md)和[本地检查脚本](skills/job-search/scripts/next_move.py)会比对必备条件和简历里的证据索引。再由本人核对表述和雇主要求。下一次改动已经无法影响判断时，就进入最终审核。
 
 申请时由本人打开官方页面，核对资料、上传合适的简历、处理声明并点击提交。要求独立撰写的问题留给本人。系统不会自动群投或读取邮箱。把“某岗位提交后页面超时”这类简短反馈交给助手即可。确认页面和两封确认邮件如果对应同一岗位，只算一份。页面超时会标为待核实，避免重复投递。
 
