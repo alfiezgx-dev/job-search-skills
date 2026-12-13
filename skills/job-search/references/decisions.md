@@ -36,6 +36,23 @@ The baseline contains the actual shortlist. The hypothetical block reports addit
 - Name all counts as conditional. Do not show the potential gain as pressure to agree. Do not edit the evidence bank based on a scenario. When someone answers, update the claim to the exact facts given, including corrections and sources. Revisit every requirement that cites it and rescreen.
 - Run the same reasoning in prose if tools are unavailable. State what was checked, and avoid an exhaustive claim for a partial comparison.
 
+## Test a shared assumption
+
+A candidate may describe the same delivery in their summary, work history and project section. Three mentions can all depend on the same personal contribution. A source supports what was said. It cannot establish that the account is correct.
+
+1. Find the work that separates a preferred role from the best fallback. If the role needs independent authorship, distinguish what was written, run, tested or approved. If attribution conflicts or rests on an ambiguous team claim, treat it as unverified. Ask for the last concrete change and who made it. Never introduce a vague doubt merely to hold up a sound application.
+2. List the evidence IDs derived from that same action. Keep unrelated work separate. Run the hypothetical test on the group together, even if each claim could back up the others. Do not edit the source history to run a what-if.
+3. Give one comparison in ordinary language. “If you wrote the check, automation is worth pursuing. If you ran it and documented failures, software testing still has direct support.” If neither is viable, name the constraint. Avoid promising that a vacancy exists.
+4. If the correction is real, change the affected claims, dates or gates in a new private version and rerun screening and [draft review](proof.md). A closed posting or missing receipt is an employer or history update. Withdrawing candidate evidence cannot model it. Keep prior submissions intact.
+
+From the skill folder, use one or more already supported IDs from the [screening input](format.md).
+
+```sh
+python3 scripts/withdraw.py SEARCH.json E2 E5 --as-of YYYY-MM-DD
+```
+
+The example IDs stand for two claims from the same act. Substitute real IDs with sources, never an unverified claim. The output shows original shortlisted keys, those needing another check, surviving options and surviving roles with lower coverage. It prints no document text. Treat the results as conditional. It cannot discover which IDs share an assumption or detect a lie. If files are unavailable, remove the shared premise mentally and make the same comparison.
+
 ## Rehearse the fragile part
 
 Take the most consequential claim from withdrawals. Build a three-turn interview drill. Start with a question on personal ownership, then ask for the baseline, denominator or alternative explanation. Finish with a transfer question about the target employer. Give a defensible 45-second outline and a clear statement of the limit. Do not generate details to fill gaps or imply an employer asked these questions.

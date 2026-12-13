@@ -84,8 +84,8 @@
   copy.num = 0
   function privatePrompt(r) {
     return r
-      ? t('My possible strength is ' + r.title.toLowerCase() + '. Ask me for one real example and challenge that reading. Compare ' + r.near + ' and ' + r.far + ' by daily work, opportunity cost and evidence of demand. Give me one defensible CV line. Check my constraints before searching for live roles. I will review and submit myself.',
-          '我想核实自己是否擅长“' + r.title + '”。请先问我一个真实例子，主动寻找反例。比较' + r.near + '和' + r.far + '的日常工作、机会成本和需求依据。给我一条经得起追问的简历表述。在搜索真实岗位前核实我的限制条件，申请由我本人审核和提交。')
+      ? t('My possible strength is ' + r.title.toLowerCase() + '. Ask me for one real example and challenge that reading. Compare ' + r.near + ' and ' + r.far + ' by daily work, opportunity cost and evidence of demand. Apply the same pay, start date, location and schedule constraints to both. Show the fallback if a colleague made the decision. Give me one defensible CV line. Check my constraints before searching for live roles. I will review and submit myself.',
+          '我想核实自己是否擅长“' + r.title + '”。请先问我一个真实例子，主动寻找反例。比较' + r.near + '和' + r.far + '的日常工作、机会成本和需求依据。用同一组薪资、到岗、地点和工时限制筛选两者。若决定由同事做出，还能保留哪条路？给我一条经得起追问的简历表述。在搜索真实岗位前核实我的限制条件，申请由我本人审核和提交。')
       : t('I want to change fields. Ask me for a single task. Offer two possible readings and ask one question that allows a third answer. Then give me one accurate CV line, an unexpected direction, its strongest objection and a 20-minute experiment with invented inputs. Keep personal decisions distinct from team rules.',
           '我想转行。请先让我讲一件做过的事，提出两种解释，再问一个允许第三种答案的问题。听完后，给我一条真实简历表述、一个意外但有依据的方向、最强的反对理由和一项用虚构材料做的20分钟练习。区分个人做法和团队制度。')
   }
@@ -173,7 +173,7 @@
       const ids = hits.length === 1 ? [hits[0],alternates[hits[0]]] : hits.slice(0,3)
       const unique = [...new Set(ids)].filter(id=>id && route(id))
       const remaining = routes().filter(r=>!unique.includes(r.id))
-      const title = h3(t('Which statement can you confirm?','哪一句符合事实？'))
+      const title = h3(t('Which step did you personally perform?','哪一步是你亲手做的？'))
       const rejected = btn(t('None of these / I’m unsure','都不符合 / 我还不确定'),()=>{
         missing.replaceChildren(p(t('Leave this claim open. Pick a recent task and describe what you touched, changed or handed over. A job title alone cannot settle it.',
           '这条经历先不下结论。换一件具体的事，写清你处理、修改或交付了什么。只看头衔很难判断。')),
@@ -183,7 +183,9 @@
       const msg = !hits.length ? t('No clear match. Use a fresh example, or look through the actions below.','暂时没有明确匹配。可以换个例子，或查看下方的具体动作。')
         : hasReply && hits[0] !== s.first[0] ? t('Your detail suggests a different possibility. Only choose what you actually did.','补充细节后，出现了不同的可能。只选自己确实做过的事。')
         : t('These are possible readings. Choose only an action you can explain.','下面只是可能的解释，请只选能用实例说明的动作。')
-      choices.replaceChildren(title,note(msg),div('',...unique.map(id=>choose(route(id)))),
+      choices.replaceChildren(title,note(msg),
+        note(t('If you observed someone else or passed on a decision, say what you did yourself. You can reject every suggestion.',
+          '如果只是旁观或转达决定，请补充你本人做的事。所有选项都可以否定。')),div('',...unique.map(id=>choose(route(id)))),
         details(t('See other actions','看看其他可能'),div('',...remaining.map(choose))),rejected)
       missing.replaceChildren()
     }
@@ -240,8 +242,8 @@
     const draw = () => {
       s.priority = pick.value
       why.textContent = ({
-        now:t('Check paid openings for '+r.near+' first. You may learn less about the new field. Reconsider if the actual hours or hiring timeline do not work.',
-          '先核对“'+r.near+'”的有薪岗位。代价是可能少接触新领域。如果工时或入职时间不合适，就换方向。'),
+        now:t('Look first for paid openings as a '+r.near+'. Check your minimum pay, start deadline, hours and location for both paths. Keep the paid search moving even if you try the exercise.',
+          '先找“'+r.near+'”的有薪岗位。两个方向都要核实最低薪酬、最迟入职日、工时和地点。即使试做，也别耽误有薪岗位的申请。'),
         grow:t('Try the '+r.far+' task below before committing to training. Keep a paid search moving if time is tight. Change course if the task is unappealing.',
           '先试下方“'+r.far+'”的任务，再决定是否花时间培训。时间紧就同步寻找有薪工作。如果不喜欢这项任务，重新选方向。'),
         avoid:t('Set both suggestions aside. Keep the example as evidence and try a task you want to repeat.',
@@ -319,6 +321,14 @@
     panel.hidden = s.priority === 'avoid'
     return panel
   }
+  function publicFeedback() {
+    const link = make('a','',t('Test a fictional example on GitHub ↗','去 GitHub 评价虚构案例 ↗'))
+    link.href=repo+'/issues/1'
+    link.target='_blank'
+    link.rel='noreferrer noopener'
+    return div('stack',link,note(t('This opens a public thread. Discuss only the stock check sample. No answers travel with the link.',
+      '链接指向公开讨论，只讨论库存核对的虚构示例。链接不会带上你的回答。')))
+  }
   function screenThree() {
     const r=route(s.id)
     return div('',div('stack ready',steps(t('03   /   A skill to test','03   /   一个值得验证的能力')),
@@ -326,7 +336,7 @@
       div('row',back(t('Revisit your answer','修改回答'),2),btn(t('Try another task  →','换件事再试  →'),reset,'link'))),
       div('grid',evidence(r),paths(r)),exercise(r),div('handoff stack',
         handoff(r),note(t('The page does not save your work. Copy any private notes you want to keep before leaving.',
-          '本页不保存记录。离开前请自行复制需要保留的私人草稿。'))))
+          '本页不保存记录。离开前请自行复制需要保留的私人草稿。')),publicFeedback()))
   }
   // QR matrices encode only the two public, language-specific entry URLs.
   const qr = {

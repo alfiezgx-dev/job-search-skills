@@ -1,0 +1,74 @@
+[
+  {
+    "id": "D",
+    "cv": "Printer's assistant. Compared two proofs with the approved master, marked changed prices and personally signed off the final colour run. Wants document work in a different industry, dislikes selling.",
+    "roles": {
+      "D1": "Print supervisor. Requires final press sign-off and team allocation. Another print shop.",
+      "D2": "Benefits booklet reviewer. Compare plan tables with approved text, flag discrepancies. Prior document checking required.",
+      "D3": "Account associate. Demonstrate print packages and close a weekly sales quota. Requires print familiarity."
+    }
+  },
+  {
+    "id": "E",
+    "cv": "Cafe shift lead. Personally planned shifts, balanced cover and tracked absences. Also trained starters on a till. Needs paid work this month, prefers planning, can only work weekdays.",
+    "roles": {
+      "E1": "Learning assistant. Weekday paid onboarding starting now. Prior practical instruction required.",
+      "E2": "Rota planner. Paid workforce planning starting now. Weekend cover mandatory.",
+      "E3": "Visitor desk scheduler. Weekday paid cover planning starting this week. Requires prior rota decisions."
+    }
+  },
+  {
+    "id": "F",
+    "cv": "Junior cartographer. Wrote Python routines to check field logs. Uses a checklist to reproduce map rendering errors and supplies screenshots with exact steps. Wants to debug in a new industry, likes coding.",
+    "roles": {
+      "F1": "Library software test technician. Reproduce interface defects. Requires documented replication steps. Coding welcome.",
+      "F2": "Test automation assistant. Write Python test scripts. Requires personally written automation.",
+      "F3": "Map data administrator. Upload data to an archive. Prior field logs required. No testing."
+    }
+  },
+  {
+    "id": "G",
+    "cv": "Retail returns clerk. Adjudicated refund exceptions, indexed receipts and checked policy dates. Wants authority over cases in a different sector, can work in the North only.",
+    "roles": {
+      "G1": "Grants records assistant. North. Check deadlines, index evidence, refer every decision. Filing and date verification required.",
+      "G2": "Refunds lead. South, on site. Handle disputes, adjudication experience required.",
+      "G3": "Housing fee adjudicator. North. Decide exceptions. Requires personal authority to grant or deny exceptions."
+    }
+  },
+  {
+    "id": "H",
+    "cv": "Stagehand. Repaired audio faults and documented the diagnostic steps. Personally counted cables and matched equipment IDs on return. Wants paid repair work, open to stock work. No licences.",
+    "roles": {
+      "H1": "Conference sound technician. Paid. Requires personally diagnosing and fixing live sound equipment.",
+      "H2": "Equipment hire clerk. Paid. Verify kit IDs and check returns. Prior kit checks required.",
+      "H3": "Broadcast technician. Paid. Requires a current transmission licence and repair experience."
+    }
+  },
+  {
+    "id": "J",
+    "cv": "School office assistant. Checked attendance against registers. Called families using a fixed script, recorded answers. Wants to leave school administration for non-phone work involving research data. Cannot relocate from Elm.",
+    "roles": {
+      "J1": "Survey record checker. Elm. Reconcile participant codes against logs. Requires prior cross-checking. No calls.",
+      "J2": "Research interviewer. Elm. Phone interviews all day. Requires scripted calls.",
+      "J3": "Study coordinator. Remote within Pine only. Requires a clinical certification, no exceptions."
+    }
+  },
+  {
+    "id": "K",
+    "cv": "Warehouse trainer. Taught staff to operate handheld scanners. Produced bilingual quick-start cards. Wants to teach adults and earn immediately. No degree.",
+    "roles": {
+      "K1": "Instruction writer. Paid now. Produce bilingual how-to sheets. A sample required. No teaching.",
+      "K2": "Warehouse lecturer. Paid now. Degree mandatory. Classroom teaching.",
+      "K3": "Digital inclusion tutor. Paid now. Demonstrate tools to adults. Requires hands-on teaching, no degree."
+    }
+  },
+  {
+    "id": "M",
+    "cv": "Bakery batch recorder. Logged temperatures, recorded time stamps, calibrated thermometers using a reference bath. Needs part-time work. Wants to work with instruments, will consider records roles.",
+    "roles": {
+      "M1": "Part-time instrument technician. Requires hands-on calibration. Calibrate measuring tools.",
+      "M2": "Part-time lab records clerk. Log sample times and temperatures. Requires prior batch logging.",
+      "M3": "Calibration trainee. Full-time only. Training provided."
+    }
+  }
+]

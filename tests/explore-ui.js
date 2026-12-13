@@ -58,6 +58,9 @@ function exercise(frame) {
     check(get('#exercise .feedback').textContent, 'Missing reflection')
     fits('practice')
     check(!get('.handoff .prompt').textContent.includes(marker), 'Private text in prompt')
+    const issue = get('.handoff a')
+    check(issue.href === 'https://github.com/alfiezgx-dev/job-search-skills/issues/1' &&
+          issue.rel.includes('noreferrer'), 'Feedback must open a fixed public link')
     get('.ready .primary').click()
     check(get('#share').open && !get('#share input').checked, 'Sharing must start generic')
     const card = () => {

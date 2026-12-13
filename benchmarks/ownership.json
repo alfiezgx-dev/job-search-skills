@@ -1,0 +1,18 @@
+[
+  ["I trained the new ushers. Sorry, that was my supervisor. I only scheduled their shifts.", "scheduling"],
+  ["I checked the labels against the stock list. Hang on, that was Jo. I was off that day."],
+  ["The handover says I wrote the script to automate the import, but our analyst did that."],
+  ["I asked Priya to compare three venue options against our requirements."],
+  ["I never claimed I designed the returns policy. I followed the existing checklist.", "process"],
+  ["I compared three venue options against our requirements. Priya made the final choice.", "research"],
+  ["I scheduled the volunteers’ shifts last spring. This spring the coordinator took over.", "scheduling"],
+  ["My colleague booked the room, and I showed new volunteers how to print badges.", "teaching"],
+  ["我给新人排了班。记错了，排班的是店长，我只给新人示范了怎么收银。", "teaching"],
+  ["我写了个脚本自动汇总订单。说错了，那是我同事写的，我当时还没入职。"],
+  ["主管以为是我核对了标签和库存清单，其实是夜班的小周做的。"],
+  ["我请小林帮忙安排了下周的面试时间。"],
+  ["退换货规则不是我制定的，我只是给顾客解答退换货问题。", "support"],
+  ["我核对了每箱的标签和发货清单，差错是仓管改的。", "checking"],
+  ["以前是组长排班，从上个月起就由我给志愿者排班了。", "scheduling"],
+  ["同事负责联系厂家，我对比了三家供应商的报价和交货时间。", "research"]
+]

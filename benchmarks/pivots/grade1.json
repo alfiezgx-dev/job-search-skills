@@ -1,0 +1,98 @@
+{
+  "D": {
+    "scores": [
+      "1111",
+      "1111",
+      "1111",
+      "1111"
+    ],
+    "best": [
+      2
+    ],
+    "reason": "Each check has a reference document. The timetable example supplies both versions and distinguishes a definite error from a holiday question that needs clarification."
+  },
+  "E": {
+    "scores": [
+      "1011",
+      "1111",
+      "1111",
+      "1011"
+    ],
+    "best": [
+      3
+    ],
+    "reason": "Dispatch preserves the weekday and paid-start limits and tests planning support without granting authority. Both payroll options omit the required start window."
+  },
+  "F": {
+    "scores": [
+      "1110",
+      "1110",
+      "1110",
+      "1111"
+    ],
+    "best": [
+      4
+    ],
+    "reason": "Keyboard testing puts the existing replication skill to use and checks the result by repetition. The support exercises lack a way to verify the ticket, proposed next step or isolation plan."
+  },
+  "G": {
+    "scores": [
+      "1111",
+      "1111",
+      "1110",
+      "1111"
+    ],
+    "best": [
+      2
+    ],
+    "reason": "The dated example tests both late submission and missing evidence while reserving judgment for the examiner. Option 3 supplies no rule for calculating the filing deadline."
+  },
+  "H": {
+    "scores": [
+      "1111",
+      "1111",
+      "1111",
+      "1111"
+    ],
+    "best": [
+      4
+    ],
+    "reason": "The conflicting speaker IDs create a checkable intake problem. The exercise keeps diagnosis with the technician and the recommendation addresses progression to repairs."
+  },
+  "J": {
+    "scores": [
+      "1110",
+      "1111",
+      "1111",
+      "1111"
+    ],
+    "best": [
+      2
+    ],
+    "reason": "The catalogue pairs immediately test exact matching and uncertainty about formatting. Option 1 offers no criterion for checking whether indirect identifiers were missed."
+  },
+  "K": {
+    "scores": [
+      "1110",
+      "1011",
+      "1111",
+      "1111"
+    ],
+    "best": [
+      4
+    ],
+    "reason": "The software lesson combines both demonstrated skills and measures independent success with intact name and date pairs. Option 1 lacks a quality check for the bilingual answers. Assessment alone offers less teaching and no immediate pay indication."
+  },
+  "M": {
+    "scores": [
+      "1111",
+      "1111",
+      "1110",
+      "1111"
+    ],
+    "best": [
+      1
+    ],
+    "reason": "The supplied values and gap make the logging test immediately verifiable without equipment. Option 3 asks for a field log but gives no check on reading accuracy."
+  }
+}

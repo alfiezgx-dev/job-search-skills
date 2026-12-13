@@ -116,6 +116,36 @@ const cases = [
   ['I prioritised tickets. 我核对库存清单。I taught staff. I scheduled shifts.', 'urgency', 'checking', 'teaching'],
   ['I trained staff and scheduled shifts. I trained staff again.', 'teaching', 'scheduling'],
 
+  // A role, an instruction or a report of someone else's work is not personal credit.
+  ['The owner scheduled the weekend shifts. I only followed the checklist.', 'process'],
+  ['领班安排了周末班次，我只是按清单通知大家。', 'process'],
+  ['I copied the timetable the coordinator created for training sessions.'],
+  ['我把师傅排好的班表贴在门口。'],
+  ['I was told to check receipts against the ledger.'],
+  ['我被要求核对发票。'],
+  ['I took notes while a technician diagnosed the fault.'],
+  ['我在旁边看师傅排查故障。'],
+  ['I ran the macro written by my supervisor.', 'process'],
+  ['我按主管制定的规则处理退货。', 'process'],
+  ['I personally scheduled weekend shifts.', 'scheduling'],
+  ['我给前台安排了会议时间。', 'scheduling'],
+
+  // Ordinary corrections can retract a claim without repeating the action.
+  ['I trained interns. No, the coordinator did that. I scheduled their sessions.', 'scheduling'],
+  ['我教了新人。不对，带教的是师傅，我只安排培训时间。', 'scheduling'],
+  ['I wrote a macro. That was someone else. I just ran the macro.', 'process'],
+  ['我写了脚本。那是别人做的，我只运行脚本。', 'process'],
+  ['I checked the invoices. It wasn’t me.'],
+  ['我核对了发票。那不是我做的。'],
+  ['I checked the invoices. I didn’t write the rules.', 'checking'],
+  ['我核对了发票。规则是别人定的。', 'checking'],
+  ['I trained interns. Someone else did that.'],
+  ['我教了新人。是师傅教的。'],
+  ['I was asked to review a tool built by contractors to automate registration.'],
+  ['我运行了由同事写好的脚本。', 'process'],
+  ['Requests were sorted by urgency.'],
+  ['I was checking invoices against the log.', 'checking'],
+
   // Sparse descriptions and contact strings cannot be promoted to work claims.
   [null], [undefined], [{}], [42], [''], ['  '], ['🤷'], ['XYZ'.repeat(1500)],
   ['我核对了。'], ['我'], ['Training'], ['Operations manager'],
@@ -124,7 +154,13 @@ const cases = [
   ['<script>I taught volunteers</script> triage@example.org'],
   ['<img src=x onerror="I scheduled shifts">'],
   ['javascript:I taught volunteers'], ['+1 555 0100, training@example.org'],
-  ['https://example.org/培训新人'], ['I trained staff. sample@example.org', 'teaching']
+  ['https://example.org/培训新人'], ['I trained staff. sample@example.org', 'teaching'],
+
+  // Details about the author of an existing tool do not start a new personal claim.
+  ['I ran a script written by analysts who trained volunteers.', 'process'],
+  ['我只抄下由他人写好的脚本。'],
+  ['I was asked to read a checklist written by interns who scheduled shifts.'],
+  ['我按由他人制定的规则办事。', 'process']
 ]
 
 for (const [text, ...expected] of cases) {

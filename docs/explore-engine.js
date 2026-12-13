@@ -252,9 +252,13 @@
   }
 
   const correction = /^(?:(?:correction|(?:i )?actually|i meant|i misspoke|i was wrong|to be (?:clear|precise)|that was (?:wrong|incorrect))\b|(?:我)?(?:更正|纠正|说错了|写错了|其实|实际上|准确地?说|应该是|我的意思是))/
+  // A short retraction can refer back to the whole account. An explicit
+  // denial naming a task below still removes only that task.
+  const retraction = /^(?:no|(?:it|that) was(?: not|n't) me|(?:it|that) was someone else|someone else did (?:it|that)|i (?:did not|didn't|never) do (?:it|that)|不对|(?:我)?(?:说反了|记错了|搞错了)|[这那]不是我(?:做的|干的)?|[这那]?是[^我]{1,10}(?:做|干|办|写|排|教)的)$/
   const denial = /\b(?:not|no|never|neither|without|didn'?t|don'?t|doesn'?t|wasn'?t|haven'?t|hasn'?t|couldn'?t|can'?t|cannot|wouldn'?t)\b|没|未曾|从未|并非|不(?:是|曾|负责|会|能|用|需要|参与|涉及|做|管|再)|无权|[未不]$/
   const hypothetical = /\b(?:if|would|could|might|should|wish|want|hope|plan|going|asked|expected|required|supposed|learning|training|hired|assigned|aim|hoping|trying) to\b|\b(?:if|would|could|might|should|will|can|seeking|seeks|watched|observed|witnessed|saw|shadowed|supervised|delegated|asked)\b|如果|希望|想要?|打算|计划|将要|准备|要求我|让我|看着|看过|旁观|观摩|见过|学习|学会|听说|需要|招聘|自动$/
-  const otherActor = /\b(?:he|she|they|we|you|someone else|team|manager|supervisor|boss|coworker|colleague|system|software|staff|trainer|instructor|department|others?)\b|(?:^|[^给为帮向替跟对])(?:他|她|别人|其他人|同事|主管|经理|店长|组长|老板|老师|导师|团队|大家|系统|软件)(?:们|负责|来|在|帮我|已经|亲自|会|先|也|才|才是|当时|主要|自己)*$/
+  const indirect = /\b(?:told|instructed|invited|trained|taught|shown|learning|learned) (?:how )?to\b|\b(?:while|when|how|after|before) (?:an?|the|our|my|another) \w+|被要求|被安排|叫我|看见|在旁边看|我(?:让|请|要求)/
+  const otherActor = /^(?:an?|the|our|my|another) (?!.*\bi\b)|\b(?:he|she|they|we|you|someone else|team|manager|supervisor|boss|coworker|colleague|system|software|staff|trainer|instructor|department|others?)\b|(?:^|[^给为帮向替跟对])(?:他|她|别人|其他人|同事|主管|经理|店长|组长|领班|班长|老板|老师|导师|师傅|同学|搭档|工程师|团队|大家|系统|软件)(?:们|负责|来|在|帮我|已经|亲自|会|先|也|才|才是|当时|主要|自己)*$/
   const disowned = /\b(?:not me|not by me|by someone else|by my (?:team|manager|supervisor))\b|(?:的|由|是)(?:是|由)?(?:主管|经理|别人|同事|老板|店长|团队|系统|他人|其他人)|不是我|与我无关/
 
   function suggest(text, lang) {
@@ -273,9 +277,14 @@
       .split(/[.,;:。!?、\n]|[—–]|(?:\s-\s)/)
     const result = new Set()
     for (const raw of clauses) {
-      const clause = raw.trim()
+      // Running a macro written by someone else is still running it. Do
+      // not treat a description of its author as a second personal action.
+      const clause = raw
+        .replace(/\b(?:written|created|designed|built|drafted|prepared|set) by\b.*/, '')
+        .replace(/((?:运行|使用|执行|用|跑|按)了?)由(?=.{1,8}(?:写好?|编写|设计|开发|制定)的)/g, '$1')
+        .trim()
       if (!clause) continue
-      if (correction.test(clause)) result.clear()
+      if (correction.test(clause) || retraction.test(clause)) result.clear()
       if (disowned.test(clause)) {
         const rejected = firstAction(clause)
         if (rejected) result.delete(rejected.id)
@@ -294,7 +303,8 @@
           result.delete(act.id)
           break
         }
-        if (hypothetical.test(prefix) || otherActor.test(prefix)) break
+        if (/\b(?:were|was|been|are|is|being)$/.test(prefix) && /^[a-z-]+ed\b/.test(piece.slice(act.index))) break
+        if (hypothetical.test(prefix) || indirect.test(prefix) || otherActor.test(prefix)) break
         if (act.id === 'checking' && /^(?:核对|核验|复核|比对|校对)了?$/.test(piece.slice(act.index)) && !prefix.includes('把')) continue
         result.add(act.id)
       }

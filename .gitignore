@@ -42,3 +42,12 @@ __pycache__/
 !examples/directions.json
 !benchmarks/cases.json
 !docs/explore.html
+!benchmarks/pivots/answers.json
+!benchmarks/pivots/blind.json
+!benchmarks/pivots/grade1.json
+!benchmarks/pivots/grade2.json
+!benchmarks/pivots/key.json
+!benchmarks/pivots/mapping.json
+!benchmarks/pivots/round1.json
+!benchmarks/pivots/round2.json
+!benchmarks/ownership.json

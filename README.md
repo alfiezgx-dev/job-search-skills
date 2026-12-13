@@ -18,6 +18,14 @@ The page uses local rules for 12 types of work. It may miss your phrasing. Rejec
 
 To go further, [use a redacted CV privately](#use-with-an-agent), [compare 12 fictional openings](https://alfiezgx-dev.github.io/job-search-skills/decisions.html), [inspect the shortlist](https://alfiezgx-dev.github.io/job-search-skills/) or [open a printable application](https://alfiezgx-dev.github.io/job-search-skills/packet.html).
 
+## What if a colleague wrote the script?
+
+“I wrote a Python check” becomes “I ran a colleague’s check and documented how to reproduce the bug.” Software testing may still fit. Independent automation work needs different proof. Repeating the same story in three places can make one weak assumption look like three solid facts.
+
+[See all 8 fictional CVs, 24 jobs and 2 rounds](benchmarks/pivots/README.md) · [Challenge a fictional example](https://github.com/alfiezgx-dev/job-search-skills/issues/1)
+
+All four methods suggested the automation job before the correction. All four withdrew it afterwards. You can now [test linked claims together](skills/job-search/references/decisions.md#test-a-shared-assumption) to see which options survive. Check pay, start date, hours and location for the fallback too.
+
 ## One line. Three possible careers.
 
 > “Tracked lighting faults between shows.”

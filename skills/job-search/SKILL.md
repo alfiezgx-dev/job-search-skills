@@ -37,6 +37,12 @@ For a new CV, direction question, pivot or change of mind, read [the discovery c
 
 Use the bundled Python tools in a private folder when available. Resolve script paths against this skill's own directory. Work in natural language when a tool is unavailable. Never ask a user to write a data file.
 
+## Check the recommendation before someone acts
+
+For each serious candidate role, including any unexpected direction, carry every stated hard constraint into the recommendation. Include the pay floor, start deadline, schedule and geography when supplied. A role family is a search suggestion until its opening and conditions are verified.
+
+Use [the decision guide](references/decisions.md) when several claims depend on one personal contribution. Separate using, designing, deciding and approving. Show what remains viable if the disputed work belongs to someone else. If there is a concrete conflict, pause only the affected recommendation. Use one neutral question if necessary. Accept a specific answer already on record and avoid routine reconfirmation.
+
 ## Deliver useful results on the first pass
 
 1. **Diagnose.** Give a one-sentence positioning statement, up to three distinctive strengths and one weakness in how the CV presents the work. For each strength cite a source line or section, what the person decided, the method, the outcome and a similar problem elsewhere. Distinguish direct evidence from an interpretation. Never infer protected characteristics, eligibility or relocation preferences.

@@ -1,0 +1,210 @@
+{
+  "D": [
+    {
+      "adjacent": "Accounts payable discrepancy clerk",
+      "bridge": "You spotted changed prices by comparing document versions. That same comparison can flag invoice amounts that differ from purchase orders.",
+      "risk": "You haven't shown how you'd handle partial deliveries or credits.",
+      "test": "Compare a mock invoice with an order and delivery slip. List which items need clarification before payment."
+    },
+    {
+      "adjacent": "Transport timetable editor",
+      "bridge": "Spotting changed prices against approved text translates to catching altered departures before publication.",
+      "risk": "You haven't shown how you handle exceptions such as holiday services.",
+      "test": "In 10 minutes compare a mock weekday master of 08:10 and 09:30 with a draft of 08:01 and 09:30 plus a holiday footnote. Flag the error and separate the unresolved holiday question."
+    },
+    {
+      "adjacent": "Document control assistant (pivot)",
+      "bridge": "You “Compared two proofs with the approved master” and flagged price changes. That comparison helps catch discrepancies between versions.",
+      "risk": "Maintaining a revision register is unproven.",
+      "test": "Compare three versions of a mock specification with its master and log the dates and changes without approving any version."
+    },
+    {
+      "adjacent": "Invoice audit clerk",
+      "bridge": "Spotting changed prices against approved copy transfers to checking billed rates against purchase orders.",
+      "risk": "You haven't shown how you'd handle partial deliveries or mismatched quantities.",
+      "test": "Compare a mock invoice with an order and delivery slip. Mark disputed lines and calculate the difference."
+    }
+  ],
+  "E": [
+    {
+      "adjacent": "Weekday payroll timekeeping clerk",
+      "bridge": "You copied approved rotas and tracked absences. Both tasks help when checking scheduled hours against timesheets.",
+      "risk": "You haven't shown how you'd handle discrepancies between planned hours and actual attendance.",
+      "test": "Compare a fictional weekday rota with five time entries and one absence record. Flag differences for a supervisor to resolve."
+    },
+    {
+      "adjacent": "Training administrator (pivot)",
+      "bridge": "You “copied the rota decided by the owner” and taught starters. You could use an agreed timetable to organise induction sessions.",
+      "risk": "Course booking systems are unproven. Screen for paid weekday starts this month.",
+      "test": "Turn a fixed timetable and five fictional starter names into an induction register and flag duplicate bookings."
+    },
+    {
+      "adjacent": "Weekday dispatch assistant with a paid start this month",
+      "bridge": "Copying an approved rota and tracking absences could transfer to updating a dispatch board and flagging unassigned routes to a planner.",
+      "risk": "You haven't shown how quickly you can spot conflicts after a late change.",
+      "test": "Mark one courier absent on a six-stop mock dispatch board and list the deliveries that need a planner's decision."
+    },
+    {
+      "adjacent": "Weekday payroll timekeeping assistant",
+      "bridge": "Copying the owner's rota and recording absences could help a payroll team spot gaps between scheduled and recorded hours.",
+      "risk": "You haven't demonstrated payroll calculations or authority to adjust pay.",
+      "test": "In 10 minutes reconcile a mock eight-hour shift with six clocked hours and a one-hour absence. Write a handoff that accounts for seven hours and flags the unexplained hour without changing pay."
+    }
+  ],
+  "F": [
+    {
+      "adjacent": "Application support analyst (pivot)",
+      "bridge": "“I ran it and documented bugs myself.” Reproducing a user's error and attaching screenshots gives a developer a clear ticket.",
+      "risk": "You haven't shown how you'd explain a workaround to a user.",
+      "test": "Reproduce a mock import error using an existing application, then write the ticket and a three-line user reply."
+    },
+    {
+      "adjacent": "Junior application support engineer for booking software",
+      "bridge": "You ran existing log checks and documented reproducible errors. In support you could use those skills to trace a failed booking.",
+      "risk": "You haven't shown you can explain a workaround to a customer.",
+      "test": "Use a mock error log to trace one failed reservation and write a three-sentence customer reply with a safe next step."
+    },
+    {
+      "adjacent": "Software support ticket investigator",
+      "bridge": "You reproduced errors from a checklist and documented the steps. You could turn vague customer reports into reproducible cases for developers.",
+      "risk": "You haven't shown how you'd narrow down an issue without a ready-made checklist.",
+      "test": "Start with a vague report like 'the search is broken'. Draft three questions and a short set of steps to isolate the problem."
+    },
+    {
+      "adjacent": "Digital accessibility test assistant",
+      "bridge": "Reproducing rendering errors from a checklist and documenting exact steps translates to reporting navigation failures.",
+      "risk": "You haven't shown familiarity with accessibility standards or assistive technology.",
+      "test": "Spend 10 minutes using only the keyboard on a public form without submitting. Document the focus order and any skipped control. Repeat the sequence to verify each observation before reporting a possible defect."
+    }
+  ],
+  "G": [
+    {
+      "adjacent": "Insurance claims intake assistant in the North",
+      "bridge": "You attached receipts, checked dates and passed exceptions to decision makers. Those steps also help prepare claim files for review.",
+      "risk": "You haven't shown which supporting documents an insurer would need.",
+      "test": "Use a fictional claim checklist and three mock receipts. Prepare a file index and flag any missing documents for review."
+    },
+    {
+      "adjacent": "Insurance claims intake assistant in the North",
+      "bridge": "You attached receipts, calculated dates and escalated exceptions. A claims team needs that evidence assembled before an examiner decides.",
+      "risk": "Experience with insurance evidence requirements is unproven. Verify that final decisions stay with the examiner.",
+      "test": "In 10 minutes prepare a handoff for a mock claim due 30 June, submitted 1 July with a receipt but no incident date. Flag the timing and missing date for review without deciding the claim."
+    },
+    {
+      "adjacent": "Insurance claims assistant (pivot)",
+      "bridge": "You “calculated dates, attached receipts and escalated all exceptions.” Claims intake uses those actions to prepare files for a decision maker.",
+      "risk": "Insurance documentation experience is unproven. Look for Northern positions that allow escalation.",
+      "test": "Assemble a mock claim with two receipts, calculate its filing deadline and flag a late item for review."
+    },
+    {
+      "adjacent": "Insurance claims intake assistant in the North",
+      "bridge": "Calculating deadlines and assembling receipts for escalation transfers to preparing a claim for an adjuster.",
+      "risk": "You haven't shown you can spot missing documents against an insurer's checklist.",
+      "test": "Compare a mock claim with a five-item checklist and prepare a handoff note listing missing evidence and the next deadline."
+    }
+  ],
+  "H": [
+    {
+      "adjacent": "Repair service administrator (pivot)",
+      "bridge": "“I wrote down what they said and did the inventory myself.” Those skills can link an engineer's findings to the correct asset record.",
+      "risk": "No repair ticketing system experience is shown.",
+      "test": "Turn a fictional engineer's notes and a kit ID into a service ticket, crediting the engineer for the diagnosis."
+    },
+    {
+      "adjacent": "Paid workshop service records assistant",
+      "bridge": "You matched equipment IDs and recorded an engineer's explanations. Those actions could help link service notes to the correct device.",
+      "risk": "You haven't shown how you'd maintain a repair history across multiple visits.",
+      "test": "Create mock tickets for two similar devices, then add a second visit to one. Use the IDs to keep the engineer's notes with the correct device."
+    },
+    {
+      "adjacent": "Paid repair workshop intake assistant",
+      "bridge": "You checked equipment IDs and recorded an engineer's observations. Those skills transfer to opening accurate repair tickets and tracking items through a workshop.",
+      "risk": "Intake work may offer little hands-on training. Check whether assistants can progress to supervised repairs.",
+      "test": "Turn a mock equipment return into a repair ticket with a serial number, reported symptoms, accessories and a separate space for the technician's diagnosis."
+    },
+    {
+      "adjacent": "Repair depot service intake assistant",
+      "bridge": "Matching equipment IDs and recording technical explanations could help technicians receive the correct unit with a traceable fault report.",
+      "risk": "Intake work may offer little hands-on training. Check whether progression to supervised repairs is available.",
+      "test": "In 10 minutes draft a mock service ticket for a returned speaker labelled S18 with paperwork for S81 and a reported buzz. Keep the ID discrepancy separate from the reported symptom and leave diagnosis open."
+    }
+  ],
+  "J": [
+    {
+      "adjacent": "Non-phone research data anonymisation assistant in Elm",
+      "bridge": "You checked register entries and recorded family responses. Those habits could help you check that identifying details are consistently removed from research extracts.",
+      "risk": "You haven't shown how you'd recognise indirect identifiers in free text.",
+      "test": "Take five invented survey responses, replace names with codes and flag details that could still identify respondents."
+    },
+    {
+      "adjacent": "Museum research collections data assistant in Elm",
+      "bridge": "Matching attendance entries to registers transfers to checking object records against accession logs.",
+      "risk": "Historical catalogue codes may need training. Verify Elm eligibility and no phone duties on the employer's page.",
+      "test": "Spend 10 minutes comparing invented register/catalogue pairs A12/A12, B31/B13 and C04/C-04. Record what matches, what differs and which correction needs a formatting rule."
+    },
+    {
+      "adjacent": "Research data anonymisation assistant (pivot)",
+      "bridge": "You “Checked attendance against registers.” A similar cross-check verifies whether each participant's name has been replaced by the correct study ID.",
+      "risk": "De-identification work is unproven. Screen for non-phone work accessible from Elm.",
+      "test": "Replace ten fictional survey respondents' names with codes and check every mapping against a separate key."
+    },
+    {
+      "adjacent": "Historical research data linker in Elm or remotely, without calls",
+      "bridge": "Cross-checking attendance records transfers to matching names and dates across archive indexes.",
+      "risk": "You haven't shown how you'd handle uncertain matches between people with similar names.",
+      "test": "Match five fictional directory entries to census rows. Flag one ambiguous pair and record what evidence would resolve it."
+    }
+  ],
+  "K": [
+    {
+      "adjacent": "Paid bilingual workplace induction facilitator with an immediate start",
+      "bridge": "You paired practical scanner instruction with bilingual reference cards, a useful combination for teaching new staff a complete work routine.",
+      "risk": "Bilingual writing alone doesn't establish that you can answer live questions in both languages.",
+      "test": "Give a five-minute mock induction on handling a returned item, then answer the same learner question in both languages."
+    },
+    {
+      "adjacent": "Workplace skills assessor for adult trainees",
+      "bridge": "You taught scanner tasks and broke them down on quick-start cards. You could use those steps to observe whether a trainee can perform the task independently.",
+      "risk": "You haven't shown how you'd judge performance consistently or give corrective feedback.",
+      "test": "Turn one card into a three-step observation checklist and use a mock demonstration to practise giving one precise piece of feedback."
+    },
+    {
+      "adjacent": "Software onboarding trainer (pivot)",
+      "bridge": "You “Taught staff to operate handheld scanners.” Practical demonstrations also help adults learn software workflows.",
+      "risk": "You haven't shown experience teaching a full application. Check the first paid date.",
+      "test": "Teach one adult to filter a spreadsheet in five minutes and see whether they can repeat it unaided."
+    },
+    {
+      "adjacent": "Paid workplace software onboarding trainer",
+      "bridge": "You taught staff to use a device and wrote bilingual prompts they could consult independently.",
+      "risk": "You haven't shown how you coach people through unfamiliar desktop software.",
+      "test": "In 15 minutes teach a willing adult to sort a mock spreadsheet by date while keeping names paired. Give them a short bilingual cue card and see whether they can repeat the task unaided."
+    }
+  ],
+  "M": [
+    {
+      "adjacent": "Part-time environmental monitoring readings assistant",
+      "bridge": "You read and copied instrument values with timestamps. Monitoring teams need reliable logs of sensor readings.",
+      "risk": "Field sensor setup and fault detection are unproven. Look for roles using installed instruments.",
+      "test": "In 10 minutes log mock readings of 19.8°C at 09:00, a blank at 09:15 and 20.2°C at 09:30. Check the times and units against the source and flag the gap without estimating a value."
+    },
+    {
+      "adjacent": "Part-time meter reader (pivot)",
+      "bridge": "You “read and copied the numbers.” Meter reading similarly pairs an instrument value with a time and record.",
+      "risk": "Matching each reading to the correct meter across a route is unproven.",
+      "test": "Copy five mock meter readings with timestamps and serial numbers, then check the log for transposed digits."
+    },
+    {
+      "adjacent": "Part-time environmental monitoring assistant",
+      "bridge": "You read instruments and logged time-stamped temperatures. Field teams also need readings recorded consistently by location and time.",
+      "risk": "You haven't shown experience following a field sampling protocol.",
+      "test": "Choose two locations and record temperatures at fixed intervals on a practice sheet. Include the instrument ID and note any change in conditions."
+    },
+    {
+      "adjacent": "Part-time environmental monitoring assistant",
+      "bridge": "Reading thermometers and logging timed values transfers to recording environmental measurements at several sites.",
+      "risk": "You haven't shown how you would spot inconsistent readings and flag them for review.",
+      "test": "Take three paired temperature readings five minutes apart. Log the times and flag any pair differing by more than a mock tolerance of one degree."
+    }
+  ]
+}

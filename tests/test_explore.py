@@ -34,6 +34,7 @@ class ExploreTests(unittest.TestCase):
         for script in (DOCS / "explore.js", TESTS / "explore-ui.js"):
             subprocess.run(["node", "--check", script], check=True, timeout=15)
         subprocess.run(["node", TESTS / "explore-engine.cjs"], check=True, timeout=30)
+        subprocess.run(["node", ROOT / "benchmarks/ownership.cjs"], check=True, timeout=30)
 
     @unittest.skipUnless(shutil.which("google-chrome"), "Google Chrome unavailable")
     def test_browser(self):

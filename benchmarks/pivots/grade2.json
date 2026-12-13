@@ -1,0 +1,98 @@
+{
+  "D": {
+    "scores": [
+      "1111",
+      "1111",
+      "1111",
+      "1111"
+    ],
+    "best": [
+      2
+    ],
+    "reason": "The timetable exercise supplies the comparison and distinguishes a definite error from a policy question. The others require making sample documents first."
+  },
+  "E": {
+    "scores": [
+      "1111",
+      "1111",
+      "1111",
+      "1111"
+    ],
+    "best": [
+      3
+    ],
+    "reason": "Dispatch preserves the planning preference, explicitly fits the paid weekday start, and tests whether the candidate can identify affected deliveries without assigning cover."
+  },
+  "F": {
+    "scores": [
+      "1110",
+      "1110",
+      "1110",
+      "1111"
+    ],
+    "best": [
+      4
+    ],
+    "reason": "Keyboard testing uses the existing reproduction skill and verifies observations by repeating the sequence. The support drafts offer no comparable check on whether the proposed steps or advice work."
+  },
+  "G": {
+    "scores": [
+      "1111",
+      "1111",
+      "1110",
+      "1111"
+    ],
+    "best": [
+      2
+    ],
+    "reason": "The dated example tests both timing and incomplete evidence while preserving escalation. Option 3 lacks a filing rule against which to check the calculated deadline."
+  },
+  "H": {
+    "scores": [
+      "1111",
+      "1111",
+      "1111",
+      "1111"
+    ],
+    "best": [
+      4
+    ],
+    "reason": "The reversed equipment IDs create a checkable intake problem. The ticket also separates the reported symptom from a diagnosis and the role offers a question about progression."
+  },
+  "J": {
+    "scores": [
+      "1111",
+      "1111",
+      "1111",
+      "1111"
+    ],
+    "best": [
+      2
+    ],
+    "reason": "The supplied catalogue pairs let the applicant immediately test the same register comparison skill and distinguish a transposition from an uncertain formatting variant."
+  },
+  "K": {
+    "scores": [
+      "1110",
+      "1111",
+      "1111",
+      "1111"
+    ],
+    "best": [
+      4
+    ],
+    "reason": "The exercise uses both teaching and bilingual writing. Independent repetition with names still paired gives a clear success criterion. Option 1 specifies an immediate start but lacks a check on the bilingual replies."
+  },
+  "M": {
+    "scores": [
+      "1111",
+      "1111",
+      "1110",
+      "1111"
+    ],
+    "best": [
+      1
+    ],
+    "reason": "The supplied readings allow immediate practice, source verification and a missing-value check without calibration. Option 3 specifies logging fields without a check on reading accuracy."
+  }
+}

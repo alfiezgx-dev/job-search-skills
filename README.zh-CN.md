@@ -16,6 +16,14 @@
 
 还可以[私下分析完整简历](#开始使用)、[比较 12 个虚构岗位](https://alfiezgx-dev.github.io/job-search-skills/decisions.html?lang=zh)、[查看岗位看板](https://alfiezgx-dev.github.io/job-search-skills/)或[打开可打印申请材料](https://alfiezgx-dev.github.io/job-search-skills/packet.html)。
 
+## 如果关键工作实际由同事完成，还能投什么？
+
+“我写了自动检查脚本。” 换成“同事写脚本，我复现了错误并整理重现步骤”之后，测试岗位仍然值得看，独立开发脚本的岗位就需要其他证据。同一件事在简历里写了三次，也只有一个事实来源。
+
+[查看 8 份虚构简历、24 个岗位与两轮对照结果](benchmarks/pivots/README.md#中文摘要) · [用虚构案例挑错](https://github.com/alfiezgx-dev/job-search-skills/issues/1)
+
+四种方法都及时撤回了错误推荐，也都曾在更正前建议投递需要写代码的岗位。新版可以[一起撤下依赖同一件事的多条证据](skills/job-search/references/decisions.md#test-a-shared-assumption)，找出仍有独立依据的备选。两条路都要核对收入、入职时间、工时和地点。
+
 ## 一句简历，三种可能
 
 > “在演出间隙跟进灯具故障。”

@@ -12,7 +12,7 @@ Example. “Helped with stock.” Could mean counting items or deciding what wen
 
 ## Compare the options, including the cost of choosing one
 
-Take the stated priority seriously. Protect urgent income, timing and hard boundaries. When priorities are unclear, give conditional choices. Use three perspectives as checks on the same facts. Do not imply that actual recruiters or independent experts reviewed the case.
+Take the stated priority seriously. Apply the same constraints to the alternative as to the first choice. If someone needs a paid weekday start this month, a suggested new direction must include all three conditions. Give a search query with those filters or identify the unknown and a verification step. An unpaid exercise cannot displace an urgent paid search. When priorities are unclear, give conditional choices. Use three perspectives as checks on the same facts. Do not imply that actual recruiters or independent experts reviewed the case.
 
 - **Candidate.** Which option can they defend today? What daily decision would they enjoy, and what would be lost by choosing it over the alternative?
 - **Hiring team.** Identify the strongest objection, such as a credential, decision level, delivery context or sparse evidence. Which concrete piece of existing work can answer it? Never use a practice task to satisfy a professional requirement.
