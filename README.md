@@ -39,6 +39,8 @@ A web-enabled assistant searches and interprets the evidence. The [local scripts
 
 **Where did a promising job disappear?** The [second pass](skills/job-search/references/market-format.md#find-leads-dropped-before-review) scans overlooked headings beyond the first page and rotates through different search routes. A role you never saw needs a different search. A role you saw but never read needs another look. The audit tells those apart before you change your CV.
 
+With a [query budget](skills/job-search/references/market-format.md#split-a-limited-search-across-regions-and-sites), the planner rotates regions and hiring sites, mixing familiar titles with searches for the underlying work.
+
 ```sh
 python3 benchmarks/field.py
 python3 skills/job-search/scripts/market.py audit examples/market.json

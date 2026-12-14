@@ -102,3 +102,54 @@ class SweepTests(unittest.TestCase):
         self.assertEqual(json.loads(good.stdout)["pending"], 1)
         for args in [["--labels", "held-out.json"], ["--limit", "0"]]:
             self.assertNotEqual(subprocess.run(base + args, capture_output=True).returncode, 0)
+
+
+class PlannerTests(unittest.TestCase):
+    def setUp(self):
+        self.data = dict(capabilities=["bread production"], geographies=["East", "West"],
+                         families=["Head baker", "Shift lead", "Bread maker", "Pastry chef"],
+                         hosts=["cooks.example.org", "bakes.example.org"],
+                         outcomes=["reduce food waste", "batch yield"], adjacent=["quality supervisor"])
+
+    def test_budget_rotates_sites_roles_and_regions(self):
+        q = market.plan(self.data, 12)["queries"]
+        self.assertEqual(len(q), 12)
+        self.assertEqual([x["query"].split()[-2] for x in q], ["East", "West"] * 6)
+        self.assertEqual([x["lens"] for x in q[::2]],
+                         ["family", "family", "outcome", "family", "family", "adjacent"])
+        self.assertEqual(q[0]["query"], 'site:cooks.example.org "Head baker" East jobs')
+        self.assertEqual(q[2]["query"], 'site:bakes.example.org "Shift lead" East jobs')
+        self.assertNotIn("baker", q[4]["query"])
+
+    def test_exhaustion_preserves_all_queries_without_repetition(self):
+        full = market.plan(self.data)["queries"]
+        budget = market.plan(self.data, 1000)["queries"]
+        self.assertEqual(len(full), 24)
+        self.assertEqual(len({q["query"] for q in budget}), 24)
+        self.assertEqual({q["query"] for q in full}, {q["query"] for q in budget})
+        self.assertEqual(market.plan(dict(capabilities=["mix", "Mix"]), 20),
+                         market.plan(dict(capabilities=["mix"])))
+
+    def test_host_guard_and_budget(self):
+        for host in ["https://example.org", "a.example.org/1", "localhost", "a@b.org", "127.0.0.1",
+                     "jobs.example.org?token=x", "*.example.com", "jobs.example.com job"]:
+            with self.assertRaises(ValueError):
+                market.plan(dict(self.data, hosts=[host]))
+        for bad in [0, False, -3, 5.2]:
+            with self.assertRaises(ValueError):
+                market.plan(self.data, bad)
+        with self.assertRaises(ValueError):
+            market.plan(dict(self.data, families=[]))
+
+    def test_one_host_and_two_regions_need_no_repetition(self):
+        q = market.plan(dict(self.data, hosts=["a.example.org"], families=["baker"]), 8)["queries"]
+        self.assertEqual(sum(r["lens"] == "family" for r in q), 2)
+        self.assertEqual(len(q), 8)
+        self.assertEqual(q[2]["lens"], "outcome")
+
+    def test_context_is_optional_and_stays_out_of_exploratory_queries(self):
+        items = market.plan(dict(self.data, context="bakery"), 6)["queries"]
+        self.assertIn("bakery", items[0]["query"])
+        self.assertNotIn("bakery", items[-1]["query"])
+        with self.assertRaises(ValueError):
+            market.plan(dict(self.data, context="private@example.org"))

@@ -37,6 +37,8 @@
 
 **一个好岗位是在哪一步漏掉的？** [第二轮检查](skills/job-search/references/market-format.md#find-leads-dropped-before-review)会把散落在不同结果页里的相关标题集中起来，再从每条检索路径抽查陌生标题。没搜到的岗位需要换搜索方式，已出现却被跳过的岗位需要重新读职责。先分清两种情况，再决定是否改简历。
 
+[限定搜索次数](skills/job-search/references/market-format.md#split-a-limited-search-across-regions-and-sites)后，助手可以轮换地区和招聘网站，同时查常见职位名称和实际要解决的问题。
+
 ```sh
 python3 benchmarks/field.py
 python3 skills/job-search/scripts/market.py audit examples/market.json

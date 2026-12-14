@@ -92,3 +92,19 @@ Optional planner fields `outcomes` and `adjacent` add separate queries for each 
 ```
 
 The planner tries each phrase on its own. It removes case-insensitive duplicates. Sweep accepts neither labels nor application history files. Keep this check private.
+
+## Split a limited search across regions and sites
+
+Short searches can miss common jobs when every query describes the work in unusual language. Derive a few conventional `families` from the CV and public terminology. Keep these searches independent of past applications. Use `hosts` for public recruiting domains and an optional `context` for the target sector. Use broad terms without personal details.
+
+```json
+{"capabilities":["bread production"],"families":["shift lead","head baker"],"hosts":["kitchens.example.org","bakery.example.org"],"geographies":["East","West"],"context":"food","outcomes":["reduce waste"],"adjacent":["quality supervisor"]}
+```
+
+```sh
+python3 scripts/market.py plan lenses.json --budget 12
+```
+
+The example hosts are fictional. Choose real public sites for a live search. A budget limits the total number of planned queries. It rotates areas and varies the site used for each family. While both streams have entries, two family searches alternate with one exploratory search. Exploratory searches rotate among outcomes, adjacent work and capabilities. The context term stays out of these exploratory routes. With no hosts the family searches run across sites. The planner never fetches pages.
+
+The ratio is a starting point. With few queries, verify that each target area has a useful route. Without a budget the planner lists the full set in its original order, followed by any family searches. Keep query counts, available results per query and follow-up checks alongside comparisons.

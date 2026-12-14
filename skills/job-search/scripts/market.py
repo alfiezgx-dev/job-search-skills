@@ -23,32 +23,87 @@ def phrase(value, path):
     return value
 
 
-def plan(data):
-    record(data, "input", "capabilities sectors geographies outcomes adjacent")
+def rotate(lanes):
+    """Round-robin, skipping exhausted streams without revisiting their contents."""
+    active = deque(iter(lane) for lane in lanes)
+    while active:
+        lane = active.popleft()
+        try:
+            item = next(lane)
+        except StopIteration:
+            continue
+        yield item
+        active.append(lane)
+
+
+def plan(data, budget=None):
+    record(data, "input", "capabilities sectors geographies outcomes adjacent families hosts context")
+    check(budget is None or type(budget) is int and budget > 0, "budget must be a positive integer")
 
     def terms(name):
-        return [phrase(value, f"{name}[{i}]")
-                for i, value in enumerate(array(data.get(name, []), name))]
+        values = []
+        seen = set()
+        for i, raw in enumerate(array(data.get(name, []), name)):
+            value = phrase(raw, f"{name}[{i}]")
+            if value.casefold() not in seen:
+                values.append(value)
+                seen.add(value.casefold())
+        return values
 
     capabilities = terms("capabilities")
     check(capabilities, "Supply at least one capability")
-    queries = []
-    seen = set()
     areas = terms("geographies") or [""]
+    sectors = [""] + terms("sectors")
     outcomes, adjacent = terms("outcomes"), terms("adjacent")
-    for area, work, sector in product(areas, capabilities, [""] + terms("sectors")):
-        query = " ".join(filter(None, (work, sector, area, "jobs")))
-        if query.casefold() not in seen:
-            queries.append(dict(id=f"q{len(queries) + 1}", query=query,
-                                lens="sector" if sector else "capability"))
-            seen.add(query.casefold())
-    # These are independent searches. Appending a mandatory keyword can hide adjacent work.
-    for lens, values in (("outcome", outcomes), ("adjacent", adjacent)):
-        for work, area in product(values, areas):
-            query = " ".join(filter(None, (work, area, "jobs")))
-            if query.casefold() not in seen:
-                queries.append(dict(id=f"q{len(queries) + 1}", query=query, lens=lens))
-                seen.add(query.casefold())
+    families, hosts = terms("families"), terms("hosts")
+    check(not hosts or families, "Supply job families with hosts")
+    context = phrase(data["context"], "context") if "context" in data else ""
+    check(not context or families, "Supply job families with context")
+    for host in hosts:
+        check(re.fullmatch(r"[a-z0-9.-]+", host, re.I) and
+              urlsplit(public("https://" + host + "/", "host")).hostname == host.lower(),
+              "Supply a public host name without a path")
+    check(all('"' not in f and "site:" not in f.casefold() for f in families),
+          "Supply plain job families without quotes or site filters")
+
+    def work(area):
+        for task, sector in product(capabilities, sectors):
+            yield ("sector" if sector else "capability", [task, sector, area])
+
+    def focused(area):
+        # Shift hosts with each family so a small budget covers both dimensions.
+        sites = hosts or [""]
+        for offset in range(len(sites)):
+            for i, family in enumerate(families):
+                host = sites[(i + offset) % len(sites)]
+                yield "family", [("site:" + host) if host else "", '"' + family + '"', area, context]
+
+    def by_area(area):
+        core = iter(focused(area))
+        side = rotate([(("outcome", [term, area]) for term in outcomes),
+                       (("adjacent", [term, area]) for term in adjacent), work(area)])
+        # Two family searches per exploratory query. Every lane can run out.
+        return rotate([core, core, side])
+
+    def full():
+        for area in areas:
+            yield from work(area)
+        for lens, values in (("outcome", outcomes), ("adjacent", adjacent)):
+            for term, area in product(values, areas):
+                yield lens, [term, area]
+        for area in areas:
+            yield from focused(area)
+
+    queries, seen = [], set()
+    stream = full() if budget is None else rotate(by_area(area) for area in areas)
+    for lens, parts in stream:
+        query = " ".join(filter(None, (*parts, "jobs")))
+        if query.casefold() in seen:
+            continue
+        queries.append(dict(id=f"q{len(queries) + 1}", query=query, lens=lens))
+        seen.add(query.casefold())
+        if len(queries) == budget:
+            break
     return {"queries": queries}
 
 
@@ -301,6 +356,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("plan", "audit", "sweep"))
     parser.add_argument("file", type=Path)
+    parser.add_argument("--budget", type=int, help="Rotate planned queries within this total")
     parser.add_argument("--focus", action="append", help="Generic work term for sweep (repeatable)")
     parser.add_argument("--limit", type=int, help="Maximum unreviewed links for sweep (default 20)")
     parser.add_argument("--labels", type=Path, help="Held-out labels for audit only")
@@ -312,6 +368,8 @@ def main():
         return data
 
     args = parser.parse_args()
+    if args.budget is not None and args.action != "plan":
+        parser.error("--budget is available only for plan")
     if (args.limit is not None or args.focus) and args.action != "sweep":
         parser.error("--limit and --focus are available only for sweep")
     if args.action != "audit" and args.labels:
@@ -321,7 +379,7 @@ def main():
         if args.action == "sweep":
             report = sweep(data, 20 if args.limit is None else args.limit, args.focus)
         else:
-            report = plan(data) if args.action == "plan" else audit(data)
+            report = plan(data, args.budget) if args.action == "plan" else audit(data)
         if args.labels:
             report["evaluation"] = evaluate(report["groups"], read(args.labels))
     except (ValueError, OSError, RecursionError) as exc:
