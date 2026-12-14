@@ -26,28 +26,35 @@ def positive(n, name):
     return n
 
 
+def priority_of(item):
+    priority = item.get("priority", "primary")
+    check(priority in ("primary", "secondary"), "Use primary or secondary for priority")
+    return priority
+
+
 def allocate(eligible, minutes, slots):
     """Keep the two best distinct subsets per exact (time, slots) state."""
     check(type(minutes) is int and minutes >= 0, "Invalid available minutes")
     check(type(slots) is int and slots >= 0, "Invalid slot limit")
-    states = {(0, 0): [(0, ())]}
+    # Minimise negative points in each tier. No number of backup points can
+    # compensate for a lost primary point. Keep the two distinct best prefixes.
+    states = {(0, 0): [(0, 0, ())]}
     for key, task in sorted(eligible.items()):
         cost, points = positive(task["minutes"], "minutes"), positive(task["points"], "points")
+        p, s = (points, 0) if priority_of(task) == "primary" else (0, points)
         for (used, count), options in list(states.items()):
             if used + cost > minutes or count >= slots:
                 continue
             target = (used + cost, count + 1)
-            candidates = [(score + points, keys + (key,)) for score, keys in options]
-            # Replace lists rather than mutate the current iteration's snapshot.
-            states[target] = sorted(states.get(target, []) + candidates,
-                                    key=lambda item: (-item[0], item[1]))[:2]
+            candidates = [(a - p, b - s, keys + (key,)) for a, b, keys in options]
+            states[target] = sorted(states.get(target, []) + candidates)[:2]
 
-    best = sorted((-score, cost, keys) for (cost, _), options in states.items()
-                  for score, keys in options)[:2]
+    best = sorted((a, b, cost, keys) for (cost, _), options in states.items()
+                  for a, b, keys in options)[:2]
 
     def choice(item):
-        score, cost, keys = item
-        return dict(keys=list(keys), minutes=cost, points=-score, spare=minutes-cost)
+        a, b, cost, keys = item
+        return dict(keys=list(keys), minutes=cost, points=-(a + b), spare=minutes-cost)
 
     result = dict(chosen=choice(best[0]), alternative=None, tradeoff=None)
     if len(best) > 1:
@@ -71,7 +78,7 @@ def checked_assessments(items, search):
         saved = proof.sources(item)
         stale = any(saved[ref.strip()] != current.get(ref.strip())
                     for m in item["matches"] for ref in m["evidence"])
-        checked[key] = (item["employer"], result["action"], stale)
+        checked[key] = (item["employer"], result, stale)
     return checked
 
 
@@ -152,7 +159,10 @@ def decide(data, as_of, minutes=None, slots=None):
         jobs.setdefault(key_for(original["key"], "job key"), []).append(original)
     tasks, eligible = {}, {}
     for raw in array(data.get("actions"), "actions"):
-        record(raw, "action", "key minutes points reason deadline")
+        record(raw, "action", "key minutes points reason deadline priority")
+        priority = priority_of(raw)
+        basis = "candidate-choice" if priority == "secondary" else "default"
+        core_gaps = None
         key = key_for(raw.get("key"), "action.key")
         check(key in rows and key not in tasks, "Use a distinct, deduplicated job for each action")
         row = rows[key]
@@ -170,6 +180,10 @@ def decide(data, as_of, minutes=None, slots=None):
         linked = {r: routes[r]["jobs"][key]["overlap"] for r in related}
         if not any(linked.values()):
             holds.append("proof")
+        elif priority == "primary" and not any(
+                overlap and routes[r]["preference"] == "seek" for r, overlap in linked.items()):
+            # A desired route without supporting evidence cannot promote an open one.
+            priority, basis = "secondary", "open-route"
         if row["verdict"] != "shortlist":
             holds.append(row["verdict"])
         if len(jobs[key]) != 1 or urls[row["url"]] > 1:
@@ -198,7 +212,11 @@ def decide(data, as_of, minutes=None, slots=None):
             if key not in assessments:
                 holds.append("missing-assessment")
             else:
-                employer, action, stale = assessments[key]
+                employer, result, stale = assessments[key]
+                action = result["action"]
+                core_gaps = result["work"]["core"]["missing"]
+                if result["priority"] == "secondary" or priority == "primary":
+                    priority, basis = result["priority"], result["priority_basis"]
                 if (any(employer[k] != job[k] for k in ("company", "role"))
                         or market.public(employer["url"], "url") != url):
                     holds.append("identity")
@@ -222,7 +240,8 @@ def decide(data, as_of, minutes=None, slots=None):
                 if quote.get("floor_gate", "pass") != "pass":
                     holds.append("pay-" + quote["floor_gate"])
         task = dict(minutes=cost, points=points, reason=reason, evidence=linked,
-                    holds=holds, screen=row["verdict"])
+                    holds=holds, screen=row["verdict"], core_gaps=core_gaps,
+                    priority=None if holds else priority, priority_basis=None if holds else basis)
         if advice:
             task["quote_check"] = advice
         if key in rights:
@@ -234,6 +253,23 @@ def decide(data, as_of, minutes=None, slots=None):
     budget = data.get("minutes") if minutes is None else minutes
     limit = data.get("slots", len(tasks)) if slots is None else slots
     choice = allocate(eligible, budget, limit)
+    # Give a readable comparison even when the winning plan has fewer total points.
+    queues = {level: sorted(k for k, task in eligible.items() if task["priority"] == level)
+              for level in ("primary", "secondary")}
+    if queues["secondary"]:
+        for option in (choice["chosen"], choice["alternative"]):
+            if option is not None:
+                option["points_by_priority"] = {
+                    level: sum(eligible[k]["points"] for k in option["keys"]
+                               if eligible[k]["priority"] == level)
+                    for level in queues}
+    choice["queues"] = queues
+
+    def order(key):
+        task = eligible[key]
+        return task["priority"] == "secondary", -task["points"], task["minutes"], key
+
+    choice["preparation_order"] = sorted(choice["chosen"]["keys"], key=order)
     return dict(as_of=as_of.isoformat(), minutes=budget, slots=limit, review_only=True,
                 tasks=tasks, uncosted=sorted(rows.keys() - tasks.keys()), **choice,
                 horizon=future, feedback=learning,

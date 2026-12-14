@@ -2,10 +2,25 @@
 const planEngine = (() => {
   'use strict'
 
+  function scores(eligible, plan) {
+    const secondary = plan.keys.reduce((n, k) =>
+      n + (eligible[k].priority === 'secondary' ? eligible[k].points : 0), 0)
+    return {primary: plan.points - secondary, secondary}
+  }
+
+  // Secondary points break ties in primary value, regardless of the raw total.
+  function byValue(eligible, a, b) {
+    const left = scores(eligible, a), right = scores(eligible, b)
+    return right.primary - left.primary || right.secondary - left.secondary
+  }
+
   function rank(eligible, slots) {
     const plans = [{keys: [], minutes: 0, points: 0}]
     for (const key of Object.keys(eligible).sort()) {
       const job = eligible[key]
+      if ('priority' in job && !['primary', 'secondary'].includes(job.priority)) {
+        throw new TypeError('Use primary or secondary for priority')
+      }
       for (const plan of plans.slice()) {
         if (plan.keys.length < slots) {
           plans.push({
@@ -19,7 +34,7 @@ const planEngine = (() => {
     // A–F are single-letter identifiers. Match decide.allocate's tuple ordering.
     return plans.sort((a, b) => {
       const left = a.keys.join(''), right = b.keys.join('')
-      return b.points - a.points || a.minutes - b.minutes || (left < right ? -1 : left > right ? 1 : 0)
+      return byValue(eligible, a, b) || a.minutes - b.minutes || (left < right ? -1 : left > right ? 1 : 0)
     })
   }
 
@@ -37,11 +52,11 @@ const planEngine = (() => {
   }
 
   function nextBudget(eligible, slots, chosen) {
-    const better = rank(eligible, slots).filter(p => p.points > chosen.points)
+    const better = rank(eligible, slots).filter(p => byValue(eligible, p, chosen) < 0)
     return better.length ? Math.min(...better.map(p => p.minutes)) : null
   }
 
-  return {allocate, nextBudget}
+  return {allocate, nextBudget, scores}
 })()
 
 if (typeof module !== 'undefined') module.exports = planEngine

@@ -50,7 +50,7 @@ In this fictional example, Alex checked library reservations and trained staff t
 
 In the [browser planner](https://alfiezgx-dev.github.io/job-search-skills/plan.html), change 60 minutes to 75. B + C becomes A + C. Set a limit of one application and A wins. Try your own estimates using letters for job names. Your inputs stay in memory and clear when you reload.
 
-The planner adds up your interest points. If your favourite is worth more to you than every other job combined, choose one slot. **Points cannot predict interviews.**
+**Would you apply to B and C only if you had time left?** Reset the example and mark both as **Secondary**. With 60 minutes you protect A. At 75 minutes you can fit C alongside it. The planner compares priority points first, then secondary points. **Points cannot predict interviews.**
 
 ## Bring your own search
 

@@ -10,6 +10,7 @@ if (typeof planEngine !== 'undefined') {
   const mins = n => say(n + ' min', n + ' 分钟')
   const score = n => say(n + (n === 1 ? ' point' : ' points'), n + ' 分')
   const names = plan => plan.keys.join(' + ')
+  const hasSecondary = eligible => Object.values(eligible).some(job => job.priority === 'secondary')
   const labels = {
     kicker: ['Application planner', '申请时间规划'],
     title: ['Which applications', '今天先准备'],
@@ -21,16 +22,16 @@ if (typeof planEngine !== 'undefined') {
     available: ['Available minutes', '可用分钟数'],
     maxJobs: ['Max. applications', '最多准备几份'],
     job: ['Job', '岗位'], mins: ['Minutes', '剩余分钟'], interest: ['Interest', '意愿'], status: ['Status', '状态'],
-    ready: ['Ready', '可准备'], check: ['Check first', '待核实'],
+    ready: ['Priority', '优先准备'], secondary: ['Secondary', '备选可投'], check: ['Check first', '待核实'],
     tracked: ['Sent / waiting', '已投或等回执'], skip: ['Skip', '不想做'],
     reset: ['Reset example', '重置示例'],
-    guide: ['Rate interest from 1 (low) to 5 (high). Only ready jobs count. Pick “Check first” if eligibility or pay still needs proof.',
-      '意愿从 1 分（低）到 5 分（高）。只有“可准备”会计入。资格或薪资缺少依据时，请选“待核实”。'],
+    guide: ['Rate interest from 1 (low) to 5 (high). Choose “Secondary” for a job you’d apply to if time allows. If eligibility or pay needs checking, choose “Check first”.',
+      '意愿从 1 分（低）到 5 分（高）。有余力就愿意投的岗位选“备选可投”。资格或薪资还没核实的岗位选“待核实”。'],
     privacy: ['No account or CV. This page never saves or sends your inputs. Reload to reset.',
       '无需账号或简历。此页不保存、不上传你的输入，刷新即重置。'],
     recommendation: ['Prepare today', '今天准备'],
-    method: ['Highest total interest within your limits. This cannot predict hiring odds.',
-      '在限制内选意愿总分最高的组合。分数不能预测录取率。'],
+    method: ['Priority points come first. Secondary points break ties. Scores don’t predict hiring odds.',
+      '先比优先岗位的意愿总分，同分时再比备选岗位。分数不能预测录取率。'],
     next: ['First step', '第一步'], compare: ['Runner-up', '次选方案'],
     change: ['What would change the plan?', '什么情况下会改选？'],
     later: ['Set aside today', '今天先搁置'],
@@ -52,7 +53,7 @@ if (typeof planEngine !== 'undefined') {
     for (let i = 1; i <= 5; i++) interest.add(new Option(i, i))
     interest.value = points
     status.id = 'status-' + key
-    for (const value of ['ready', 'check', 'tracked', 'skip']) status.add(new Option('', value))
+    for (const value of ['ready', 'secondary', 'check', 'tracked', 'skip']) status.add(new Option('', value))
     rows.set(key, {row, cost, interest, status})
     get('jobs').append(row)
   }
@@ -100,10 +101,25 @@ if (typeof planEngine !== 'undefined') {
     render()
   }
 
-  function alternativeText({chosen, alternative, tradeoff}) {
+  function valueText(eligible, plan) {
+    if (!hasSecondary(eligible)) return score(plan.points)
+    const {primary, secondary} = planEngine.scores(eligible, plan)
+    return say('Priority ' + primary + ' · Secondary ' + secondary,
+      '优先 ' + score(primary) + ' · 备选 ' + score(secondary))
+  }
+
+  function alternativeText(eligible, {chosen, alternative, tradeoff}) {
     if (!alternative) return say('No ready job fits these limits.', '当前限制下，没有能准备完的岗位。')
     if (!alternative.keys.length) return say('Only this job fits. You could keep the time free.', '只有这一份能安排下，也可以把时间留出来。')
-    const other = names(alternative) + ' · ' + mins(alternative.minutes) + ' · ' + score(alternative.points)
+    const other = names(alternative) + ' · ' + mins(alternative.minutes) + ' · ' + valueText(eligible, alternative)
+    const top = planEngine.scores(eligible, chosen)
+    const runner = planEngine.scores(eligible, alternative)
+    const difference = top.primary - runner.primary
+    if (difference > 0 && runner.secondary > top.secondary) {
+      return other + say('. You gain secondary points but lose ' + difference +
+        (difference === 1 ? ' priority point.' : ' priority points.'),
+        '。备选岗位得分更高，但优先岗位少了 ' + score(difference) + '。')
+    }
     const lost = tradeoff.gain.join(' + ')
     if (tradeoff.extra_points > 0) {
       return other + say('. You give up ' + lost + ' and lose ' + score(tradeoff.extra_points) + '.',
@@ -122,29 +138,28 @@ if (typeof planEngine !== 'undefined') {
     if (threshold && threshold <= 1440) {
       const improved = best(threshold, slots)
       return say('At ' + mins(threshold) + ' (+' + mins(threshold - budget) + '), switch to ' +
-        names(improved) + ' for ' + score(improved.points) + '.',
+        names(improved) + ' · ' + valueText(eligible, improved) + '.',
         '再多 ' + mins(threshold - budget) + '，总共 ' + mins(threshold) + '时，改选 ' +
-        names(improved) + '，意愿共 ' + score(improved.points) + '。')
+        names(improved) + ' · ' + valueText(eligible, improved) + '。')
     }
     const uncapped = best(budget, rows.size)
     if (names(uncapped) !== names(chosen)) {
-      return say('Remove the job limit to fit ', '取消份数限制，可改选 ') + names(uncapped) + ' · ' + score(uncapped.points)
+      return say('Remove the job limit to fit ', '取消份数限制，可改选 ') + names(uncapped) + ' · ' + valueText(eligible, uncapped)
     }
-    if (!chosen.keys.length) return say('Only mark a job ready once you want it, have checked the terms and have ruled out a duplicate.',
-      '确认自己愿意做、条件已核实、没有重复投递，再把岗位标成“可准备”。')
+    if (!chosen.keys.length) return say('Check the terms and rule out duplicates before setting a priority.',
+      '先核实申请条件、确认没有重复投递，再选“优先准备”或“备选可投”。')
     const shorter = chosen.minutes - 1
     if (shorter > 0) {
       const reduced = best(shorter, slots)
-      if (reduced.keys.length) return say('With only ' + mins(shorter) + ', switch to ', '若只有 ' + mins(shorter) + '，改选 ') + names(reduced) + ' · ' + score(reduced.points)
+      if (reduced.keys.length) return say('With only ' + mins(shorter) + ', switch to ', '若只有 ' + mins(shorter) + '，改选 ') + names(reduced) + ' · ' + valueText(eligible, reduced)
     }
     return say('You need at least ' + mins(chosen.minutes) + ' to finish any ready job.',
       '要准备完任一可准备的岗位，至少需要 ' + mins(chosen.minutes) + '。')
   }
 
-  function firstStep(eligible, chosen) {
-    if (chosen.keys.length) {
-      const [k] = chosen.keys.slice().sort((a, b) => eligible[b].points - eligible[a].points ||
-        eligible[a].minutes - eligible[b].minutes)
+  function firstStep(eligible, order) {
+    if (order.length) {
+      const [k] = order
       return say('Start with ' + k + ' (' + mins(eligible[k].minutes) + '). Match one key requirement to a result you can demonstrate.',
         '先花 ' + mins(eligible[k].minutes) + ' 准备 ' + k + '。挑一条核心要求，配上一项你能举证的成果。')
     }
@@ -163,9 +178,10 @@ if (typeof planEngine !== 'undefined') {
       case 'tracked': return say('Already sent or awaiting a receipt. Avoid a duplicate.', '已投递或在等回执，避免重复提交。')
       case 'skip': return say('You chose to skip this job.', '你不想做这份工作。')
     }
-    if (full) return say('Adding it would exceed the job limit.', '再加一份会超过份数限制。')
+    const prefix = job.status.value === 'secondary' ? say('Secondary option. ', '备选可投。') : ''
+    if (full) return prefix + say('Adding it would exceed the job limit.', '再加一份会超过份数限制。')
     const extra = mins(job.cost.valueAsNumber - spare)
-    return say('Adding this job would put you ' + extra + ' over budget.',
+    return prefix + say('Adding this job would put you ' + extra + ' over budget.',
       '保留首选组合再加这一份，还差 ' + extra + '。')
   }
 
@@ -185,11 +201,12 @@ if (typeof planEngine !== 'undefined') {
     let ok = valid(get('budget'))
     for (const [k, {row, cost, interest, status}] of rows) {
       row.dataset.selected = 'false'
-      cost.disabled = interest.disabled = status.value !== 'ready'
+      cost.disabled = interest.disabled = !['ready', 'secondary'].includes(status.value)
       cost.removeAttribute('aria-invalid')
       if (cost.disabled) continue
       if (!valid(cost)) ok = false
-      eligible[k] = {minutes: cost.valueAsNumber, points: Number(interest.value)}
+      eligible[k] = {minutes: cost.valueAsNumber, points: Number(interest.value),
+        priority: status.value === 'secondary' ? 'secondary' : 'primary'}
     }
     get('details').hidden = !ok
     if (!ok) {
@@ -202,11 +219,14 @@ if (typeof planEngine !== 'undefined') {
     const slots = Number(get('slots').value) || rows.size
     const plan = planEngine.allocate(eligible, budget, slots)
     const chosen = plan.chosen
+    const order = chosen.keys.slice().sort((a, b) =>
+      Number(eligible[a].priority === 'secondary') - Number(eligible[b].priority === 'secondary') ||
+      eligible[b].points - eligible[a].points || eligible[a].minutes - eligible[b].minutes)
     get('chosen').textContent = names(chosen) || say('Hold off', '暂缓准备')
     get('minutes').textContent = chosen.minutes + ' / ' + mins(budget) + ' · ' +
-      mins(chosen.spare) + say(' free', ' 空余') + ' · ' + score(chosen.points)
-    get('action').textContent = firstStep(eligible, chosen)
-    get('alternative').textContent = alternativeText(plan)
+      mins(chosen.spare) + say(' free', ' 空余') + (hasSecondary(eligible) ? '\n' : ' · ') + valueText(eligible, chosen)
+    get('action').textContent = firstStep(eligible, order)
+    get('alternative').textContent = alternativeText(eligible, plan)
     get('condition').textContent = condition(eligible, budget, slots, chosen)
     get('skips').hidden = rows.size === chosen.keys.length
     get('timeline').max = budget
@@ -222,7 +242,8 @@ if (typeof planEngine !== 'undefined') {
         get('reasons').append(item)
       }
     }
-    const schedule = chosen.keys.map(k => k + ' ' + mins(eligible[k].minutes)).join(' · ')
+    const schedule = order.map(k => k + ' ' + mins(eligible[k].minutes) +
+      (eligible[k].priority === 'secondary' ? say(' (secondary)', '（备选）') : '')).join(' · ')
     get('plain').textContent = [
       schedule || get('chosen').textContent, get('minutes').textContent, get('action').textContent,
       say('Runner-up — ', '次选 — ') + get('alternative').textContent, get('condition').textContent,

@@ -16,6 +16,16 @@
 
 在仓库目录运行 `python3 benchmarks/hour.py` 可复现[虚构案例](benchmarks/hour.py)。分值代表个人偏好，无法预测面试概率。
 
+## 有时间就投，和最想争取的工作怎么分？
+
+假设你做过预约提醒的自动化测试。一份工作让你决定何时提醒用户，另一份要求设计上线测试，还要花大部分时间去客户现场安装系统。你更希望负责服务设计，也愿意尝试实施工作。第二家接受测试作品，并提供安装培训。
+
+可以把第二份列为[备选可投](skills/job-search/references/assessment-format.md#keep-a-secondary-option)。申请时讲清楚你的测试发现过哪些问题，以及还需要学习哪些安装工作。如果雇主明示必须有独立安装经验，就先核实这项要求。
+
+> 根据我想继续做的决策，分出优先准备和有余力就投的岗位。每个备选写清一条能证明的成果、一个缺口，以及什么变化会让它值得优先投入。我今天有一小时。
+
+试试[在线规划](https://alfiezgx-dev.github.io/job-search-skills/plan.html?lang=zh)。份数选不限，把 B 和 C 都设为「备选可投」。60 分钟时先准备 A，75 分钟可以再加 C。若只有 25 分钟，C 也能单独入选。还没核实的硬条件请选「待核实」。
+
 ## 把自己的经历交给助手
 
 [用虚构案例体验职业访谈](https://alfiezgx-dev.github.io/job-search-skills/interview.html?lang=zh) · [探索转行方向](https://alfiezgx-dev.github.io/job-search-skills/explore.html?lang=zh)

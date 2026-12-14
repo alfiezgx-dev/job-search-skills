@@ -64,6 +64,23 @@ class HandoffTests(unittest.TestCase):
         result = self.check_job(assessment=self.data, brief=self.brief)
         self.assertEqual((result["step"], result["assessment_ids"]), ("review-cv-evidence", ["H1"]))
 
+    def test_secondary_anchor_belongs_in_the_cv_and_gaps_stay_visible(self):
+        self.data["employer"]["requirements"].append(
+            dict(id="C2", kind="core", need="Install a new system", basis="Duty 2"))
+        self.data["sha256"] = assessment.freeze(self.data["employer"])
+        self.data["matches"].append(dict(id="C2", match="missing", evidence=[], why="Unproven"))
+        self.data["secondary"] = dict(anchor="C1", gaps=["C2"], reason="Open to learning.",
+                                      revisit="Check how much of the week is client work.")
+        result = self.check_job(assessment=self.data)
+        self.assertEqual((result["step"], result["priority"], result["core_gaps"]),
+                         ("practice-review", "secondary", ["C2"]))
+        self.data["evidence"].append(deepcopy(next(
+            row for row in self.search["evidence"] if row["id"] == "E7")))
+        for refs in (["E7"], ["E1", "E7"]):
+            self.data["matches"][0]["evidence"] = refs
+            result = self.check_job(assessment=self.data)
+            self.assertEqual((result["step"], result["assessment_ids"]), ("review-cv-evidence", ["C1"]))
+
     def test_expired_brief_holds_current_packet_and_keeps_a_refusal(self):
         for day in ("2026-04-12", "2026-04-21"):
             brief = dict(self.brief, as_of=day)

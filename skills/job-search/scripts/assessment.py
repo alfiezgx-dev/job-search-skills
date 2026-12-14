@@ -64,9 +64,26 @@ def match_index(rows, kinds, evidence):
     return results
 
 
+def secondary_case(data, kinds, core):
+    """Check a deliberately limited case against the *current* direct work and gaps."""
+    if "secondary" not in data:
+        return False
+    case = data["secondary"]
+    record(case, "secondary", "anchor gaps reason revisit")
+    anchor = text(case.get("anchor"), "secondary.anchor")
+    text(case.get("reason"), "secondary.reason")
+    text(case.get("revisit"), "secondary.revisit")
+    gaps = [text(i, "secondary gap") for i in array(case.get("gaps"), "secondary.gaps")]
+    check(len(gaps) == len(set(gaps)), "Repeated secondary gap")
+    check(all(kinds.get(i) == "core" for i in [anchor, *gaps]),
+          "Only core work can appear in the secondary case")
+    # Revisit the decision if a correction changes its basis. Keep every gap visible.
+    return anchor in core["direct"] and set(gaps) == set(core["missing"])
+
+
 def assess(data):
     """Keep the original order and denominators independent of candidate and history."""
-    record(data, "assessment", "employer sha256 goal relevance history gates evidence matches")
+    record(data, "assessment", "employer sha256 goal relevance history gates evidence matches secondary")
     employer = data.get("employer")
     fingerprint = freeze(employer)
     check(data.get("sha256") == fingerprint, "Employer criteria differ from the frozen fingerprint")
@@ -112,18 +129,33 @@ def assess(data):
     # Weak analogies warrant a check when no supporting duty has evidence.
     isolated = (not core["direct"] and bool(important["missing"])
                 and not (important["direct"] or important["transfer"]))
+    limited = secondary_case(data, kinds, core)
+    needs_case = bool(core["missing"]) or "secondary" in data
     if eligibility == "fail" or "fail" in gates.values() or relevance == "outside":
         action = "skip"
     elif history == "tracked":
         action = "tracked"
     elif (eligibility == "unknown" or history == "unknown" or relevance == "unknown"
           or gates.get("listing") != "pass" or "unknown" in gates.values()
-          or core["missing"] or isolated):
+          or isolated or (needs_case and not limited)):
         action = "verify"
     else:
         action = "review"
 
+    # Priority is about the value of preparing this application, never eligibility.
+    priority = basis = None
+    if action == "review":
+        if limited:
+            priority, basis = "secondary", "accepted-gaps" if core["missing"] else "candidate-choice"
+        elif relevance == "adjacent":
+            priority, basis = "secondary", "adjacent"
+        elif not core["direct"]:
+            priority, basis = "secondary", "transfer-only"
+        else:
+            priority, basis = "primary", "target"
+
     return dict(key=key_for(employer["key"], "key"), sha256=fingerprint,
+                priority=priority, priority_basis=basis,
                 goal=goal, relevance=relevance, history=history,
                 work=dict(core=core, important=important), fit=fit, gaps=gaps,
                 hard=hard, eligibility=eligibility, preference=groups["preference"],

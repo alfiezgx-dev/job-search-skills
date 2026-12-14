@@ -78,12 +78,12 @@ def assessment_hold(data, search, draft, row):
                    for job in search["jobs"] if shortlist.key_for(job["key"], "key") == row["key"])):
         return "check-destination", None
     if result["action"] != "review":
-        return HOLDS[result["action"]], result["history"]
+        return HOLDS[result["action"]], result
     current, assessed = proof.sources(search), proof.sources(data)
     if any(current.get(ref.strip()) != assessed[ref.strip()]
            for match in data["matches"] for ref in match["evidence"]):
         return "refresh-assessment", None
-    return None, None
+    return None, result
 
 
 def assess(search, draft, index, today, brief=None, assessment=None):
@@ -99,11 +99,13 @@ def assess(search, draft, index, today, brief=None, assessment=None):
     if not row:
         return report("reconcile-listing")
     holds = {HOLDS.get(row["verdict"])}
-    history = None
+    history = decision = None
     if brief is not None:
         holds.add(brief_hold(brief, key, today))
     if assessment is not None:
-        step, history = assessment_hold(assessment, search, draft, row)
+        step, decision = assessment_hold(assessment, search, draft, row)
+        if decision:
+            history = decision["history"]
         holds.add(step)
     if row["verdict"] == "tracked":
         history = "tracked"
@@ -146,13 +148,23 @@ def assess(search, draft, index, today, brief=None, assessment=None):
     gaps = {"requirement_indices": missing} if missing else {}
     if assessment is not None:
         hard = {r["id"] for r in assessment["employer"]["requirements"] if r["kind"] == "hard"}
-        absent = [m["id"].strip() for m in assessment["matches"] if m["id"].strip() in hard
-                  and not cv_claims.intersection(ref.strip() for ref in m["evidence"])]
+        anchor = assessment.get("secondary", {}).get("anchor", "").strip()
+        absent = []
+        for match in assessment["matches"]:
+            rid = match["id"].strip()
+            claims = {ref.strip() for ref in match["evidence"]}
+            # An accepted gap depends on the entire supporting example in the CV.
+            if (rid == anchor and not claims <= cv_claims) or (rid in hard and claims.isdisjoint(cv_claims)):
+                absent.append(rid)
         if absent:
             gaps["assessment_ids"] = sorted(absent)
     if gaps:
         return report("review-cv-evidence", **gaps)
-    return report("practice-review" if draft.get("fictional") else "personal-review")
+    details = {}
+    if decision and decision["priority"] == "secondary":
+        details.update(priority="secondary", priority_basis=decision["priority_basis"],
+                       core_gaps=decision["work"]["core"]["missing"])
+    return report("practice-review" if draft.get("fictional") else "personal-review", **details)
 
 
 def main():

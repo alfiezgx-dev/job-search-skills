@@ -43,6 +43,33 @@ try {
   check(!document.querySelector('main').hidden && el('missing').hidden, 'Startup')
   plan('B + C')
   check(el('alternative').textContent.includes('A') && el('condition').textContent.includes('75'), 'Comparison')
+  // Two secondary jobs have more total points than A but cannot displace it.
+  set('status-B', 'secondary')
+  set('status-C', 'secondary')
+  plan('A')
+  check(!el('minutes-B').disabled && !el('interest-C').disabled, 'Secondary treated as a hold')
+  check(el('minutes').textContent.includes(zh ? '优先 5 分' : 'Priority 5'), 'Priority score')
+  check(el('alternative').textContent.includes(zh ? '备选 6 分' : 'Secondary 6'), 'Secondary score')
+  check(el('alternative').textContent.includes(zh ? '少了 5 分' : 'lose 5 priority points'), 'Wrong tie')
+  check(el('reasons').textContent.includes(zh ? '备选可投' : 'Secondary option'), 'Missing secondary label')
+  check(el('condition').textContent.includes('75'), 'Secondary threshold')
+  set('budget', 49)
+  set('interest-A', 1)
+  plan('C')
+  check(el('condition').textContent.includes('50'), 'Primary threshold')
+  set('budget', 75)
+  plan('A + C')
+  check(el('action').textContent.includes(zh ? '准备 A' : 'Start with A'), 'Priority job first')
+  check(el('plain').textContent.includes(zh ? '（备选）' : '(secondary)'), 'Priority lost on copy')
+  el('lang').click()
+  check(el('status-C').value === 'secondary', 'Priority lost in translation')
+  el('lang').click()
+  set('slots', 1)
+  plan('A')
+  set('status-A', 'check')
+  plan('C')
+  el('reset').click()
+  plan('B + C')
   set('slots', 1)
   plan('A')
   set('status-A', 'check')
@@ -103,9 +130,12 @@ class PlanTests(unittest.TestCase):
     def test_same_choices_tradeoffs_and_budget_thresholds(self):
         rng = Random(606)
         cases = []
-        for _ in range(400):
+        for i in range(600):
             jobs = {k: dict(minutes=rng.randint(1, 10), points=rng.randint(1, 5))
                     for k in rng.sample('ABCDEF', rng.randrange(7))}
+            if i >= 400:
+                for job in jobs.values():
+                    job['priority'] = rng.choice(('primary', 'secondary'))
             cases.append((jobs, rng.randrange(36), rng.randrange(7)))
         subprocess.run(['node', '--check', 'plan.js'], cwd=DOCS, check=True, timeout=15)
         result = subprocess.run(['node', '-e', ENGINE], cwd=DOCS, input=json.dumps(cases),
@@ -116,9 +146,15 @@ class PlanTests(unittest.TestCase):
             with self.subTest(jobs=jobs, minutes=minutes, slots=slots):
                 self.assertEqual(plan, allocate(jobs, minutes, slots))
                 maximum = sum(job['minutes'] for job in jobs.values())
+
+                def value(choice):
+                    return tuple(sum(jobs[k]['points'] for k in choice['keys']
+                                     if jobs[k].get('priority', 'primary') == tier)
+                                 for tier in ('primary', 'secondary'))
+
                 # The reported threshold must be the first extra minute that helps.
                 first = next((t for t in range(minutes + 1, maximum + 1)
-                              if allocate(jobs, t, slots)['chosen']['points'] > plan['chosen']['points']), None)
+                              if value(allocate(jobs, t, slots)['chosen']) > value(plan['chosen'])), None)
                 self.assertEqual(threshold, first)
 
     @unittest.skipUnless(shutil.which('google-chrome'), 'Chrome unavailable')

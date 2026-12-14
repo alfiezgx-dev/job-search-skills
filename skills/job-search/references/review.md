@@ -14,7 +14,8 @@
 | Tracked | Same job key or equivalent listing already in the log | Latest observation, next step and any ambiguity |
 | Skip | Explicit exclusion, closed job or confirmed hard conflict | One decisive fact |
 | Verify | Unconfirmed live status, material constraint, required skill or location | Exact question to resolve and where to check |
-| Prioritise | Open, viable and backed by relevant evidence | Two decisive matches, one weakness and the first interview story |
+| Secondary | Open and viable, with a credible case for work the candidate would accept alongside their main goal | One demonstrated result, a limitation and a reason to reconsider |
+| Prioritise | Open and viable, with evidence for the work the candidate most wants to repeat | Two decisive matches, one weakness and the first interview story |
 
 For top choices include the strongest evidence for a screening call, the most likely objection and what an interviewer might probe. Cap the first batch at three unless the user asks for more. Do not convert a coverage score into an interview probability. Prefer a well-supported core outcome with a missing preference to an impressive title with a missing essential.
 

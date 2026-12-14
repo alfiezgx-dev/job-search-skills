@@ -16,6 +16,16 @@
 
 From a checkout, run `python3 benchmarks/hour.py` to replay the [fictional case](benchmarks/hour.py). The points express the candidate’s priorities. They do not predict interviews.
 
+## Would you apply if you had time left?
+
+Imagine you built a tool to test appointment reminders. One job would let you decide when to send them. Another requires both designing release tests and installing the system at client sites. You want to own service decisions, but you would consider installation work. The employer accepts a test project and teaches installation.
+
+Keep the second job as a [secondary application](skills/job-search/references/assessment-format.md#keep-a-secondary-option). Lead with the failures your tests caught. Say which installation work you still need to learn. If an employer explicitly requires previous installations, check that qualification before making a plan.
+
+> Which roles would I regret missing, and which would I still apply for with spare time? For each backup, name one result I can defend, the gap and what would change your recommendation. Show me what fits in an hour.
+
+The [planner](https://alfiezgx-dev.github.io/job-search-skills/plan.html) uses your choices. Set jobs B and C to **Secondary**. Compare 60 and 75 minutes with no application cap. If you have only 25 minutes, C can still earn the slot. Use **Check first** for unresolved requirements.
+
 ## Try it with your own experience
 
 [Try a fictional career interview](https://alfiezgx-dev.github.io/job-search-skills/interview.html) · [Explore a career change](https://alfiezgx-dev.github.io/job-search-skills/explore.html)

@@ -34,10 +34,13 @@ def review(trace, assessments, labels=None):
             check(url in group["employer_urls"], f"{gid} needs a confirmed employer URL")
         rows[gid] = dict(group=gid, key=key, fit=result["fit"], gaps=result["gaps"],
                          eligibility=result["eligibility"], screen=independent["action"],
+                         screen_priority=independent["priority"], priority=result["priority"],
+                         priority_basis=result["priority_basis"],
                          history=result["history"], action=result["action"])
     summary = dict(trace=report["counts"], assessed=len(rows),
                    unassessed_groups=len(report["groups"]) - len(rows),
                    actions=dict(Counter(r["action"] for r in rows.values())),
+                   priorities=dict(Counter(r["priority"] for r in rows.values() if r["priority"])),
                    rows=list(rows.values()))
     if labels is not None:
         totals = {k: dict(reference=0, found=0, assessed=0, supported=0, passed_screen=0,

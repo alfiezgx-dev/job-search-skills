@@ -72,12 +72,12 @@ button:disabled { cursor:default; color:#657083 }
 .summary { color:white; background:var(--ink) }
 .summary .label { color:#bcd3ff }
 #chosen { font-size:clamp(31px,4.2vw,43px); margin:5px 0 7px; line-height:1.12 }
-#minutes { font-size:15px; color:#e4ecfc }
+#minutes { font-size:15px; color:#e4ecfc; white-space:pre-line }
 #timeline { appearance:none; border:none; display:block; width:100%; height:8px; border-radius:5px; overflow:hidden; margin:12px 0; background:#415678 }
 #timeline::-webkit-progress-bar { background:#415678 }
 #timeline::-webkit-progress-value { background:#ffcf77 }
 #timeline::-moz-progress-bar { background:#ffcf77 }
-#method { font-size:13px; color:#d5e0f6 }
+#method { font-size:13px; color:#d5e0f6; text-wrap:balance }
 .paper {
   background:white; border:1px solid var(--rule); padding-block:0; box-shadow:0 10px 24px #1729440b,0 1px 4px #17294414;
 }
