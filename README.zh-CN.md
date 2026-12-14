@@ -1,20 +1,19 @@
 # 求职有据 · Job Search with Receipts
 
-**从你做过的事里发现容易错过的岗位，看清每项推荐的依据。**
+[**体验一分钟职业访谈 →**](https://alfiezgx-dev.github.io/job-search-skills/interview.html?lang=zh) · [从自己的经历开始](#开始使用) · [English](README.md)
 
-[**试试互动案例 →**](https://alfiezgx-dev.github.io/job-search-skills/hour.html?lang=zh&time=60&floor=38&proof=1) · [用自己的简历开始](#开始使用) · [English](README.md)
+**找工作的过程，能帮你更了解自己吗？**
 
-“我培训过同事，教他们给读者发预约提醒。”凭这段经历，可以去做服务设计师吗？
+假设你在简历上写了“负责培训新员工”。你很会讲课，最期待的却是课后看新人实际操作，弄清大家为什么总在同一步卡住。你改了操作手册，又找下一批新人试用。如果你还想继续琢磨怎样让新人更快上手，可以看看**学习设计**岗。读招聘要求时，不妨多问一句，一周里有多少时间能用来测试和改进教材，又有多少时间需要站在台上讲课？
 
-关键在于，**提醒时间是谁定的？** 示例中的服务设计岗要求应聘者亲自做过这类决定。如果是小林定的，就值得优先准备。如果是主管定的，小林仍然有扎实的培训经验，可以优先考虑培训协调员。
-
-[打开虚构案例](https://alfiezgx-dev.github.io/job-search-skills/hour.html?lang=zh&time=60&floor=38&proof=1)，把“小林自己”切换为“主管”。薪资底线和准备时间都不变，看看推荐为什么会变。无需注册或上传简历。
+求职有据是一套开源 AI 求职工具。它从这样的细节问起，帮你回顾自己做过的决定，在不同经历中发现习以为常的长处，想清楚哪些事还愿意继续做。带着这些认识，再去看招聘信息里每天要做的工作，判断哪些岗位值得尝试。
 
 ## 在线体验
 
 | 你关心的问题 | 可以先试试 |
 | --- | --- |
-| 团队成果里，哪部分能算作我的贡献？ | [用一分钟体验职业访谈](https://alfiezgx-dev.github.io/job-search-skills/interview.html?lang=zh) |
+| 如果薪水一样，我还愿意做哪件事？ | [试试模拟职业访谈](https://alfiezgx-dev.github.io/job-search-skills/interview.html?lang=zh) |
+| 换个行业，我擅长的事还能派上用场吗？ | [写一句经历，试做一项任务](https://alfiezgx-dev.github.io/job-search-skills/explore.html?lang=zh) |
 | 多确认一条经历，哪些岗位就值得考虑？ | [对比 12 个虚构岗位](https://alfiezgx-dev.github.io/job-search-skills/decisions.html?lang=zh) |
 | 哪些经历写进简历，经得起面试追问？ | [查看英文简历样例和依据](https://alfiezgx-dev.github.io/job-search-skills/packet.html) |
 | 今天先准备哪几份申请？ | [为 2–6 个岗位分配时间](https://alfiezgx-dev.github.io/job-search-skills/plan.html?lang=zh) |
@@ -23,9 +22,9 @@
 
 ## 开始使用
 
-**无需安装也能试。** 在私人对话中附上一小段脱敏经历、两份职位描述，再复制这段话。
+**先讲一件具体的事。** 在私人对话中分享一段隐去个人信息的项目经历，试试下面这段提示词。无需安装，也不用先选定职位。
 
-> 哪个岗位我更有说服力？帮我写一句面试时经得起追问的英文简历，指出一句应该删掉的表述，再问我一个最可能改变你建议的问题。我只有一小时，先准备什么？
+> 从这段经历看，我有哪些自己习以为常的长处？请指出一个具体细节，也说说它还可能有哪些解释。每次只问我一个问题，弄清哪些决定是我做的、哪些事我还愿意再做。根据我的回答，比较两个可能的岗位，给我一个可以亲手试试的小任务。
 
 **要从找岗位一路做到准备申请**，先查看[主流程](skills/job-search/SKILL.md)，再从可信的项目目录运行[安装工具](https://github.com/vercel-labs/skills)。
 
@@ -33,13 +32,13 @@
 npx skills add alfiezgx-dev/job-search-skills --skill job-search
 ```
 
-> 请用 $job-search 看我的脱敏简历，找最多三个值得争取的岗位，包括一个我可能想不到的职称。核对招聘原文、我的经历、薪资和历史申请。给出首选方案、放弃了什么、哪条事实会让你改主意。准备一份英文草稿给我审核，由我本人提交。
+> 请用 $job-search 看我的脱敏简历，结合我想继续做和想少做的事，找最多三个值得争取的岗位，包括一个我可能想不到的职称。核对招聘原文、我的经历、薪资和历史申请。给出首选方案、放弃了什么、哪条事实会让你改主意。准备一份英文草稿给我审核，由我本人提交。
 
 核验在招岗位需要联网。离线时可以提供职位描述。登录后才能查看的招聘、私域机会和内推容易遗漏。请勿把个人材料发到 GitHub。公开工具不会代投。
 
 ## 哪条事实会改变建议？
 
-图书馆职员小林查过预约记录，也培训过同事发送提醒。下面是同一个虚构案例的三种结果。
+在这个虚构案例里，图书馆职员小林查过预约记录，也培训过同事发送提醒。一个服务设计岗要求应聘者有决定何时联系用户的经验。**发送提醒的时间，是小林定的，还是主管定的？** 试着改一下答案，看看推荐会怎么变。
 
 | 条件变化 | 优先准备 | 为什么 |
 | --- | --- | --- |
@@ -48,8 +47,6 @@ npx skills add alfiezgx-dev/job-search-skills --skill job-search
 | [更正由谁决定提醒时间](https://alfiezgx-dev.github.io/job-search-skills/hour.html?lang=zh&time=60&floor=38&proof=0) | 培训协调员 | 做设计决策的是主管。小林依然能证明自己做过培训。 |
 
 ## 安排下一小时
-
-[![一小时，三个岗位。比较 A 和 B 加 C，再改一下时间。](docs/plan-card-zh.png)](https://alfiezgx-dev.github.io/job-search-skills/plan.html?lang=zh)
 
 **花 30 秒试一次。** 打开[在线规划](https://alfiezgx-dev.github.io/job-search-skills/plan.html?lang=zh)，把 60 分钟改成 75 分钟，首选从 B + C 变成 A + C。再把份数限制为一份，首选就变成 A。你也可以用字母代替自己的 2–6 个岗位。页面只在内存中计算，不会上传这些输入。
 
