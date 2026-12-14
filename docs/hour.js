@@ -5,11 +5,17 @@
     kicker: 'Three fictional jobs · No uploads',
     title: 'Which jobs deserve', accent: 'your next hour?',
     story: 'Alex spotted expired reservations at a library, checked the records and taught colleagues the reminder process. Change one detail to see which applications are worth preparing.',
-    time: 'Minutes available for preparation', floor: 'Minimum gross annual base pay · Private',
+    time: 'Minutes available for preparation', floor: 'Alex’s minimum gross annual base pay',
     proof: 'Who decided when to send the reminders?', alex: 'Alex', manager: 'The supervisor',
     reset: 'Reset example', jump: 'See the plan ↓', result: 'Prepare now', trade: 'The next best plan',
     a: 'Service Designer', b: 'Records Analyst', c: 'Training Coordinator',
     note: 'Alex assigned each job points for how much they wanted it. The plan maximises the total within the time limit. Ties go to the quicker plan. Points do not predict interviews.',
+    mine: 'My jobs →', compare: 'Compare my own jobs →',
+    private: 'Compare 2–6 jobs in your browser, or copy a prompt for your private assistant. The prompt leaves out the example.',
+    copy: 'Copy prompt', share: 'Copy example link',
+    prompt: 'Help me decide which applications to prepare. Keep my details private. Ask for the job descriptions, my time budget, priorities and a short account of my experience if missing. Check pay, work eligibility and evidence for each role. Flag anything uncertain. Show what fits, what I would give up and one fact that could change the plan. Do not apply.',
+    copied: 'Prompt copied. Paste it into a private chat.', shared: 'Link copied with the fictional choices only.',
+    manual: 'Select and copy the text below.',
     watch: 'What could change the next search?',
     feedback: '01 / Interview replies', early: 'A different result one week later',
     sample: 'The same four fictional applications, grouped by the kind of work. Each count shows interview invitations received by that day.',
@@ -35,11 +41,17 @@
     kicker: '三个虚构岗位 · 无需上传',
     title: '下一小时，', accent: '值得为哪些岗位做准备？',
     story: '图书馆职员小林发现有些预约过期了，于是核查记录，还教会同事如何发提醒。试着改一个条件，看看优先准备的申请会怎么变。',
-    time: '能用多少分钟准备申请？', floor: '最低可接受的税前基本年薪 · 仅自己可见',
+    time: '能用多少分钟准备申请？', floor: '小林最低可接受的税前基本年薪',
     proof: '谁决定什么时候发提醒？', alex: '小林自己', manager: '主管',
     reset: '重置示例', jump: '查看安排 ↓', result: '优先准备', trade: '备选方案',
     a: '服务设计师', b: '记录分析师', c: '培训协调员',
     note: '小林事先给每个岗位打了意愿分。在时间允许的范围内优先选总分最高的组合，同分时选用时更短的。分数不能预测面试概率。',
+    mine: '我的岗位 →', compare: '比较我自己的岗位 →',
+    private: '在浏览器里比较 2–6 个岗位，或复制一段不含示例信息的提问，发给私人助手。',
+    copy: '复制提问', share: '复制示例链接',
+    prompt: '请私下帮我决定先准备哪些申请。若信息不足，请向我了解岗位描述、可用时间、个人偏好和简短经历。逐岗核对薪资、工作资格和可证明的经历，标出有待核实的条件。告诉我时间内能准备什么、要放弃什么，以及哪条事实会改变建议。请勿代投。',
+    copied: '提问已复制，可粘贴到私人对话中。', shared: '链接已复制，仅包含虚构示例的选项。',
+    manual: '请选择并复制下面的内容。',
     watch: '哪些新线索会改变下一轮搜索？',
     feedback: '01 / 面试反馈', early: '多等一周，结果就变了',
     sample: '追踪同样四份虚构的申请，看看截至当天，各有多少份收到了面试邀请。',
@@ -73,9 +85,57 @@
   const names = keys => keys.map(k => jobs[k].name).join(' + ')
   const total = (keys, field) => keys.reduce((sum, k) => sum + jobs[k][field], 0)
   const value = name => document.querySelector('input[name="' + name + '"]:checked').value
-  let chinese = new URLSearchParams(location.search).get('lang') === 'zh'
+  const initial = new URLSearchParams(location.search)
+  let chinese = initial.get('lang') === 'zh'
+  // Only accept values that appear on the fictional exercise's radio buttons.
+  for (const input of inputs) {
+    if (initial.get(input.name) === input.value) input.checked = true
+  }
+
+  function exampleQuery() {
+    const query = new URLSearchParams({lang: chinese ? 'zh' : 'en'})
+    for (const input of inputs) {
+      if (input.checked) query.set(input.name, input.value)
+    }
+    return '?' + query.toString()
+  }
+
+  let copyAttempt = 0
+  function clearCopy() {
+    copyAttempt++
+    get('notice').textContent = ''
+    get('plain').hidden = true
+    get('plain').textContent = ''
+  }
+
+  async function copy(share) {
+    clearCopy()
+    const attempt = copyAttempt
+    const t = chinese ? zh : en
+    // A local file path, a preview host or arbitrary query text must never leave the page.
+    const text = share ? 'https://alfiezgx-dev.github.io/job-search-skills/hour.html' + exampleQuery() : t.prompt
+    try {
+      await navigator.clipboard.writeText(text)
+      if (attempt === copyAttempt) get('notice').textContent = share ? t.shared : t.copied
+    } catch {
+      if (attempt !== copyAttempt) return
+      get('notice').textContent = t.manual
+      get('plain').textContent = text
+      get('plain').hidden = false
+      get('plain').focus()
+    }
+  }
 
   function render() {
+    clearCopy()
+    const url = exampleQuery() + (location.hash === '#plan' ? '#plan' : '')
+    if (location.search + location.hash !== url) {
+      try {
+        history.replaceState(null, '', url)
+      } catch {
+        // Some offline viewers restrict history changes. Copy still builds a fresh link.
+      }
+    }
     const t = chinese ? zh : en
     const time = Number(value('time'))
     const key = [time, value('floor'), value('proof')].join('-')
@@ -132,12 +192,18 @@
     document.title = t.title + (chinese ? '' : ' ') + t.accent + ' · Job Search with Receipts'
     get('lang').textContent = chinese ? 'English' : '中文'
     get('lang').lang = chinese ? 'en' : 'zh-CN'
-    get('interview').href = chinese ? 'interview.html?lang=zh' : 'interview.html'
+    const suffix = chinese ? '?lang=zh' : ''
+    get('interview').href = 'interview.html' + suffix
+    for (const link of document.querySelectorAll('.personal')) link.href = 'plan.html' + suffix
+    const repo = 'https://github.com/alfiezgx-dev/job-search-skills'
+    get('repo').href = document.querySelector('.brand').href = repo + (chinese ? '/blob/main/README.zh-CN.md' : '')
     for (const node of document.querySelectorAll('[data-i]')) node.textContent = t[node.dataset.i]
     render()
   }
 
   for (const input of inputs) input.addEventListener('change', render)
+  get('copy').addEventListener('click', () => copy(false))
+  get('share').addEventListener('click', () => copy(true))
   get('reset').addEventListener('click', () => {
     for (const input of inputs) input.checked = input.defaultChecked
     render()

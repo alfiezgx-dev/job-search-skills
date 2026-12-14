@@ -23,11 +23,18 @@ def conflict(wording, kind, polarity):
     s = " ".join(wording.casefold().split())
     if re.search(r"\b(permanent\w*|indefinite\w*|unrestricted|unlimited|citizen\w*)\b", s):
         return True
+    # A continuous right, a fixed term, a different employer or a past need
+    # cannot be checked from the three facts for this vacancy.
+    if re.search(r"\b(throughout|duration|entire\w*|full term|after|until|within|"
+                 r"(for|next) \d+ (days?|months?|years?)|any employer(?![ -](visa )?sponsor)|"
+                 r"all employers|previously|in the past|have you ever|were you|did you)\b", s):
+        return True
     negatives = re.findall(r"\b(?:without|never|not|no|unable)\b|n['’]t\b", s)
     if negatives and (len(negatives) > 1 or polarity != "inverse"):
         return True
     sponsor = "sponsor" in s
-    authorization = re.search(r"\b(authori[sz]\w*|eligible|right to work)\b", s)
+    authorization = re.search(r"\b(authori[sz]\w*|eligible|right to work|legally work|"
+                              r"(allowed|permitted|entitled) to work)\b", s)
     if sponsor and (kind == "authorized_now" or authorization):
         return True
     if authorization and kind != "authorized_now":
@@ -36,16 +43,25 @@ def conflict(wording, kind, polarity):
         return True
     if not negatives and polarity == "inverse" and (sponsor or authorization):
         return True
-    later = re.search(r"\b(future|later|eventually)\b", s)
-    now = re.search(r"\b(now|currently|presently|start|today|initially)\b", s)
+    later = re.search(r"\b(future|later|eventually|subsequently|thereafter)\b", s)
+    any_time = re.search(r"\b(ever|any ?time|any (point|stage))\b", s)
+    now = re.search(r"\b(now|currently|presently|start|starting|today|initially)\b", s)
+    if not any_time and re.search(r"\bduring\b", s):
+        return True
     if kind == "authorized_now":
-        return bool(later or re.search(r"\b(start|ever)\b", s))
-    if re.search(r"\bever\b", s):
+        return bool(later or any_time or re.search(r"\b(start|starting)\b", s))
+    if now and (later or any_time):
+        # An unrelated "or" in "visa or employer sponsorship now and later"
+        # must not turn a conjunction into a combined yes/no question.
+        first, last = sorted((now, any_time or later), key=lambda match: match.start())
+        joins = re.findall(r"\b(and|or)\b", s[first.end():last.start()])
+        return kind != "sponsor_ever" or joins != ["or"] or polarity == "inverse"
+    if later:  # Includes "at any point in the future" without a present need.
+        return kind != "sponsor_future"
+    if any_time:
         return kind != "sponsor_ever"
-    if now and later:
-        return kind != "sponsor_ever" or " or " not in s or polarity == "inverse"
-    if later or now:
-        return kind != ("sponsor_future" if later else "sponsor_at_start")
+    if now:
+        return kind != "sponsor_at_start" or bool(re.search(r"\b(or|and) (will|would|do|can|at|in)\b", s))
     return sponsor
 
 
@@ -74,16 +90,27 @@ def review(item, facts):
 def check_form(data, as_of):
     """An opaque job key, review flags and zero-based question positions may leave the input."""
     check(type(as_of) is date and as_of <= date.today(), "Supply a review date through today")
-    fields(data, "key market facts questions")
+    fields(data, "key market facts questions no_questions_checked")
     key = key_for(data.get("key"), "key")
     market = key_for(data.get("market"), "market")
     raw = data.get("facts", {})
     fields(raw, "key market checked confirmed basis " + " ".join(FACTS))
     issues, questions = [], []
-    if (not raw.get("key") or not raw.get("market") or key_for(raw["key"], "key") != key
-            or key_for(raw["market"], "market") != market):
+    items = array(data.get("questions", []), "questions")
+    checks = [raw]
+    if "no_questions_checked" in data:
+        receipt = data["no_questions_checked"]
+        fields(receipt, "key market checked confirmed")
+        if items or "questions" not in data or receipt.get("confirmed") is not True:
+            issues.append("check-no-questions")
+        checks.append(receipt)
+    elif not items:
+        issues.append("missing-questions")
+    if any(not entry.get("key") or not entry.get("market") or key_for(entry["key"], "key") != key
+           or key_for(entry["market"], "market") != market for entry in checks):
         issues.append("check-scope")
-    if not raw.get("checked") or not 0 <= (as_of - day(raw["checked"], "checked")).days <= 7:
+    if any(not entry.get("checked") or not 0 <= (as_of - day(entry["checked"], "checked")).days <= 7
+           for entry in checks):
         issues.append("refresh")
     if raw.get("confirmed") is not True or raw.get("basis") != "granted":
         issues.append("confirm-basis")
@@ -93,9 +120,6 @@ def check_form(data, as_of):
         issues.append("check-access")
     needs = (facts["sponsor_at_start"], facts["sponsor_future"])
     facts["sponsor_ever"] = "yes" if "yes" in needs else "unknown" if "unknown" in needs else "no"
-    items = array(data.get("questions", []), "questions")
-    if not items:
-        issues.append("missing-questions")
     if not issues:
         for i, item in enumerate(items):
             problem = review(item, facts)

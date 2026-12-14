@@ -98,6 +98,23 @@ class FeedbackTests(unittest.TestCase):
         self.assertEqual(result["ignored"]["duplicate"], 3)
         self.assertNotIn("secret-key", json.dumps(result))
 
+    def test_eligibility_checks_survive_a_more_frequent_experiment_across_groups(self):
+        rows = [entry("private-one", "ops", invite=1), entry("private-two", area="us", invite=2),
+                entry("third", invite=1), entry("fourth", invite=1), entry("pending")]
+        notes = [note("private-one", reason="eligibility"), note("third"), note("fourth"),
+                 note("private-two", reason="eligibility"), note("PRIVATE-ONE", reason="eligibility"),
+                 note("pending", reason="eligibility"), note("third", reason="eligibility", source="guess"),
+                 note("fourth", reason="eligibility", at="2024-04-02")]
+        result = learn(rows, notes)
+        experiment, = result["experiments"]
+        self.assertEqual(experiment["reason"], "ownership")
+        audit, = result["process_checks"]
+        self.assertEqual(audit["reason"], "eligibility")
+        self.assertEqual(audit["note_indices"], [0, 3])
+        self.assertIn("wording", audit["action"])
+        self.assertNotIn("private-", json.dumps(result))
+        self.assertEqual(learn(rows, notes[5:])["process_checks"], [])
+
     def test_explicit_compensation_note_keeps_the_private_minimum(self):
         rows = [entry("a", age=5)]
         rows[0]["events"].append(dict(stage="rejected", at="2024-04-01"))

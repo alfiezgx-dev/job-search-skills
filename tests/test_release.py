@@ -31,6 +31,8 @@ class ReleaseTests(unittest.TestCase):
                                  'leverage.md', 'decisions.html', 'outcomes.md', 'discovery.html',
                                  'explore.html', 'explore.css', 'explore.js', 'explore-engine.js',
                                  'field.html', 'field.css', 'field.js',
+                                 'plan-card.png', 'plan-card-zh.png',
+                                 'plan.html', 'plan.css', 'plan.js', 'plan-engine.js',
                                  'hour.html', 'hour.css', 'hour.js', 'hour-data.js',
                                  'interview.html', 'interview.css', 'interview.js'})
 

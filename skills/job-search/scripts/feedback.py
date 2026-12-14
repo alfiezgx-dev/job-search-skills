@@ -1,4 +1,4 @@
-"""Review matched interview windows and propose at most one documented follow-up."""
+"""Review matched interview windows, flag eligibility concerns and propose one experiment."""
 
 from collections import Counter, defaultdict
 from itertools import combinations
@@ -86,6 +86,14 @@ def learn(history, notes, as_of):
                 ignored["duplicate"] += 1
             seen[key] = min((at, i), seen.get(key, (at, i)))
 
+    # A rare eligibility concern still needs a check before any answer is reused.
+    # Retain the existing experiment ranking and cite only deduplicated note positions.
+    process_checks = []
+    indices = sorted(i for group, refs in evidence.items() if group[-1] == "eligibility"
+                     for _, i in refs.values())
+    if indices:
+        process_checks.append(dict(reason="eligibility", note_indices=indices,
+                                   action=ACTIONS["eligibility"]))
     experiments = []
     if evidence:
         # Prefer an issue raised in more distinct applications. Break ties by recency.
@@ -100,5 +108,5 @@ def learn(history, notes, as_of):
                                 action=ACTIONS[reason],
                                 measure="Log one change on comparable new roles and recheck after 28 days."))
     return dict(as_of=as_of.isoformat(), stats=full["stats"], ignored=dict(ignored),
-                comparisons=matched, experiments=experiments, review_only=True,
+                comparisons=matched, process_checks=process_checks, experiments=experiments, review_only=True,
                 caution="Use the same 28-day cohort at both cutoffs. No causal inference or automatic ranking.")

@@ -20,6 +20,12 @@ Use `yes`, `no` or `unknown` for the three facts. Never turn silence into a nega
 
 Use `inverse` when yes means the opposite, as in the example. For a combined “now or later” question, one confirmed need is enough for yes. No requires two confirmed negatives. An unknown future alone does not block a question limited to the start.
 
+“Do you currently require employer sponsorship, or will you need it at any point during employment?” covers both periods. Map it to `sponsor_ever` if that is the applicant's reading. A confirmed no at the start and yes later make a combined no inconsistent, even if the form displays exactly what was selected. Stop for questions about continuous permission, a fixed duration, past sponsorship or work for any employer.
+
+## When the form has no relevant questions
+
+Only after the applicant has checked the whole form, keep the same confirmed facts and use `"questions": []` with a separate confirmation at the top level, for example `"no_questions_checked": {"key": "demo:1", "market": "m1", "checked": "2026-04-20", "confirmed": true}`. Both records must match this vacancy and market and be at most seven days old. Keep any unresolved access restriction in the job's access gate. An unchecked form, missing questions list, or a plan for future permission stays on hold. If a question appears, remove the confirmation and review the exact wording and selection.
+
 ## Example
 
 Keep the input outside shared folders, application packets, public searches and version control. Omit names, documents, visa identifiers and contact details. Even redacted review results are private.

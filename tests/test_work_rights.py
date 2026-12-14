@@ -13,6 +13,8 @@ import unittest
 SKILL = Path(__file__).resolve().parents[1] / "skills/job-search"
 sys.path.insert(0, str(SKILL / "scripts"))
 import work_rights
+sys.path.insert(0, str(SKILL.parents[1] / "benchmarks"))
+from hour import decide, fixture
 
 TODAY = date(2026, 4, 20)
 
@@ -60,6 +62,34 @@ class WorkRightsTests(unittest.TestCase):
                 valid = "yes" in (start, future) if choice == "yes" else start == future == "no"
                 self.assertEqual(self.result()["status"], "clear" if valid else "hold")
 
+    def test_present_and_any_time_need_both_periods_even_when_the_form_reads_back_no(self):
+        for wording in (
+            "Do you currently require employer sponsorship, or will you need it at any point during employment?",
+            "Will you require sponsorship now or at any time?",
+            "Do you need any employer sponsorship now or later?",
+            "Do you now, or at any stage in the future, need visa sponsorship?",
+            "At any time during employment or at the start, will you require sponsorship?",
+            "Will you need sponsorship at any point during employment?"):
+            with self.subTest(wording=wording):
+                self.facts["sponsor_future"] = "yes"
+                item = question(wording, "sponsor_at_start", "no")
+                self.data["questions"] = [item]
+                self.assertEqual(self.result()["questions"][0]["issues"], ["review-wording"])
+                item["kind"] = "sponsor_ever"
+                self.assertEqual(self.result()["questions"][0]["issues"], ["option-conflict"])
+                item.update(selected="yes", readback="yes")
+                self.assertEqual(self.result()["status"], "clear")
+                self.facts["sponsor_future"] = "unknown"
+                self.assertEqual(self.result()["questions"][0]["issues"], ["confirm-fact"])
+
+    def test_future_only_is_not_a_combined_question(self):
+        self.facts.update(sponsor_at_start="yes", sponsor_future="no")
+        item = question("Will you require sponsorship at any point in the future?", "sponsor_future", "no")
+        self.data["questions"] = [item]
+        self.assertEqual(self.result()["status"], "clear")
+        item.update(kind="sponsor_ever", selected="yes", readback="yes")
+        self.assertEqual(self.result()["questions"][0]["issues"], ["review-wording"])
+
     def test_timing_polarity_compounds_and_unclear_wording(self):
         self.facts["sponsor_future"] = "no"
         for item in (
@@ -72,6 +102,16 @@ class WorkRightsTests(unittest.TestCase):
             question("Are you authorized at the start date?", "authorized_now", "yes"),
             question("Will you need sponsorship now or later?", "sponsor_at_start", "no"),
             question("Will you need sponsorship now and later?", "sponsor_ever", "no"),
+            question("Do you need visa or employer sponsorship now and later?", "sponsor_ever", "no"),
+            question("Do you need sponsorship now and/or at any time?", "sponsor_ever", "no"),
+            question("Do you need sponsorship now or after 12 months?", "sponsor_at_start", "no"),
+            question("Will you require sponsorship at any time in the next 12 months?", "sponsor_ever", "no"),
+            question("Do you need sponsorship now or will you need it?", "sponsor_at_start", "no"),
+            question("Are you authorized throughout this contract?", "authorized_now", "yes"),
+            question("Can you work for any employer now?", "authorized_now", "yes"),
+            question("Can you legally work now or will you need sponsorship later?", "sponsor_ever", "no"),
+            question("Can you start without sponsorship for the duration?", "sponsor_at_start", "yes", "inverse"),
+            question("Have you ever needed sponsorship?", "sponsor_ever", "no"),
             question("Will you need sponsorship later?", "sponsor_at_start", "no"),
             question("Will you ever need sponsorship?", "sponsor_at_start", "no"),
             question("Can you not start without sponsorship?", "sponsor_at_start", "yes", "inverse"),
@@ -98,6 +138,53 @@ class WorkRightsTests(unittest.TestCase):
         self.assertEqual(self.result()["issues"], ["missing-questions"])
         with self.assertRaises(ValueError):
             work_rights.check_form(self.data, date.today() + timedelta(days=1))
+
+    def test_no_questions_requires_a_separate_current_confirmation_for_this_form(self):
+        receipt = dict(key="demo:1", market="local-market", checked=TODAY.isoformat(), confirmed=True)
+        self.data.update(questions=[], no_questions_checked=receipt)
+        self.assertEqual(self.result(), dict(key="demo:1", status="clear", review_only=True, issues=[], questions=[]))
+        for edit in (dict(confirmed=1), dict(confirmed=False), dict(key="demo:2"), dict(market="elsewhere"),
+                     dict(checked="2026-04-12"), dict(checked="2026-04-21"), dict(checked=None)):
+            with self.subTest(edit=edit):
+                self.data["no_questions_checked"] = dict(receipt, **edit)
+                self.assertEqual(self.result()["status"], "hold")
+        self.data["no_questions_checked"] = receipt
+        self.data["questions"] = [self.item]
+        self.assertEqual(self.result()["issues"], ["check-no-questions"])
+        del self.data["questions"]
+        self.assertEqual(self.result()["issues"], ["check-no-questions"])
+
+    def test_no_questions_never_waives_the_facts_check(self):
+        self.data.update(questions=[], no_questions_checked=dict(key="demo:1", market="local-market",
+                         checked=TODAY.isoformat(), confirmed=True))
+        for edit in (dict(basis="planned"), dict(basis="unknown"), dict(confirmed=False),
+                     dict(authorized_now="unknown"), dict(authorized_now="no"), dict(sponsor_at_start="unknown"),
+                     dict(checked="2026-04-12"), dict(market="elsewhere"), dict(key="demo:2")):
+            with self.subTest(edit=edit):
+                self.data["facts"] = dict(self.facts, **edit)
+                self.assertEqual(self.result()["status"], "hold")
+
+    def test_planner_distinguishes_unchecked_from_checked_and_rechecks_when_a_question_appears(self):
+        data = fixture()
+        forms = data["work_rights"] = []
+        for key in "abc":
+            forms.append(dict(key=key, market=self.data["market"], facts=dict(self.facts, key=key),
+                              questions=[self.item] if key == "a" else []))
+        self.assertEqual(decide.decide(data, TODAY)["chosen"]["keys"], ["a"])
+        for form in forms[1:]:
+            form["no_questions_checked"] = dict(key=form["key"], market=form["market"],
+                                                checked=TODAY.isoformat(), confirmed=True)
+        self.assertEqual(decide.decide(data, TODAY)["chosen"]["keys"], ["b", "c"])
+        data["search"]["jobs"][1]["gates"]["access"] = "unknown"
+        self.assertEqual(decide.decide(data, TODAY)["chosen"]["keys"], ["a"])
+        data["search"]["jobs"][1]["gates"]["access"] = "pass"
+        del forms[1]["no_questions_checked"]
+        forms[1]["facts"]["sponsor_future"] = "yes"
+        forms[1]["questions"] = [question("Will you require sponsorship now or at any point during employment?",
+                                          "sponsor_at_start", "no")]
+        plan = decide.decide(data, TODAY)
+        self.assertIn("work-rights", plan["tasks"]["b"]["holds"])
+        self.assertEqual(plan["chosen"]["keys"], ["a"])
 
     def test_proposed_option_and_actual_readback(self):
         for edit, issue in ((dict(selected=True), "check-option"), (dict(selected="no"), "option-conflict"),

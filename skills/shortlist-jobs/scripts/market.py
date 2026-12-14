@@ -7,7 +7,7 @@ import re
 from collections import Counter
 from itertools import product
 from pathlib import Path
-from urllib.parse import parse_qsl, unquote, urlencode, urlsplit
+from urllib.parse import unquote
 
 from shortlist import array, check, clean_url, key_for, record, text, unique_fields
 
@@ -50,13 +50,6 @@ def public(value, path):
     check(not re.search(r"(?i)(?:token|signature|secret|password|passwd|api.key|apikey|sessionid|"
                         r"[?&#;/](?:key|sig|auth|code|session|pwd|email))\s*=|://[^/\s]*@", decoded),
           f"{path} looks private. Supply a public listing URL")
-    # Some careers sites use ?ref= as the only vacancy identifier.
-    refs = [(k, v) for k, v in parse_qsl(urlsplit(value.strip()).query, keep_blank_values=True)
-            if k.lower() == "ref"]
-    if refs:
-        parts = urlsplit(url)
-        params = parse_qsl(parts.query, keep_blank_values=True) + refs
-        return parts._replace(query=urlencode(sorted(params))).geturl()
     return url
 
 

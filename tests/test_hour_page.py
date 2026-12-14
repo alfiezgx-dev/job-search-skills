@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DRIVER = r"""
 'use strict'
 
-function exercise(frame) {
+async function exercise(frame) {
   const win = frame.contentWindow
   const doc = frame.contentDocument
   const lang = new URL(frame.src).searchParams.get('lang')
@@ -31,6 +31,13 @@ function exercise(frame) {
   function language(zh) {
     check(doc.documentElement.lang === (zh ? 'zh-CN' : 'en'), 'language')
     check(one('#interview').getAttribute('href') === (zh ? 'interview.html?lang=zh' : 'interview.html'), 'interview language')
+    for (const selector of ['header .personal', '#plan .personal']) {
+      const link = one(selector)
+      check(link.getAttribute('href') === (zh ? 'plan.html?lang=zh' : 'plan.html'), 'planner language')
+      check(link.textContent.trim() && link.getClientRects().length, 'visible planner link')
+    }
+    const repo = 'https://github.com/alfiezgx-dev/job-search-skills' + (zh ? '/blob/main/README.zh-CN.md' : '')
+    check(one('.brand').href === repo && one('#repo').href === repo, 'README language')
     check(one('[data-i="signal"]').textContent.includes(zh ? '学院' : 'college'), 'budget source')
     check(!doc.body.textContent.includes('undefined'), 'untranslated copy')
   }
@@ -48,7 +55,15 @@ function exercise(frame) {
   check(one('[role="status"] #chosen'), 'live plan')
   fits()
   language(lang === 'zh')
+  if (frame.id === 'replay') {
+    check(one('#chosen').textContent === 'Cobalt', 'replay plan')
+    check(one('[name="time"]:checked').value === '30', 'replay budget')
+    check(one('[name="floor"]:checked').value === '38', 'replay floor')
+    check(one('[name="proof"]:checked').value === '0', 'replay proof')
+    tap('#reset')
+  }
   defaults()
+  check(win.location.search === '?lang=' + lang + '&time=60&floor=34&proof=1' && !win.location.hash, 'canonical defaults')
   choose('floor', 38)
   check(one('#chosen').textContent === 'Northbank', 'salary floor')
   choose('proof', 0)
@@ -57,7 +72,26 @@ function exercise(frame) {
   tap('#lang')
   language(lang !== 'zh')
   check(one('#chosen').textContent === 'Cobalt' && one('[name="time"]:checked').value === '30', 'state across translation')
+  const query = '?lang=' + (lang === 'zh' ? 'en' : 'zh') + '&time=30&floor=38&proof=0'
+  check(win.location.search === query, 'replay URL')
+  let copied
+  const clipboard = {writeText: text => { copied = text; return win.Promise.resolve() }}
+  Object.defineProperty(win.navigator, 'clipboard', {value: clipboard})
+  tap('#share')
+  await Promise.resolve()
+  const url = 'https://alfiezgx-dev.github.io/job-search-skills/hour.html' + query
+  check(copied === url && one('#notice').textContent, 'share only the public example')
+  tap('#copy')
+  await Promise.resolve()
+  check(copied.includes(lang === 'zh' ? 'private' : '私下'), 'private prompt language')
+  check(!/Northbank|Cobalt|Elm|£|38|30|Alex|小林/.test(copied), 'no example data in prompt')
+  clipboard.writeText = () => win.Promise.reject(Error('blocked'))
+  tap('#share')
+  await Promise.resolve()
+  check(!one('#plain').hidden && one('#plain').textContent === url, 'manual copy')
+  fits()
   tap('#reset')
+  check(one('#plain').hidden && !one('#notice').textContent, 'clear stale link')
   language(lang !== 'zh')
   defaults()
 
@@ -90,9 +124,9 @@ function exercise(frame) {
   return win.innerWidth + ' ' + lang
 }
 
-window.addEventListener('load', () => {
+window.addEventListener('load', async () => {
   try {
-    const results = Array.from(document.querySelectorAll('iframe'), exercise)
+    const results = await Promise.all(Array.from(document.querySelectorAll('iframe'), exercise))
     document.body.textContent = 'PASS hour ' + results.join(', ')
   } catch (error) {
     document.body.textContent = 'FAIL ' + error.stack
@@ -107,8 +141,9 @@ def fixture(site):
         shutil.copyfile(ROOT/"docs"/name, site/name)
     (site/"index.html").write_text(
         '<!doctype html><meta charset="utf-8"><body>'
-        '<iframe width="360" height="880" src="hour.html?lang=zh"></iframe>'
+        '<iframe width="360" height="880" src="hour.html?lang=zh&time=-2&floor=private&proof=2&extra=omit#omit"></iframe>'
         '<iframe width="1280" height="880" src="hour.html?lang=en"></iframe>'
+        '<iframe width="320" height="880" id="replay" src="hour.html?lang=zh&time=30&floor=38&proof=0"></iframe>'
         '<script>' + DRIVER + '</script>',
         encoding="utf-8")
 
@@ -149,4 +184,4 @@ class HourPageTests(unittest.TestCase):
                     http.shutdown()
                     t.join()
                 self.assertEqual(p.returncode,0,p.stderr[-500:])
-                self.assertIn("<body>PASS hour 360 zh, 1280 en</body>",p.stdout,p.stdout[-600:])
+                self.assertIn("<body>PASS hour 360 zh, 1280 en, 320 zh</body>",p.stdout,p.stdout[-600:])

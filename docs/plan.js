@@ -1,0 +1,254 @@
+'use strict'
+
+if (typeof planEngine !== 'undefined') {
+  const get = id => document.getElementById(id)
+  const letters = 'ABCDEF'
+  const sample = [[50, 5], [30, 3], [25, 3]]
+  const rows = new Map()
+  let zh = new URLSearchParams(location.search).get('lang') === 'zh'
+  const say = (en, cn) => zh ? cn : en
+  const mins = n => say(n + ' min', n + ' 分钟')
+  const score = n => say(n + (n === 1 ? ' point' : ' points'), n + ' 分')
+  const names = plan => plan.keys.join(' + ')
+  const labels = {
+    kicker: ['Application planner', '申请时间规划'],
+    title: ['Which applications', '今天先准备'],
+    accent: ['fit today?', '哪几份申请？'],
+    intro: ['Use letters for 2–6 jobs. Replace the examples with the minutes still needed and your interest in each job.',
+      '用字母代表 2–6 个岗位。把示例改成你还需要的准备时间，以及你有多想做这份工作。'],
+    available: ['Available minutes', '可用分钟数'],
+    maxJobs: ['Max. applications', '最多准备几份'],
+    job: ['Job', '岗位'], mins: ['Minutes', '剩余分钟'], interest: ['Interest', '意愿'], status: ['Status', '状态'],
+    ready: ['Ready', '可准备'], check: ['Check first', '待核实'],
+    tracked: ['Sent / waiting', '已投或等回执'], skip: ['Skip', '不想做'],
+    reset: ['Reset example', '重置示例'],
+    guide: ['Rate interest from 1 (low) to 5 (high). Only ready jobs count. Pick “Check first” if eligibility or pay still needs proof.',
+      '意愿从 1 分（低）到 5 分（高）。只有“可准备”会计入。资格或薪资缺少依据时，请选“待核实”。'],
+    privacy: ['No account or CV. This page never saves or sends your inputs. Reload to reset.',
+      '无需账号或简历。此页不保存、不上传你的输入，刷新即重置。'],
+    recommendation: ['Prepare today', '今天准备'],
+    method: ['Highest total interest within your limits. This cannot predict hiring odds.',
+      '在限制内选意愿总分最高的组合。分数不能预测录取率。'],
+    next: ['First step', '第一步'], compare: ['Runner-up', '次选方案'],
+    change: ['What would change the plan?', '什么情况下会改选？'],
+    later: ['Set aside today', '今天先搁置'],
+    copy: ['Copy plan', '复制计划'],
+    assistant: ['Use with an assistant →', '带到私人助手 →'],
+    demo: ['Try a fictional salary check →', '试试虚构案例中的薪资核验 →'],
+    issue: ['Feedback on GitHub · fictional cases only', '在 GitHub 上反馈 · 请只用虚构案例'],
+    star: ['Helpful? Star on GitHub ☆', '有帮助？在 GitHub 上点个 Star ☆']
+  }
+
+  function addRow(minutes = 30, points = 3) {
+    const key = letters[rows.size]
+    const row = get('row').content.firstElementChild.cloneNode(true)
+    row.querySelector('span').textContent = key
+    const [cost, interest, status] = row.querySelectorAll('input, select')
+    cost.id = 'minutes-' + key
+    cost.value = minutes
+    interest.id = 'interest-' + key
+    for (let i = 1; i <= 5; i++) interest.add(new Option(i, i))
+    interest.value = points
+    status.id = 'status-' + key
+    for (const value of ['ready', 'check', 'tracked', 'skip']) status.add(new Option('', value))
+    rows.set(key, {row, cost, interest, status})
+    get('jobs').append(row)
+  }
+
+  function reset() {
+    rows.clear()
+    get('jobs').replaceChildren()
+    get('budget').value = 60
+    get('slots').replaceChildren()
+    for (const pair of sample) addRow(...pair)
+    translate()
+  }
+
+  function translate() {
+    document.documentElement.lang = say('en', 'zh-CN')
+    const label = id => say(...labels[id])
+    document.title = label('title') + say(' ', '') + label('accent') + ' · Job Search with Receipts'
+    get('lang').textContent = say('中文', 'English')
+    get('lang').lang = say('zh-CN', 'en')
+    get('example').href = say('hour.html', 'hour.html?lang=zh')
+    get('assistant').href = 'https://github.com/alfiezgx-dev/job-search-skills' +
+      say('#use-with-an-agent', '/blob/main/README.zh-CN.md#开始使用')
+    get('editor').setAttribute('aria-label', say('My jobs', '我的岗位'))
+    for (const el of document.querySelectorAll('[data-i]')) el.textContent = label(el.dataset.i)
+    for (const [k, {cost, interest, status}] of rows) {
+      cost.setAttribute('aria-label', k + ' ' + label('mins'))
+      interest.setAttribute('aria-label', k + ' ' + label('interest'))
+      status.setAttribute('aria-label', k + ' ' + label('status'))
+      for (const option of status.options) option.textContent = label(option.value)
+    }
+    const n = rows.size
+    const slots = get('slots')
+    const previous = Number(slots.value)
+    slots.replaceChildren(new Option(say('No limit', '不限'), 0))
+    for (let i = 1; i <= n; i++) slots.add(new Option(i, i))
+    slots.value = Math.min(previous, n)
+    get('add').disabled = n === letters.length
+    get('remove').disabled = n === 2
+    get('add').textContent = '+ ' + say('Add', '增加') + (letters[n] ? ' ' + letters[n] : '')
+    get('remove').textContent = '− ' + say('Remove ', '移除 ') + letters[n - 1]
+    render()
+  }
+
+  function alternativeText({chosen, alternative, tradeoff}) {
+    if (!alternative) return say('No ready job fits these limits.', '当前限制下，没有能准备完的岗位。')
+    if (!alternative.keys.length) return say('Only this job fits. You could keep the time free.', '只有这一份能安排下，也可以把时间留出来。')
+    const other = names(alternative) + ' · ' + mins(alternative.minutes) + ' · ' + score(alternative.points)
+    const lost = tradeoff.gain.join(' + ')
+    if (tradeoff.extra_points > 0) {
+      return other + say('. You give up ' + lost + ' and lose ' + score(tradeoff.extra_points) + '.',
+        '。要放弃 ' + lost + '，总意愿少 ' + score(tradeoff.extra_points) + '。')
+    }
+    if (chosen.minutes < alternative.minutes) {
+      return other + say('. Same score, but takes ' + mins(-tradeoff.extra_minutes) + ' longer.',
+        '。同分，多花 ' + mins(-tradeoff.extra_minutes) + '。')
+    }
+    return other + say('. An exact tie. Letter order breaks it.', '。意愿和用时都相同，按字母顺序选出首选。')
+  }
+
+  function condition(eligible, budget, slots, chosen) {
+    const best = (time, cap) => planEngine.allocate(eligible, time, cap).chosen
+    const threshold = planEngine.nextBudget(eligible, slots, chosen)
+    if (threshold && threshold <= 1440) {
+      const improved = best(threshold, slots)
+      return say('At ' + mins(threshold) + ' (+' + mins(threshold - budget) + '), switch to ' +
+        names(improved) + ' for ' + score(improved.points) + '.',
+        '再多 ' + mins(threshold - budget) + '，总共 ' + mins(threshold) + '时，改选 ' +
+        names(improved) + '，意愿共 ' + score(improved.points) + '。')
+    }
+    const uncapped = best(budget, rows.size)
+    if (names(uncapped) !== names(chosen)) {
+      return say('Remove the job limit to fit ', '取消份数限制，可改选 ') + names(uncapped) + ' · ' + score(uncapped.points)
+    }
+    if (!chosen.keys.length) return say('Only mark a job ready once you want it, have checked the terms and have ruled out a duplicate.',
+      '确认自己愿意做、条件已核实、没有重复投递，再把岗位标成“可准备”。')
+    const shorter = chosen.minutes - 1
+    if (shorter > 0) {
+      const reduced = best(shorter, slots)
+      if (reduced.keys.length) return say('With only ' + mins(shorter) + ', switch to ', '若只有 ' + mins(shorter) + '，改选 ') + names(reduced) + ' · ' + score(reduced.points)
+    }
+    return say('You need at least ' + mins(chosen.minutes) + ' to finish any ready job.',
+      '要准备完任一可准备的岗位，至少需要 ' + mins(chosen.minutes) + '。')
+  }
+
+  function firstStep(eligible, chosen) {
+    if (chosen.keys.length) {
+      const [k] = chosen.keys.slice().sort((a, b) => eligible[b].points - eligible[a].points ||
+        eligible[a].minutes - eligible[b].minutes)
+      return say('Start with ' + k + ' (' + mins(eligible[k].minutes) + '). Match one key requirement to a result you can demonstrate.',
+        '先花 ' + mins(eligible[k].minutes) + ' 准备 ' + k + '。挑一条核心要求，配上一项你能举证的成果。')
+    }
+    for (const [k, {status}] of rows) {
+      if (status.value === 'check') return say('Check the original listing for ' + k + ' before spending time on an application.',
+        '先看 ' + k + ' 的原始招聘页，核实条件后再投入准备时间。')
+    }
+    if (Object.keys(eligible).length) return say('Reserve a longer work block or finish one small task and update the remaining minutes.',
+      '另找一段更长的时间，或先完成一小步，再更新剩余分钟数。')
+    return say('Keep the time free. Check any pending receipts before applying again.', '把时间留出来。再次申请前，先核实待确认的投递回执。')
+  }
+
+  function reason(job, spare, full) {
+    switch (job.status.value) {
+      case 'check': return say('Verify eligibility or pay first.', '先核实申请资格或薪资。')
+      case 'tracked': return say('Already sent or awaiting a receipt. Avoid a duplicate.', '已投递或在等回执，避免重复提交。')
+      case 'skip': return say('You chose to skip this job.', '你不想做这份工作。')
+    }
+    if (full) return say('Adding it would exceed the job limit.', '再加一份会超过份数限制。')
+    const extra = mins(job.cost.valueAsNumber - spare)
+    return say('Adding this job would put you ' + extra + ' over budget.',
+      '保留首选组合再加这一份，还差 ' + extra + '。')
+  }
+
+  function valid(input) {
+    const ok = input.validity.valid && /^\d+$/.test(input.value)
+    input.setAttribute('aria-invalid', String(!ok))
+    return ok
+  }
+
+  function render() {
+    get('feedback').textContent = ''
+    get('plain').hidden = true
+    get('plain').textContent = ''
+    get('timeline').value = 0
+    get('reasons').replaceChildren()
+    const eligible = {}
+    let ok = valid(get('budget'))
+    for (const [k, {row, cost, interest, status}] of rows) {
+      row.dataset.selected = 'false'
+      cost.disabled = interest.disabled = status.value !== 'ready'
+      cost.removeAttribute('aria-invalid')
+      if (cost.disabled) continue
+      if (!valid(cost)) ok = false
+      eligible[k] = {minutes: cost.valueAsNumber, points: Number(interest.value)}
+    }
+    get('details').hidden = !ok
+    if (!ok) {
+      get('chosen').textContent = say('Check the time', '请检查时间')
+      get('minutes').textContent = say('Enter whole minutes from 1 to 1440.', '请输入 1 到 1440 之间的整数分钟。')
+      return
+    }
+
+    const budget = get('budget').valueAsNumber
+    const slots = Number(get('slots').value) || rows.size
+    const plan = planEngine.allocate(eligible, budget, slots)
+    const chosen = plan.chosen
+    get('chosen').textContent = names(chosen) || say('Hold off', '暂缓准备')
+    get('minutes').textContent = chosen.minutes + ' / ' + mins(budget) + ' · ' +
+      mins(chosen.spare) + say(' free', ' 空余') + ' · ' + score(chosen.points)
+    get('action').textContent = firstStep(eligible, chosen)
+    get('alternative').textContent = alternativeText(plan)
+    get('condition').textContent = condition(eligible, budget, slots, chosen)
+    get('skips').hidden = rows.size === chosen.keys.length
+    get('timeline').max = budget
+    get('timeline').value = chosen.minutes
+    for (const [k, job] of rows) {
+      if (chosen.keys.includes(k)) {
+        job.row.dataset.selected = 'true'
+      } else {
+        const item = document.createElement('li')
+        const id = document.createElement('strong')
+        id.textContent = k
+        item.append(id, ' ' + reason(job, chosen.spare, chosen.keys.length === slots))
+        get('reasons').append(item)
+      }
+    }
+    const schedule = chosen.keys.map(k => k + ' ' + mins(eligible[k].minutes)).join(' · ')
+    get('plain').textContent = [
+      schedule || get('chosen').textContent, get('minutes').textContent, get('action').textContent,
+      say('Runner-up — ', '次选 — ') + get('alternative').textContent, get('condition').textContent,
+      ...Array.from(get('reasons').children, el => el.textContent)
+    ].join('\n')
+  }
+
+  get('copy').addEventListener('click', async () => {
+    const plain = get('plain')
+    const text = plain.textContent
+    try {
+      await navigator.clipboard.writeText(text)
+      if (plain.textContent === text) get('feedback').textContent = say('Copied', '已复制')
+    } catch {
+      if (plain.textContent !== text) return
+      get('feedback').textContent = say('Select and copy below.', '请选中下方文字复制。')
+      plain.hidden = false
+      plain.focus()
+      window.getSelection().selectAllChildren(plain)
+    }
+  })
+  get('editor').addEventListener('input', render)
+  get('add').addEventListener('click', () => { addRow(); translate() })
+  get('remove').addEventListener('click', () => {
+    const k = letters[rows.size - 1]
+    rows.get(k).row.remove()
+    rows.delete(k)
+    translate()
+  })
+  get('lang').addEventListener('click', () => { zh = !zh; translate() })
+  get('reset').addEventListener('click', reset)
+  reset()
+  get('missing').hidden = true
+  document.querySelector('main').hidden = document.querySelector('footer').hidden = false
+}

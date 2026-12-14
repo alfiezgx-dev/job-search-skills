@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>Which applications fit today? · Job Search with Receipts</title>
+  <meta name="description" content="Compare 2–6 jobs by preparation time and interest. Find a plan, a runner-up and the smallest change in time that would improve your choices. No sign-in or CV.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="One hour. Three jobs. Which applications fit?">
+  <meta property="og:description" content="Compare up to six jobs, see the runner-up and find out when extra time makes a difference. No sign-in or CV.">
+  <meta property="og:image" content="https://alfiezgx-dev.github.io/job-search-skills/plan-card.png">
+  <meta property="og:image:alt" content="An example plan for three jobs with a one-hour time limit">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://alfiezgx-dev.github.io/job-search-skills/plan-card.png">
+  <link rel="stylesheet" href="plan.css">
+  <script defer src="plan-engine.js"></script>
+  <script defer src="plan.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="https://github.com/alfiezgx-dev/job-search-skills" lang="en" target="_blank" rel="noopener noreferrer">
+      <svg aria-hidden="true" viewBox="0 0 36 40" fill="none"><path d="M3 2h30v36l-5-3-5 3-5-3-5 3-5-3-5 3Z" fill="#204edd" stroke="#204edd" stroke-width="2" stroke-linejoin="round"/><path d="M10 10h16m-16 5h9m-8 9 5 4 9-9" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Job Search <span>with Receipts</span></span>
+    </a>
+    <button id="lang" type="button" lang="zh-CN">中文</button>
+  </header>
+  <p id="missing" role="alert">Open plan.html with JavaScript enabled and both plan scripts in the same folder. <span lang="zh-CN">请启用 JavaScript，并把本页和两个配套脚本放在同一目录下。</span></p>
+  <main hidden>
+    <div class="left">
+      <section class="intro">
+        <p class="label" data-i="kicker"></p>
+        <h1><span data-i="title"></span> <em data-i="accent"></em></h1>
+        <p data-i="intro"></p>
+      </section>
+      <section id="editor" aria-label="Jobs">
+        <div class="limits">
+          <label><span data-i="available"></span>
+            <input type="number" id="budget" inputmode="numeric" min="1" max="1440" step="1" required autocomplete="off" value="60">
+          </label>
+          <label><span data-i="maxJobs"></span><select id="slots" autocomplete="off"></select></label>
+        </div>
+        <table>
+          <thead><tr>
+            <th data-i="job" scope="col"></th>
+            <th data-i="mins" scope="col"></th>
+            <th data-i="interest" scope="col"></th>
+            <th data-i="status" scope="col"></th>
+          </tr></thead>
+          <tbody id="jobs"></tbody>
+        </table>
+        <div class="tools">
+          <button type="button" id="add"></button>
+          <button type="button" id="remove"></button>
+          <button type="button" id="reset" data-i="reset"></button>
+        </div>
+        <p id="guide" data-i="guide"></p>
+        <p class="privacy" data-i="privacy"></p>
+      </section>
+    </div>
+    <div class="right">
+      <section class="summary" role="status" aria-atomic="true">
+        <h2 class="label" data-i="recommendation"></h2>
+        <p id="chosen"></p>
+        <p id="minutes"></p>
+        <progress id="timeline" aria-hidden="true"></progress>
+        <p id="method" data-i="method"></p>
+      </section>
+      <section class="paper" id="details">
+        <div>
+          <h2 class="label" data-i="next"></h2>
+          <p id="action"></p>
+        </div>
+        <div>
+          <h2 class="label" data-i="compare"></h2>
+          <p id="alternative"></p>
+        </div>
+        <div>
+          <h2 class="label" data-i="change"></h2>
+          <p id="condition"></p>
+        </div>
+        <div id="skips">
+          <h2 class="label" data-i="later"></h2>
+          <ul id="reasons"></ul>
+        </div>
+        <div class="copy">
+          <button type="button" id="copy">
+            <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="11" rx="2"/><path d="M12 5V4Q12 2 10 2H5Q3 2 3 4V11Q3 13 5 13"/></svg>
+            <span data-i="copy"></span>
+          </button>
+          <a id="assistant" href="https://github.com/alfiezgx-dev/job-search-skills#use-with-an-agent" target="_blank" rel="noopener noreferrer" data-i="assistant"></a>
+          <span id="feedback" role="status"></span>
+          <pre id="plain" tabindex="0" hidden></pre>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer hidden>
+    <a id="example" href="hour.html" target="_blank" rel="noopener noreferrer" data-i="demo"></a>
+    <a href="https://github.com/alfiezgx-dev/job-search-skills/issues/1" target="_blank" rel="noopener noreferrer" data-i="issue"></a>
+    <a href="https://github.com/alfiezgx-dev/job-search-skills" target="_blank" rel="noopener noreferrer" data-i="star"></a>
+  </footer>
+  <template id="row">
+    <tr>
+      <th scope="row"><span></span></th>
+      <td><input type="number" inputmode="numeric" min="1" max="1440" step="1" autocomplete="off" required></td>
+      <td><select class="points" autocomplete="off"></select></td>
+      <td><select class="status" autocomplete="off"></select></td>
+    </tr>
+  </template>
+</body>
+</html>

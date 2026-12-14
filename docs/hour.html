@@ -7,6 +7,15 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
   <title>Which jobs deserve your next hour? · Job Search with Receipts</title>
   <meta name="description" content="Try three fictional jobs. See how a time limit, a salary floor or one correction to a CV changes which applications to prepare. No uploads.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Change one detail on a CV. What happens to the shortlist?">
+  <meta property="og:description" content="Try a fictional case. Change the salary floor and who made the decision to see which jobs still fit.">
+  <meta property="og:image" content="https://alfiezgx-dev.github.io/job-search-skills/plan-card.png">
+  <meta property="og:image:alt" content="An example plan for three jobs with a one-hour time limit">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://alfiezgx-dev.github.io/job-search-skills/plan-card.png">
   <link rel="stylesheet" href="hour.css">
   <script defer src="hour-data.js"></script>
   <script defer src="hour.js"></script>
@@ -17,6 +26,7 @@
       <svg aria-hidden="true" viewBox="0 0 36 40" fill="none"><path d="M3 2h30v36l-5-3-5 3-5-3-5 3-5-3-5 3Z" fill="#204edd" stroke="#204edd" stroke-width="2" stroke-linejoin="round"/><path d="M10 10h16m-16 5h9m-8 9 5 4 9-9" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <span>Job Search <span>with Receipts</span></span>
     </a>
+    <a class="personal" href="plan.html" data-i="mine">My jobs →</a>
     <button id="lang" type="button" lang="zh-CN">中文</button>
   </header>
   <noscript>Enable JavaScript for this offline exercise. <span lang="zh-CN">请启用 JavaScript 体验本地演示。</span></noscript>
@@ -93,6 +103,16 @@
             </li>
           </ul>
           <p class="note" data-i="note"></p>
+          <div class="handoff">
+            <a class="personal" href="plan.html" data-i="compare"></a>
+            <p data-i="private"></p>
+            <div class="tools">
+              <button type="button" id="copy" data-i="copy"></button>
+              <button type="button" id="share" data-i="share"></button>
+            </div>
+            <p id="notice" role="status"></p>
+            <pre id="plain" tabindex="0" hidden></pre>
+          </div>
         </div>
       </section>
     </div>
@@ -122,7 +142,7 @@
   </main>
   <footer>
     <a id="interview" href="interview.html" data-i="interview">Try a career conversation →</a>
-    <a href="https://github.com/alfiezgx-dev/job-search-skills" data-i="repo">View on GitHub ↗</a>
+    <a id="repo" href="https://github.com/alfiezgx-dev/job-search-skills" data-i="repo">View on GitHub ↗</a>
   </footer>
 </body>
 </html>

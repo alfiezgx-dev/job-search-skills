@@ -94,8 +94,20 @@ if __name__ == "__main__":
         print(json.dumps(fixture(), indent=2))
     else:
         report = decide.decide(fixture(), TODAY)
-        for label in ("chosen", "alternative", "tradeoff"):
-            print(label, report[label])
-        print("Interview comparison", report["feedback"]["comparisons"][0])
-        print("Next test", report["feedback"]["experiments"][0]["action"])
-        print("Research only", report["horizon"]["service"]["terms"])
+        companies = {row[0]: row[1] for row in ROLES}
+        print("One hour to prepare applications · fictional example")
+        for label, key in (("Prepare", "chosen"), ("Runner-up", "alternative")):
+            plan = report[key]
+            names = " + ".join(companies[k] for k in plan["keys"])
+            print(f"{label} {names} ({plan['minutes']} minutes, {plan['points']} points)")
+        delta = report["tradeoff"]
+        print(f"Spend {delta['extra_minutes']} more minutes for {delta['extra_points']} extra "
+              "preference point. Points measure interest, not the odds of an interview.")
+        row = report["feedback"]["comparisons"][0]
+        print("Interview counts for the same applications")
+        for index, family in enumerate(row["families"]):
+            print(f"  {family} · {row['interviews_21'][index]} by day 21, "
+                  f"{row['interviews_28'][index]} by day 28 (out of {row['mature'][index]})")
+        print("The lead changes. This sample is too small to pick a winning field.")
+        print("Next test —", report["feedback"]["experiments"][0]["action"])
+        print("Research only —", ", ".join(report["horizon"]["service"]["terms"]))

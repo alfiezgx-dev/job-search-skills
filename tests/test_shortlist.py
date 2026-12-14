@@ -92,6 +92,13 @@ class ShortlistTests(unittest.TestCase):
                                                                     (LINK, "skip")])
         self.assertIn("duplicate", " ".join(rows[1]["reasons"]))
 
+    def test_ref_can_identify_a_vacancy_but_never_splits_the_same_key(self):
+        first = listing(url=LINK + "?ref=21&utm_source=feed")
+        second = listing(key="ats:atlas:22", url=LINK + "?ref=22")
+        self.assertEqual({row["url"] for row in report(first, second)},
+                         {LINK + "?ref=21", LINK + "?ref=22"})
+        self.assertEqual(len(report(first, dict(first, url=LINK + "?ref=partner"))), 1)
+
     def test_transitive_duplicates_suppress_tracked_key(self):
         other = listing(key="board:22", url=LINK + "?id=22")
         bridge = listing(key="board:22", url=LINK + "?utm_medium=email")

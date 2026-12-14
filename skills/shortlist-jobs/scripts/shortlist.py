@@ -8,7 +8,9 @@ from datetime import date
 from pathlib import Path
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
-TRACKING = {"gclid", "fbclid", "gh_src", "source", "trk", "ref", "referrer", "trackingid"}
+# Keep ref. On some boards it is the only vacancy ID. Identical job keys
+# still merge even when their referral values differ.
+TRACKING = {"gclid", "fbclid", "gh_src", "source", "trk", "referrer", "trackingid"}
 PRIVATE = {"access_token", "api_key", "password", "signature", "x-amz-signature", "sig", "token"}
 ORDER = {"shortlist": 0, "verify": 1, "skip": 2, "tracked": 3}
 

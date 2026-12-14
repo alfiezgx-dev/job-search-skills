@@ -75,6 +75,24 @@ def checked_assessments(items, search):
     return checked
 
 
+def checked_salaries(data, search, as_of):
+    """Keep the original bands and floor gates. Recheck proof for placement advice."""
+    salaries = {r["key"]: r for r in pay.assess(data, as_of)["roles"]}
+    if not data.get("evidence"):
+        return salaries
+    current, saved = proof.sources(search), proof.sources(data)
+    for raw in data["roles"]:
+        # A responsibility may depend on several claims. Review the whole bundle
+        # if even one has changed, disappeared or lost verification.
+        if any(saved[ref.strip()] != current.get(ref.strip()) for ref in raw.get("scope_proof", [])):
+            role = pay.parse(dict(raw, scope_proof=[]), "role", role=True)
+            quote = salaries[role["key"]]
+            quote["guidance"] = pay.guidance(role, quote["employer"], quote["benchmark"],
+                                             quote.get("floor_gate"))
+            quote["review"] = "refresh-pay-proof"
+    return salaries
+
+
 def reconcile(brief, routes, future, as_of):
     """Match both route and job IDs. A changed mapping needs a new review."""
     # Validate the whole snapshot once, including directions with no vacancies.
@@ -125,7 +143,7 @@ def decide(data, as_of, minutes=None, slots=None):
     check(assessments.keys() <= rows.keys(), "Reconcile assessments with this search")
     salaries = {}
     if "pay" in data:
-        salaries = {r["key"]: r for r in pay.assess(data["pay"], as_of)["roles"]}
+        salaries = checked_salaries(data["pay"], search, as_of)
         check(salaries.keys() <= rows.keys(), "Reconcile salary records with this search")
 
     jobs, urls = {}, Counter()
@@ -199,6 +217,8 @@ def decide(data, as_of, minutes=None, slots=None):
             else:
                 advice = dict(target_position=quote["employer"]["target_position"],
                               guidance=quote["guidance"])
+                if "review" in quote:
+                    advice["review"] = quote["review"]
                 if quote.get("floor_gate", "pass") != "pass":
                     holds.append("pay-" + quote["floor_gate"])
         task = dict(minutes=cost, points=points, reason=reason, evidence=linked,
