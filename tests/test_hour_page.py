@@ -160,7 +160,7 @@ class HourPageTests(unittest.TestCase):
             self.assertIn(rule, doc)
         self.assertNotRegex(doc, r'<(?:form|textarea)\b')
         self.assertEqual(doc.count("<input"), doc.count('<input type="radio"'))
-        self.assertLess(doc.index('src="hour-data.js"'), doc.index('src="hour.js"'))
+        self.assertLess(doc.index('src="hour-data.js?v='), doc.index('src="hour.js?v='))
         for name in ("hour.js", "hour-data.js"):
             js = (ROOT/"docs"/name).read_text(encoding="utf-8")
             self.assertNotRegex(js, r'\b(localStorage|sessionStorage|indexedDB|sendBeacon|innerHTML|fetch)\b')

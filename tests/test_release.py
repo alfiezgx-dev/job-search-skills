@@ -1,5 +1,6 @@
 """Protect the published demo and catch broken first-run instructions."""
 from pathlib import Path
+import hashlib
 import json
 import re
 import unittest
@@ -22,6 +23,18 @@ class ReleaseTests(unittest.TestCase):
                     text = dest.read_text(encoding="utf-8")
                     headings = [h.lower().replace(" ", "-") for h in re.findall(r'^#+ (.+)$', text, re.M)]
                     self.assertIn(anchor, headings)
+
+    def test_browser_assets_match_pages(self):
+        # A cached script can leave the language switch hidden on newer HTML.
+        for name in ("hour", "plan", "interview", "field", "explore"):
+            page = ROOT / "docs" / (name + ".html")
+            html = page.read_text(encoding="utf-8")
+            assets = re.findall(r'(?:href|src)="([a-z-]+\.(?:js|css))([^"]*)"', html)
+            self.assertIn(name + ".js", [filename for filename, _ in assets])
+            for filename, suffix in assets:
+                digest = hashlib.sha256((page.parent / filename).read_bytes()).hexdigest()[:10]
+                self.assertEqual(suffix, "?v=" + digest,
+                                 f"Update {page.name} to use {filename}?v={digest}")
 
     def test_public_language_choices(self):
         # English documentation has one explicit opt-in. Localized demo links

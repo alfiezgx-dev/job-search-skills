@@ -73,11 +73,12 @@ if (typeof planEngine !== 'undefined') {
     get('lang').textContent = say('中文', 'English')
     get('lang').lang = say('zh-CN', 'en')
     const repo = 'https://github.com/alfiezgx-dev/job-search-skills' + say('', '/blob/main/README.zh-CN.md')
-    get('home').href = get('star').href = repo
+    document.querySelector('.brand').href = repo
+    if (get('star')) get('star').href = repo
     get('assistant').href = repo + say('#use-with-an-agent', '#开始使用')
     get('example').href = say('hour.html', 'hour.html?lang=zh')
-    get('fit').href = 'hour.html?' + say('', 'lang=zh&') + 'time=60&floor=38&proof=1'
-    get('interview').href = say('interview.html', 'interview.html?lang=zh')
+    if (get('fit')) get('fit').href = 'hour.html?' + say('', 'lang=zh&') + 'time=60&floor=38&proof=1'
+    if (get('interview')) get('interview').href = say('interview.html', 'interview.html?lang=zh')
     get('editor').setAttribute('aria-label', say('My jobs', '我的岗位'))
     for (const el of document.querySelectorAll('[data-i]')) el.textContent = label(el.dataset.i)
     for (const [k, {cost, interest, status}] of rows) {

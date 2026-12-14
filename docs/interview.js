@@ -181,7 +181,7 @@ function render(focus = true) {
   document.title = copy.title + copy.accent + " · Job Search with Receipts";
   byId("lang").textContent = t("中文", "English");
   byId("lang").lang = t("zh-CN", "en");
-  byId("home").href = "https://github.com/alfiezgx-dev/job-search-skills" + t("", "/blob/main/README.zh-CN.md");
+  document.querySelector(".brand").href = "https://github.com/alfiezgx-dev/job-search-skills" + t("", "/blob/main/README.zh-CN.md");
   byId("next").href = t("explore.html", "explore.html?lang=zh");
   document.querySelectorAll("[data-copy]").forEach(node => node.textContent = copy[node.dataset.copy]);
   byId("conversation").hidden = reviewing;

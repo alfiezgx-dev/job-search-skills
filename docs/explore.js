@@ -510,8 +510,9 @@
     $('clear').hidden = s.step===1 && !s.story
     $('privacy').textContent=t('Local rules suggest 12 types of work. No model calls, accounts or saved answers.',
       '本地规则覆盖 12 类工作。页面不调用模型，不要求注册，不保存回答。')
-    $('home').href=repo+t('','/blob/main/README.zh-CN.md')
-    $('guide').href=$('home').href+t('#use-with-an-agent','#开始使用')
+    const home = document.querySelector('.brand')
+    home.href=repo+t('','/blob/main/README.zh-CN.md')
+    $('guide').href=home.href+t('#use-with-an-agent','#开始使用')
     $('guide').textContent=t('Full workflow ↗','完整求职流程 ↗')
     $('app').replaceChildren([null,screenOne,screenTwo,screenThree][s.step]())
     if (s.step===3) showClock()
