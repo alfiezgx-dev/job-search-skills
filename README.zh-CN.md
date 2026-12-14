@@ -2,6 +2,8 @@
 
 [**试试 1 分钟职业访谈 →**](https://alfiezgx-dev.github.io/job-search-skills/interview.html?lang=zh) · [用自己的简历](#开始使用) · [只写一句经历](https://alfiezgx-dev.github.io/job-search-skills/explore.html?lang=zh) · [English](README.md) · [MIT 许可](LICENSE)
 
+**更适合探索海外工作机会，尤其是英国、美国等有公开英文招聘信息的市场。** 可以用中文或英文交流。去其他市场时，需要换用当地的职称、招聘渠道和薪酬口径。主要依靠登录后搜索、私域招聘或内推的岗位，公开搜索容易漏掉。
+
 **“两个班的预约撞期后，我把调整后的时间表发给了老师。”**
 
 谁选定了新时间？如果是你选的，下一份工作还想每天处理这种冲突吗？
@@ -24,6 +26,28 @@
 | 现在能争取吗？ | 招聘原文、硬性要求、个人限制和申请历史 |
 
 [查看访谈方法](skills/career-interview/references/interview.md) · [看回答如何改变建议](skills/career-interview/references/interview-examples.md) · [带一场工作坊](benchmarks/workshop.md#简体中文)
+
+## 同一个期望薪资，换个岗位还合适吗？
+
+> 从我亲自做过、也愿意继续做的决策出发，找几种不同职称的工作。逐岗评估我的期望薪资，说明哪段经历能支持这个报价、哪里还缺证据。保密我的薪资底线，先不投递。
+
+举个虚构的例子。求职者处理过班级预约冲突，期望税前年底薪为 £37,000。
+
+| 岗位 | 税前年底薪 | 哪条证据影响决定 |
+| --- | --- | --- |
+| School Visits Coordinator（学校参访协调员） | £34,000–38,000 | 期望在预算内。参加过急救培训，仍需确认有没有岗位要求的有效证书。 |
+| Learning Host（活动接待员） | £30,000–33,000 | 职称看不出需要协调预约，读职责后才发现经验相关。预算上限比期望少 £4,000，也低于求职者另设的底线。 |
+
+[查看薪资判断方法](skills/job-search/references/pay.md) · [查看搜索与导入方法](skills/job-search/references/reach.md) · [复现这个案例](benchmarks/search_and_pay.py)
+
+主技能可读取 **Greenhouse、Lever、Ashby** 的公开岗位快照，也能导入 [Career-Ops](https://github.com/career-ops-hq/career-ops) 的两种 JSON 导出。无需安装 Career-Ops。已过滤的外部线索单独统计。联网助手负责查原始招聘页、读职责、核实工作地点和薪资，本地脚本负责整理与复核。
+
+在仓库根目录用 Python 3.10 或更新版本运行下面的例子，观察职责如何补回漏看的岗位、明确拒绝某类工作后复核队列如何调整，以及薪资合适时为什么还要核实资格。
+
+```sh
+python3 benchmarks/search_and_pay.py
+python3 skills/job-search/scripts/pay.py examples/pay.json --as-of 2026-04-20
+```
 
 ## 不给旧公司名单，能重新找到值得投的工作吗？
 

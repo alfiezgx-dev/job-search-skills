@@ -2,6 +2,7 @@
 """Plan generic searches or audit recorded public results locally. Never fetch URLs."""
 
 import argparse
+import hashlib
 import json
 import re
 from collections import Counter, defaultdict, deque
@@ -124,6 +125,10 @@ def public(value, path):
     return url
 
 
+def fingerprint(url):
+    return hashlib.sha256(url.encode("utf-8")).hexdigest()
+
+
 def links(item, path):
     url = public(item.get("url"), path + ".url")
     urls = {url}
@@ -133,7 +138,7 @@ def links(item, path):
 
 
 def parse_hit(hit, path, query_id, rank):
-    record(hit, path, "url source aliases candidate employer_url disposition title")
+    record(hit, path, "url source aliases candidate employer_url disposition title duties location")
     source = hit.get("source", "unknown")
     check(source in SOURCES, f"{path}.source must be one of {SOURCES}")
     url, urls = links(hit, path)
@@ -151,6 +156,17 @@ def parse_hit(hit, path, query_id, rank):
         check(not re.search(r"(?i)://|\S@\S|(?:token|secret|password|signature)\s*=", title),
               f"{path}.title must be a public heading without contact details or links")
         extra["title"] = title
+    if "location" in hit:
+        value = text(hit["location"], path + ".location")
+        check(len(value) <= 250 and not re.search(r"(?i)://|www\.|@|[=<>]|(?:\d[ ().+-]*){8}", value),
+              f"{path}.location needs a public hiring area")
+        extra["location"] = value
+    if "duties" in hit:
+        value = text(hit["duties"], path + ".duties")
+        check(len(value) <= 700 and not re.search(
+            r"(?i)://|www\.|@|(?:token|secret|password|signature)\s*=|(?:\d[ ().+-]*){8}", value),
+              f"{path}.duties needs a short public work description without contact details")
+        extra["duties"] = value
     return urls, dict(**extra, query_id=query_id, rank=rank, url=url,
                       source=source, candidate=candidate, employer_url=employer, disposition=decision)
 
@@ -208,7 +224,7 @@ def sweep(trace, limit=20, focus=None):
     skim = []
     untitled = 0
     for q in report["queries"]:
-        key = "unrun" if q["hits"] is None else "empty" if not q["hits"] else "with_hits"
+        key = q["status"] if q["status"] != "complete" else ("with_hits" if q["hits"] else "empty")
         counts[q["lens"]][key] += 1
     for g in report["groups"]:
         paths = defaultdict(list)
@@ -267,7 +283,7 @@ def sweep(trace, limit=20, focus=None):
             seen.add(row["group"])
             if len(review) == limit:
                 break
-    fields = ("unrun", "empty", "with_hits", "groups", "candidates", "pending")
+    fields = ("unrun", "failed", "partial", "empty", "with_hits", "groups", "candidates", "pending")
     coverage = {k: {field: c[field] for field in fields} for k, c in counts.items()}
     return dict(pending=pending, remaining=pending - len(review), coverage=coverage,
                 untitled=untitled, skim=skim, review=review)
@@ -326,27 +342,50 @@ def evaluate(groups, labels):
 
 
 def audit(trace, labels=None):
-    record(trace, "input", "queries")
+    record(trace, "input", "queries suppressed")
+    blocked = array(trace.get("suppressed", []), "suppressed")
+    check(all(isinstance(x, str) and re.fullmatch("[0-9a-f]{64}", x) for x in blocked),
+          "Expected private listing fingerprints")
+    blocked = set(blocked)
     queries, hits, ids = [], [], set()
     for i, query in enumerate(array(trace.get("queries"), "queries")):
         path = f"queries[{i}]"
-        record(query, path, "id lens query hits")
+        record(query, path, "id lens query hits status scan")
         qid = key_for(query.get("id"), path + ".id")
         check(qid not in ids, f"{path}.id repeats a query ID")
         ids.add(qid)
         results = array(query.get("hits", []), path + ".hits")
-        queries.append(dict(id=qid, lens=phrase(query.get("lens"), path + ".lens"),
+        status = query.get("status", "complete" if "hits" in query else "unrun")
+        check(status in ("failed", "partial", "complete", "unrun") and
+              (status in ("complete", "partial")) == ("hits" in query),
+              f"{path} requires hits only for complete or partial searches")
+        queries.append(dict(id=qid, status=status, lens=phrase(query.get("lens"), path + ".lens"),
                             query=phrase(query.get("query"), path + ".query"),
                             hits=len(results) if "hits" in query else None))
+        if "scan" in query:
+            scan = query["scan"]
+            record(scan, path + ".scan",
+                   "failed_boards partial unverified_zero errors ignored_settings upstream_scanned "
+                   "upstream_skipped upstream_filtered upstream_duplicates capHit stoppedByOutage "
+                   "resumed domainFilterActive unreachableBoards rateLimitedBoards cappedBoards "
+                   "postingsDroppedNoDate postingsFilteredBlacklist companiesScanned "
+                   "companiesAvailable unhealthy_sources parked")
+            check(status == "partial" and all(type(v) in (int, bool) and v >= 0 for v in scan.values()),
+                  "Keep filtered scan counts separate from complete searches")
+            queries[-1]["scan"] = scan
         for j, hit in enumerate(results):
             hits.append(parse_hit(hit, f"{path}.hits[{j}]", qid, j + 1))
     groups = group_rows(hits)
+    check(not blocked or not any(fingerprint(url) in blocked for g in groups for url in g["urls"]),
+          "Reconcile a suppressed listing before combining traces")
     counts = dict(queries=len(queries), run=sum(q["hits"] is not None for q in queries),
-                  zero=sum(q["hits"] == 0 for q in queries), raw=len(hits), unique=len(groups),
+                  zero=sum(q["status"] == "complete" and q["hits"] == 0 for q in queries), raw=len(hits), unique=len(groups),
                   candidates=sum(g["candidate"] is True for g in groups),
                   confirmed=sum(bool(g["employer_urls"]) for g in groups),
                   dispositions=dict(Counter(g["disposition"] for g in groups)))
-    report = dict(counts=counts, queries=queries, groups=groups)
+    report = dict(counts=counts, queries=queries, groups=groups,
+                  completion=dict(Counter(q["status"] for q in queries)),
+                  unfinished=[q["id"] for q in queries if q["status"] != "complete"])
     if labels is not None:
         report["evaluation"] = evaluate(groups, labels)
     return report

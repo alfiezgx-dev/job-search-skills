@@ -18,7 +18,7 @@ Use at least one capability. Sectors and geographies are optional. Each capabili
 
 ## 2. Record the results
 
-Capture every returned link in rank order, including irrelevant pages, repeats and unassessed links. Add a `hits` array to each executed query. Use `[]` for zero hits and omit `hits` for an unrun or failed search. Keep an access failure visible in the search summary. A fictional example follows.
+Capture every returned link in rank order, including irrelevant pages, repeats and unassessed links. Add a `hits` array to each executed query. Use `hits: []` for a completed empty search. For a truncated result use `status: partial` with the hits seen so far, even an empty array. For a failed search set `status: failed` and omit hits. Omit both fields for unrun searches. Inspect `completion` and `unfinished` alongside counts. Only complete empty queries count toward `zero`. For imported pages and optional public duty excerpts, follow [the search plan](reach.md). Keep an access failure visible in the search summary. A fictional example follows.
 
 ```json
 {"queries":[

@@ -4,6 +4,8 @@
 
 [![Offline tests](https://github.com/alfiezgx-dev/job-search-skills/actions/workflows/test.yml/badge.svg)](https://github.com/alfiezgx-dev/job-search-skills/actions/workflows/test.yml) [![MIT](https://img.shields.io/badge/license-MIT-186450)](LICENSE) ![Python](https://img.shields.io/badge/Python-3.10%2B-2450c7)
 
+**Best suited to international job searches using public English-language postings, especially in the UK and US.** Ask in English or Chinese. For other markets, adapt job titles, hiring channels and pay conventions. Coverage depends on the sources your assistant can access. Expect gaps on sign-in-only platforms and in markets that rely on private recruiting networks.
+
 **“Two classes booked the same room. I sent teachers the revised timetable.”**
 
 Who chose the new time? If you did, would you want a job where you handle those clashes every morning?
@@ -26,6 +28,28 @@ In a hurry? Say “Skip the interview and give me the result.” For a full sear
 | Can I pursue it now? | Original posting, mandatory qualifications, personal constraints and history |
 
 [How the interview works](skills/career-interview/references/interview.md) · [See different replies](skills/career-interview/references/interview-examples.md) · [Run a workshop](benchmarks/workshop.md)
+
+## Could the same salary target work for two different jobs?
+
+> Find work where I would own the decisions I liked making. Look beyond my old job title. Check my salary range against each employer’s budget and tell me what I would need to prove. Keep my minimum private. Do not apply.
+
+In a fictional search, someone who resolved booking conflicts wants £37,000 in annual base pay. The same evidence leads to two different conversations.
+
+| Public listing | Annual base | What changes the decision |
+| --- | --- | --- |
+| School Visits Coordinator | £34,000–38,000 | The target fits. A workshop still leaves the required first aid certificate unverified. |
+| Learning Host | £30,000–33,000 | The duties include resolving booking clashes. The ceiling falls £4,000 short of the target and misses a separate hard minimum. |
+
+[Check an expected salary](skills/job-search/references/pay.md) · [Plan a wider search](skills/job-search/references/reach.md) · [Replay this example](benchmarks/search_and_pay.py)
+
+The main skill can read saved **Greenhouse, Lever and Ashby** public listings and two [Career-Ops](https://github.com/career-ops-hq/career-ops) JSON exports. A web-enabled assistant checks the actual work, hiring location, pay and qualifications. Local scripts run offline. Career-Ops is optional. Its filtered results stay separate so they cannot inflate an independent search result.
+
+Run the example with Python 3.10+ from the repository root. Read how a second job surfaces through its duties, how declining that work changes the queue and why one pay check still leaves a qualification to verify.
+
+```sh
+python3 benchmarks/search_and_pay.py
+python3 skills/job-search/scripts/pay.py examples/pay.json --as-of 2026-04-20
+```
 
 ## Can a fresh search find the jobs you'd want again?
 

@@ -57,3 +57,7 @@ __pycache__/
 !docs/field.html
 !docs/interview.html
 !examples/interview.json
+!examples/board.json
+!examples/pay.json
+!examples/scan.json
+!examples/reach.json

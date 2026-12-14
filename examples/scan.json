@@ -1,0 +1,17 @@
+{
+  "date": "2026-04-20",
+  "companiesScanned": 2, "companiesAvailable": 3,
+  "capHit": true, "stoppedByOutage": false, "datasetStatus": {"ashby":"ok"},
+  "postingsKept": 3, "unreachableBoards": 0,
+  "offers": [
+    {"company":"Fictional Orchard Museum","title":"School Visits Coordinator",
+     "url":"https://jobs.example.org/museum/42","location":"North Quay",
+     "blacklisted":false,"source":"ashby"},
+    {"company":"Fictional Quay Gallery","title":"Learning Host",
+     "url":"https://jobs.example.org/quay/15","location":"North Quay",
+     "blacklisted":false,"source":"ashby"},
+    {"company":"Fictional Orchard Museum","title":"Retail Supervisor",
+     "url":"https://jobs.example.org/museum/88","location":"North Quay",
+     "blacklisted":true,"source":"ashby"}
+  ]
+}

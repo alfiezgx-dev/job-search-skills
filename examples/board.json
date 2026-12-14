@@ -1,0 +1,28 @@
+{
+  "apiVersion": "1",
+  "jobs": [
+    {
+      "title": "Quality Coordinator",
+      "location": "Brookmere",
+      "jobUrl": "https://jobs.example.org/bakery/quality-31",
+      "isListed": true
+    },
+    {
+      "title": "Shift Supervisor",
+      "location": "North Quay",
+      "jobUrl": "https://jobs.example.org/bakery/shift-32",
+      "isListed": true
+    },
+    {
+      "title": "Quality Coordinator",
+      "location": "Brookmere",
+      "jobUrl": "https://jobs.example.org/bakery/quality-31?utm_source=directory",
+      "isListed": true
+    },
+    {
+      "title": "Trial Bakery Assistant",
+      "jobUrl": "https://jobs.example.org/bakery/assistant-33",
+      "isListed": false
+    }
+  ]
+}

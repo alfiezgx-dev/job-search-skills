@@ -1,0 +1,22 @@
+{
+  "geographies": ["North Quay", "Brookmere"],
+  "hosts": ["jobs.example.org", "boards.example.org"],
+  "paths": [
+    {
+      "route": "visits",
+      "families": ["visits coordinator", "learning officer"],
+      "work": ["resolve group booking clashes", "schedule class trips"],
+      "adjacent": ["venue scheduling"],
+      "context": "museum",
+      "cautions": ["retail sales", "cold calling"],
+      "signals": [["school", "classes", "class"], ["visits", "bookings", "scheduling"]]
+    },
+    {
+      "route": "records",
+      "families": ["collections assistant", "records officer"],
+      "work": ["reconcile inventory labels"],
+      "adjacent": ["catalogue quality"],
+      "signals": [["catalogue", "inventory"], ["reconcile", "quality", "labels"]]
+    }
+  ]
+}
