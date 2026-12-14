@@ -1,16 +1,32 @@
-# Job Search, with Receipts
+# Job Search with Receipts
 
-[**Try a 1-minute career conversation →**](https://alfiezgx-dev.github.io/job-search-skills/interview.html) · [Use your CV](#use-with-an-agent) · [Start with one sentence](https://alfiezgx-dev.github.io/job-search-skills/explore.html) · [简体中文](README.zh-CN.md)
+**If you had one hour tonight, which jobs would you prepare for?**
+
+[**Try the 60-minute decision →**](https://alfiezgx-dev.github.io/job-search-skills/hour.html) · [Install](#use-with-an-agent) · [Try a career interview](https://alfiezgx-dev.github.io/job-search-skills/interview.html) · [简体中文](README.zh-CN.md)
+
+An English and Chinese skill for international job searches. Tell your assistant about one project or give it a CV in private. It finds openings by the decisions you want to make, checks what you can prove, compares pay and explains what to leave for later.
 
 [![Offline tests](https://github.com/alfiezgx-dev/job-search-skills/actions/workflows/test.yml/badge.svg)](https://github.com/alfiezgx-dev/job-search-skills/actions/workflows/test.yml) [![MIT](https://img.shields.io/badge/license-MIT-186450)](LICENSE) ![Python](https://img.shields.io/badge/Python-3.10%2B-2450c7)
 
-**Best suited to international job searches using public English-language postings, especially in the UK and US.** Ask in English or Chinese. For other markets, adapt job titles, hiring channels and pay conventions. Coverage depends on the sources your assistant can access. Expect gaps on sign-in-only platforms and in markets that rely on private recruiting networks.
+**Try changing one fact.** Alex can spend 50 minutes on a design role, or 55 on two other applications. With Alex’s priorities the pair wins. Raise the minimum base pay to £38,000 and the design role takes the lead. Now tell the assistant that Alex only sent the reminders and a supervisor chose the timing. Which job remains?
 
-**“Two classes booked the same room. I sent teachers the revised timetable.”**
+The [interactive example](https://alfiezgx-dev.github.io/job-search-skills/hour.html) uses fictional data and no uploads. Its 20 combinations come from the [same Python planner](skills/job-search/scripts/decide.py) the assistant can run locally.
 
-Who chose the new time? If you did, would you want a job where you handle those clashes every morning?
+```sh
+npx skills add alfiezgx-dev/job-search-skills --skill job-search
+```
 
-[Change an answer](https://alfiezgx-dev.github.io/job-search-skills/interview.html) and see what belongs on the CV and which job is worth trying. Choose neither or stop at any point. The browser exercise uses a fictional CV and two job briefs. It takes no uploads.
+> Use $job-search with my CV. Find work I would want to repeat, including jobs with unfamiliar titles. Check the original postings, my evidence, pay and past attempts. I have an hour. Give me one plan, what I give up and one fact that could change it. Prepare a draft for my review.
+
+**Where it works best.** Public English-language vacancies, especially in the UK and US. For other markets, adapt job titles, channels and pay conventions. Expect gaps in private networks and on sign-in-only platforms. The skill prepares materials for personal review and performs no submissions.
+
+| When the evidence changes | What the assistant should do |
+| --- | --- |
+| The employer asks two similar eligibility questions | [Check the wording](skills/job-search/references/work-rights.md) for whether each question concerns permission, starting work or future sponsorship. Keep the actual selections private. |
+| A job family pulls ahead after three weeks | [Compare the same applications](skills/job-search/references/decision.md) after four weeks. Identify an explicit employer concern and test one change. |
+| Automation changes what a team does | Trace who uses the new process and who pays for it. Search for the remaining decision. Verify a vacancy before spending time on an application. |
+
+From a checkout, run `python3 benchmarks/hour.py` to replay the [fictional case](benchmarks/hour.py). The points express the candidate’s priorities. They do not predict interviews.
 
 ## Try it with your own experience
 

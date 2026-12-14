@@ -39,6 +39,11 @@ def brief_hold(brief, key, today):
         shortlist.check(len(set(jobs)) == len(jobs), f"{path} repeats a job")
         if key in jobs:
             matches.append(route)
+    return route_hold(brief, matches, today)
+
+
+def route_hold(brief, matches, today):
+    """Apply the same checks to validated routes, including ones without a listing."""
     if not matches:
         return "reconcile-listing"
     if any(r["want"] == "no" or r["access"] == "blocked" for r in matches):

@@ -31,6 +31,7 @@ class ReleaseTests(unittest.TestCase):
                                  'leverage.md', 'decisions.html', 'outcomes.md', 'discovery.html',
                                  'explore.html', 'explore.css', 'explore.js', 'explore-engine.js',
                                  'field.html', 'field.css', 'field.js',
+                                 'hour.html', 'hour.css', 'hour.js', 'hour-data.js',
                                  'interview.html', 'interview.css', 'interview.js'})
 
     def test_fixture_domains(self):

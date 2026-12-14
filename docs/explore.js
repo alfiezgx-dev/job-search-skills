@@ -436,7 +436,7 @@
       g.fillText(str,x,y,max)
     }
     rect(0,0,1080,1080,blue)
-    line('Job Search, with Receipts',65,93,35,white)
+    line('Job Search with Receipts',65,93,35,white)
     line(t('01   /   CAREERS','01   /   职业探索'),748,89,26,mint,'600',280,'monospace')
     rect(51,144,978,693,'#fcfbf4')
     for(let i=0;i<33;i++) {
@@ -503,7 +503,7 @@
   }
   function render(move=false) {
     document.documentElement.lang=t('en','zh-CN')
-    document.title=t('One line, two paths','一句经历，两个方向')+' · Job Search, with Receipts'
+    document.title=t('One line, two paths','一句经历，两个方向')+' · Job Search with Receipts'
     $('lang').textContent=t('中文','English')
     $('lang').lang=t('zh-CN','en')
     $('clear').textContent=t('Start over','重新开始')

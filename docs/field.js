@@ -159,7 +159,7 @@ function translate() {
   for (const element of document.querySelectorAll("[data-copy]")) {
     element.textContent = copy[language][element.dataset.copy];
   }
-  document.title = document.querySelector("h1").textContent + " · Job Search, with Receipts";
+  document.title = document.querySelector("h1").textContent + " · Job Search with Receipts";
   byId("lang").lang = zh ? "en" : "zh-CN";
   byId("lang").textContent = zh ? "English" : "中文";
   byId("next").href = zh ? "explore.html?lang=zh" : "explore.html";

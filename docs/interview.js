@@ -178,7 +178,7 @@ function render(focus = true) {
   const index = answers.length;
   const turn = turns[index];
   document.documentElement.lang = zh ? "zh-CN" : "en";
-  document.title = copy.title + copy.accent + " · Job Search, with Receipts";
+  document.title = copy.title + copy.accent + " · Job Search with Receipts";
   byId("lang").textContent = t("中文", "English");
   byId("lang").lang = t("zh-CN", "en");
   byId("next").href = t("explore.html", "explore.html?lang=zh");

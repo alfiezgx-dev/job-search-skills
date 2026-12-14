@@ -56,6 +56,7 @@ __pycache__/
 !examples/market.json
 !docs/field.html
 !docs/interview.html
+!docs/hour.html
 !examples/interview.json
 !examples/board.json
 !examples/pay.json

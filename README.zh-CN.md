@@ -1,14 +1,30 @@
-# 从一份简历开始求职
+# 求职有据 · Job Search with Receipts
 
-[**试试 1 分钟职业访谈 →**](https://alfiezgx-dev.github.io/job-search-skills/interview.html?lang=zh) · [用自己的简历](#开始使用) · [只写一句经历](https://alfiezgx-dev.github.io/job-search-skills/explore.html?lang=zh) · [English](README.md) · [MIT 许可](LICENSE)
+**今晚只有一小时，你会准备哪份申请？**
 
-**更适合探索海外工作机会，尤其是英国、美国等有公开英文招聘信息的市场。** 可以用中文或英文交流。去其他市场时，需要换用当地的职称、招聘渠道和薪酬口径。主要依靠登录后搜索、私域招聘或内推的岗位，公开搜索容易漏掉。
+[**试试一小时求职决策 →**](https://alfiezgx-dev.github.io/job-search-skills/hour.html?lang=zh) · [安装](#开始使用) · [体验职业访谈](https://alfiezgx-dev.github.io/job-search-skills/interview.html?lang=zh) · [English](README.md) · [MIT 许可](LICENSE)
 
-**“两个班的预约撞期后，我把调整后的时间表发给了老师。”**
+用一句经历或一份简历开始。助手会从你亲自做过、也愿意继续做的决策出发，跨职称找岗位，核对招聘原文、薪资和申请历史，解释哪些值得先准备、哪些可以等。
 
-谁选定了新时间？如果是你选的，下一份工作还想每天处理这种冲突吗？
+**改一个条件，看看选择怎么变。** Alex 可以用 50 分钟准备一个服务设计岗，或用 55 分钟准备另外两个岗位。按 Alex 的偏好，后者更值得。如果最低年薪提高到 3.8 万英镑，服务设计岗会排到第一。再把经历改成“主管决定提醒时间，Alex 负责发送”，还剩哪个岗位？
 
-[试着改一次回答](https://alfiezgx-dev.github.io/job-search-skills/interview.html?lang=zh)，看简历里能写什么、哪个方向值得先试。你也可以选“都不想做”，或随时结束。演示用虚构经历和两份岗位说明，浏览器不接收简历。
+[互动演示](https://alfiezgx-dev.github.io/job-search-skills/hour.html?lang=zh)使用虚构案例，无需上传简历。20 种组合都来自助手可以在本地运行的[同一个决策程序](skills/job-search/scripts/decide.py)。
+
+```sh
+npx skills add alfiezgx-dev/job-search-skills --skill job-search
+```
+
+> 用 $job-search 看我的简历。从我想继续做的事出发找岗位，也查查我没想到的职称。核对招聘原文、经历、薪资和历史申请。今天只有一小时，告诉我先准备什么、放弃了什么、哪条事实会让你改主意。准备一份草稿给我审核。
+
+**更适合海外工作机会探索，尤其是英美公开英文招聘市场。** 支持中英文交流。其他市场需要调整职称、渠道和薪酬口径。登录后才能查看的岗位、私域招聘与内推容易遗漏。公开版只准备材料，由求职者本人审核并投递。
+
+| 遇到的情况 | 助手会如何处理 |
+| --- | --- |
+| 两道工作资格题看起来很像 | [核对原题和选项](skills/job-search/references/work-rights.md)，分清当前工作权、入职担保和未来担保。答案只留在私人记录里。 |
+| 三周后某类工作面试更多 | [对照同一批申请](skills/job-search/references/decision.md)四周后的结果。找出雇主明确提过的问题，每次只改一个因素。 |
+| 自动化改变了团队分工 | 分别找谁已在使用、谁愿意出钱，再查剩下的决策由谁负责。确认在招后才分配申请时间。 |
+
+在仓库目录运行 `python3 benchmarks/hour.py` 可复现[虚构案例](benchmarks/hour.py)。分值代表个人偏好，无法预测面试概率。
 
 ## 把自己的经历交给助手
 

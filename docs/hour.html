@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>Which jobs deserve your next hour? · Job Search with Receipts</title>
+  <meta name="description" content="Try three fictional jobs. See how a time limit, a salary floor or one correction to a CV changes which applications to prepare. No uploads.">
+  <link rel="stylesheet" href="hour.css">
+  <script defer src="hour-data.js"></script>
+  <script defer src="hour.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="https://github.com/alfiezgx-dev/job-search-skills" lang="en">
+      <svg aria-hidden="true" viewBox="0 0 36 40" fill="none"><path d="M3 2h30v36l-5-3-5 3-5-3-5 3-5-3-5 3Z" fill="#204edd" stroke="#204edd" stroke-width="2" stroke-linejoin="round"/><path d="M10 10h16m-16 5h9m-8 9 5 4 9-9" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Job Search <span>with Receipts</span></span>
+    </a>
+    <button id="lang" type="button" lang="zh-CN">中文</button>
+  </header>
+  <noscript>Enable JavaScript for this offline exercise. <span lang="zh-CN">请启用 JavaScript 体验本地演示。</span></noscript>
+  <p id="missing" role="alert" hidden>Open this page alongside hour-data.js. <span lang="zh-CN">请将此页与 hour-data.js 放在同一目录下打开。</span></p>
+  <main hidden>
+    <div class="workspace">
+      <section class="choices" aria-labelledby="title">
+        <p class="label" data-i="kicker"></p>
+        <h1 id="title"><span data-i="title"></span> <em data-i="accent"></em></h1>
+        <p class="story" data-i="story"></p>
+        <fieldset>
+          <legend data-i="time"></legend>
+          <div class="options">
+            <label><input type="radio" name="time" value="30"><span>30</span></label>
+            <label><input type="radio" name="time" value="50"><span>50</span></label>
+            <label><input type="radio" name="time" value="60" checked><span>60</span></label>
+            <label><input type="radio" name="time" value="90"><span>90</span></label>
+            <label><input type="radio" name="time" value="105"><span>105</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend data-i="floor"></legend>
+          <div class="options">
+            <label><input type="radio" name="floor" value="34" checked><span>£34,000</span></label>
+            <label><input type="radio" name="floor" value="38"><span>£38,000</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend data-i="proof"></legend>
+          <div class="options">
+            <label><input type="radio" name="proof" value="1" checked><span data-i="alex"></span></label>
+            <label><input type="radio" name="proof" value="0"><span data-i="manager"></span></label>
+          </div>
+        </fieldset>
+        <div class="tools">
+          <button type="button" id="reset">
+            <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v5h5M3 8a7 7 0 1 1 1 6"/></svg>
+            <span data-i="reset"></span>
+          </button>
+          <a href="#plan" class="jump" data-i="jump"></a>
+        </div>
+      </section>
+      <section class="paper" id="plan" tabindex="-1" aria-labelledby="result">
+        <div class="summary">
+          <div role="status" aria-atomic="true">
+            <h2 class="label" id="result" data-i="result"></h2>
+            <p id="chosen"></p>
+            <p id="minutes"></p>
+          </div>
+          <svg class="dial" aria-hidden="true" viewBox="0 0 100 100" fill="none">
+            <circle cx="50" cy="50" r="44" stroke="#627ba5" stroke-width="1.75" pathLength="60" stroke-dasharray=".22 .78"/>
+            <circle cx="50" cy="50" r="36" stroke="#365276" stroke-width="8"/>
+            <circle id="used" cx="50" cy="50" r="36" stroke="#ffcf77" stroke-width="8" pathLength="100" transform="rotate(-90 50 50)"/>
+            <text id="used-label" x="50" y="58" fill="#fff" text-anchor="middle"></text>
+          </svg>
+        </div>
+        <div class="ledger">
+          <div class="trade">
+            <h3 class="label" data-i="trade"></h3>
+            <p id="alternative"></p>
+          </div>
+          <ul id="jobs">
+            <li data-job="a">
+              <h3 lang="en">Northbank</h3><span class="state"></span>
+              <p class="role" data-i="a"></p><p class="terms"></p><p class="why"></p>
+            </li>
+            <li data-job="b">
+              <h3 lang="en">Elm</h3><span class="state"></span>
+              <p class="role" data-i="b"></p><p class="terms"></p><p class="why"></p>
+            </li>
+            <li data-job="c">
+              <h3 lang="en">Cobalt</h3><span class="state"></span>
+              <p class="role" data-i="c"></p><p class="terms"></p><p class="why"></p>
+            </li>
+          </ul>
+          <p class="note" data-i="note"></p>
+        </div>
+      </section>
+    </div>
+    <section class="observations" aria-labelledby="watch">
+      <h2 id="watch" data-i="watch"></h2>
+      <article>
+        <p class="label" data-i="feedback"></p>
+        <h3 data-i="early"></h3>
+        <p data-i="sample"></p>
+        <table>
+          <thead><tr><th scope="col" data-i="cutoff"></th><th scope="col" data-i="delivery"></th><th scope="col" data-i="ops"></th></tr></thead>
+          <tbody>
+            <tr><th scope="row" data-i="short"></th><td><strong>1 / 2</strong></td><td>0 / 2</td></tr>
+            <tr><th scope="row" data-i="long"></th><td>1 / 2</td><td><strong>2 / 2</strong></td></tr>
+          </tbody>
+        </table>
+        <p data-i="silent"></p>
+      </article>
+      <article>
+        <p class="label" data-i="horizon"></p>
+        <h3 data-i="new"></h3>
+        <p data-i="signal"></p>
+        <p class="probe" data-i="probe"></p>
+        <p data-i="next"></p>
+      </article>
+    </section>
+  </main>
+  <footer>
+    <a id="interview" href="interview.html" data-i="interview">Try a career conversation →</a>
+    <a href="https://github.com/alfiezgx-dev/job-search-skills" data-i="repo">View on GitHub ↗</a>
+  </footer>
+</body>
+</html>

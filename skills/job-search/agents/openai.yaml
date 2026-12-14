@@ -1,4 +1,4 @@
 interface:
-  display_name: "Job Search"
-  short_description: "Find international roles and check salary expectations"
-  default_prompt: "Use $job-search to find roles from the work I owned, challenge weak matches and check my salary expectations against each hiring range."
+  display_name: "Job Search with Receipts"
+  short_description: "Find suitable jobs and plan your next hour of applications"
+  default_prompt: "Use $job-search to find roles I can defend, check pay and eligibility, and show what to prepare in the next hour and what would change the plan."
