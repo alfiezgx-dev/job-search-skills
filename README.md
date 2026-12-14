@@ -1,22 +1,31 @@
 # Job Search, with Receipts
 
-[**Try one sentence →**](https://alfiezgx-dev.github.io/job-search-skills/explore.html) · [简体中文](README.zh-CN.md) · [Use your CV](#use-with-an-agent) · [Run a workshop](benchmarks/workshop.md)
+[**Try a 1-minute career conversation →**](https://alfiezgx-dev.github.io/job-search-skills/interview.html) · [Use your CV](#use-with-an-agent) · [Start with one sentence](https://alfiezgx-dev.github.io/job-search-skills/explore.html) · [简体中文](README.zh-CN.md)
 
 [![Offline tests](https://github.com/alfiezgx-dev/job-search-skills/actions/workflows/test.yml/badge.svg)](https://github.com/alfiezgx-dev/job-search-skills/actions/workflows/test.yml) [![MIT](https://img.shields.io/badge/license-MIT-186450)](LICENSE) ![Python](https://img.shields.io/badge/Python-3.10%2B-2450c7)
 
-**What did your job title leave out?**
+**“Two classes booked the same room. I sent teachers the revised timetable.”**
 
-“I checked item labels against a stock list.” Where else might that be useful? Try a **museum collections** task. One label disagrees with the register. A second object is missing from it. What can you safely record?
+Who chose the new time? If you did, would you want a job where you handle those clashes every morning?
 
-[**Start with your own sentence**](https://alfiezgx-dev.github.io/job-search-skills/explore.html) or pick a sample. No account or installation. Correct the first guess, compare two directions and try a 20-minute exercise. Decide separately whether you can do the work and whether you want to keep doing it.
+[Change an answer](https://alfiezgx-dev.github.io/job-search-skills/interview.html) and see what belongs on the CV and which job is worth trying. Choose neither or stop at any point. The browser exercise uses a fictional CV and two job briefs. It takes no uploads.
 
-The page uses local rules for 12 types of work. It may miss your phrasing. Reject every suggestion if needed. Leave names and identifying details out. Your writing stays in the page. A share card contains a public invitation and, only if selected, two preset labels. Preview it before downloading.
+## Try it with your own experience
 
-**Want a conversation instead?** Paste this into your own assistant.
+Attach your CV in a private assistant. [Install the main skill](#use-with-an-agent) once. It includes the conversation.
 
-> Ask me about one ordinary task. Give me two possible explanations and ask a question that leaves room for a third. Use my answer to write one honest CV line. Suggest an unexpected job, the strongest reason it might not fit and a small way to try the work.
+> Read my CV privately. Check the actual work and industry evidence first. Show me a strength I may have overlooked and one other explanation. Ask one question at a time, only when my answer could change the advice. Revise as we go. Finish with one direction, the strongest objection and a small way to try the work. Do not apply.
 
-To go further, [use a redacted CV privately](#use-with-an-agent), [compare 12 fictional openings](https://alfiezgx-dev.github.io/job-search-skills/decisions.html), [inspect the shortlist](https://alfiezgx-dev.github.io/job-search-skills/) or [open a printable application](https://alfiezgx-dev.github.io/job-search-skills/packet.html).
+In a hurry? Say “Skip the interview and give me the result.” For a full search, ask for current openings, a first application draft and a tracker. You can get useful work on the first turn.
+
+| Decision | What to check |
+| --- | --- |
+| Can I show the work? | Personal decisions, methods, results and missing proof |
+| Do I want to repeat it? | Daily activities, trade-offs and explicit boundaries |
+| Does it have a future? | Dated industry signals, counterexamples and what could disappear |
+| Can I pursue it now? | Original posting, mandatory qualifications, personal constraints and history |
+
+[How the interview works](skills/career-interview/references/interview.md) · [See different replies](skills/career-interview/references/interview-examples.md) · [Run a workshop](benchmarks/workshop.md)
 
 ## Can a fresh search find the jobs you'd want again?
 
@@ -97,7 +106,7 @@ Attach a redacted CV **in your private assistant**, never on GitHub. Give it thi
 
 Location and hard exclusions help if you know them. The assistant can start with just a CV and flag unresolved details. With web access it can check official listings. Offline it works from supplied descriptions and labels live availability unknown. It never needs a mailbox password or access to a hiring account.
 
-**No CLI?** Read the [main instructions](skills/job-search/SKILL.md), [conversation guide](skills/job-search/references/discovery.md), [choices and practice](skills/job-search/references/choices.md), [review rules](skills/job-search/references/review.md) and [packet guide](skills/job-search/references/application.md). Share them in a private assistant that can read attachments and ask for the results in chat. File creation and browsing depend on the host. The public site offers local exercises and fictional jobs. It cannot review a CV or search live listings.
+**No CLI?** Read the [main instructions](skills/job-search/SKILL.md), [interview guide](skills/job-search/references/interview.md), [conversation guide](skills/job-search/references/discovery.md), [choices and practice](skills/job-search/references/choices.md), [review rules](skills/job-search/references/review.md) and [packet guide](skills/job-search/references/application.md). Share them in a private assistant that can read attachments and ask for the results in chat. File creation and browsing depend on the host. The public site offers local exercises and fictional jobs. It cannot review a CV or search live listings.
 
 ## From first draft to interview
 
@@ -118,6 +127,7 @@ The main skill works on its own. For specialised steps, run `npx skills add alfi
 
 | Skill | Useful when | Example request |
 | --- | --- | --- |
+| [career-interview](skills/career-interview/SKILL.md) | You only want the conversation | “Find a real trade-off in my CV and let me correct it.” |
 | [resume-evidence](skills/resume-evidence/SKILL.md) | Your title hides your contribution | “I proposed it, someone else approved it and the team scaled it. Write two defensible bullets.” |
 | [shortlist-jobs](skills/shortlist-jobs/SKILL.md) | You want to change sectors | “Find a different team solving the same problem. Show one job to skip even though it matches.” |
 | [track-applications](skills/track-applications/SKILL.md) | You have drafts, duplicate receipts or interviews | “One portal receipt, two emails and a timeout across two jobs. What actually got through?” |
@@ -125,6 +135,8 @@ The main skill works on its own. For specialised steps, run `npx skills add alfi
 Claim IDs link a fact to its source. Job keys connect a listing to its application history. See the [worked example](examples/story.md) and [sample records](examples/search.json).
 
 ## Try it offline
+
+Run `python3 benchmarks/conversation.py` to see an answer, a refusal and a correction change different parts of the advice. A web-enabled assistant handles research and interpretation. The [optional local check](skills/job-search/references/interview-format.md) operates on structured evidence only.
 
 Python 3.10+ and Git are enough. No package install, account or API key.
 

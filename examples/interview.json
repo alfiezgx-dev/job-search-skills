@@ -1,0 +1,35 @@
+{
+  "as_of": "2026-04-20",
+  "budget": 3,
+  "sources": [
+    {"id":"cv1","kind":"incident","note":"Fictional library CV. Sent a revised timetable after a clash."},
+    {"id":"cv2","kind":"incident","note":"Fictional library CV. Flagged a discrepancy between a shelf label and the register."},
+    {"id":"brief1","kind":"role","dated":"2026-04-17","note":"Fictional school visits brief. Choose slots and phone teachers."},
+    {"id":"brief2","kind":"role","dated":"2026-04-17","note":"Fictional collections brief. Match items to records. A curator approves edits."},
+    {"id":"outlook","kind":"market","dated":"2026-04-15","note":"Fictional sector report. Digitisation grants grew while several venues stopped manual checks."}
+  ],
+  "routes": [
+    {"id":"visits","jobs":["orchard:12"]},
+    {"id":"records","jobs":["mill:27"],"can":{"state":"demonstrated","ref":"cv2"},"future":{"state":"mixed","ref":"outlook"}}
+  ],
+  "history": [],
+  "questions": [
+    {
+      "id":"responsibility","refs":["cv1","brief1"],
+      "observation":"You sent the new time to teachers. The visits role includes choosing it.",
+      "rival":"The slot might have been decided upstream.",
+      "prompt":"What happened the last time two classes booked the same room?",
+      "effort":1,
+      "effects":[{"route":"visits","dimension":"can","a":"demonstrated","b":"gap"}]
+    },
+    {
+      "id":"daily-work","refs":["cv1","cv2","brief1","brief2"],
+      "observation":"Both coordinating changes and checking records appear in your work.",
+      "rival":"Either task may have been assigned rather than chosen.",
+      "prompt":"If the pay were equal, what part of either job would you keep doing next week, if any?",
+      "effort":2,
+      "effects":[{"route":"visits","dimension":"want","a":"yes","b":"maybe"},
+                 {"route":"records","dimension":"want","a":"yes","b":"maybe"}]
+    }
+  ]
+}

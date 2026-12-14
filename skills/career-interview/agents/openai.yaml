@@ -1,0 +1,4 @@
+interface:
+  display_name: "Career Interview"
+  short_description: "Test career options with a short, CV-led conversation"
+  default_prompt: "Use $career-interview to read my CV privately, research what the work involves, share one insight and ask one question at a time. Stop when my answer would no longer change the advice."

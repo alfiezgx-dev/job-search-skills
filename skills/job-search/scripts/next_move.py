@@ -6,11 +6,73 @@ from datetime import date
 import json
 from pathlib import Path
 
+import assessment as job_assessment
 import proof
 import shortlist
 
 
-def assess(search, draft, index, today):
+HOLDS = {"tracked": "check-history", "skip": "redirect", "verify": "verify-requirements"}
+DIMENSIONS = {
+    "want": ("yes", "maybe", "unknown", "no"),
+    "access": ("unknown", "blocked", "clear"),
+    "can": ("demonstrated", "transfer", "unknown", "gap"),
+    "future": ("supported", "mixed", "unknown", "adverse"),
+}
+
+
+def brief_hold(brief, key, today):
+    """Check all routes attached to this job. Outlook alone cannot clear or veto it."""
+    shortlist.record(brief, "brief", "version routes as_of")
+    shortlist.check(type(brief.get("version")) is int and brief["version"] == 1,
+                    "Expected brief version 1")
+    seen, matches = set(), []
+    for i, route in enumerate(shortlist.array(brief.get("routes"), "brief.routes")):
+        path = f"brief.routes[{i}]"
+        shortlist.record(route, path, "id jobs want access can future")
+        rid = shortlist.key_for(route.get("id"), path + ".id")
+        shortlist.check(rid not in seen, f"{path} repeats a route")
+        seen.add(rid)
+        for field, values in DIMENSIONS.items():
+            shortlist.check(route.get(field) in values, f"Invalid {path}.{field}")
+        jobs = [shortlist.key_for(j, path + ".jobs")
+                for j in shortlist.array(route.get("jobs"), path + ".jobs")]
+        shortlist.check(len(set(jobs)) == len(jobs), f"{path} repeats a job")
+        if key in jobs:
+            matches.append(route)
+    if not matches:
+        return "reconcile-listing"
+    if any(r["want"] == "no" or r["access"] == "blocked" for r in matches):
+        return "redirect"
+    if "as_of" in brief and not 0 <= (today - shortlist.day(brief["as_of"], "brief.as_of")).days <= 7:
+        return "refresh-brief"
+    if any(r["want"] != "yes" for r in matches):
+        return "check-preference"
+    if any(r["access"] != "clear" or r["can"] in ("unknown", "gap") for r in matches):
+        return "verify-requirements"
+    return None
+
+
+def assessment_hold(data, search, draft, row):
+    """Recompute the decision and compare the cited facts with today's claim bank."""
+    result = job_assessment.assess(data)
+    employer = data["employer"]
+    # Preserve vacancy IDs even when a site uses ?ref= for them.
+    url = job_assessment.clean_url(employer["url"], "employer.url")
+    if (result["key"] != row["key"] or any(employer[k] != row[k] for k in ("company", "role"))
+            or job_assessment.clean_url(draft.get("url"), "packet.url") != url
+            or any(job_assessment.clean_url(job["url"], "job.url") != url
+                   for job in search["jobs"] if shortlist.key_for(job["key"], "key") == row["key"])):
+        return "check-destination", None
+    if result["action"] != "review":
+        return HOLDS[result["action"]], result["history"]
+    current, assessed = proof.sources(search), proof.sources(data)
+    if any(current.get(ref.strip()) != assessed[ref.strip()]
+           for match in data["matches"] for ref in match["evidence"]):
+        return "refresh-assessment", None
+    return None, None
+
+
+def assess(search, draft, index, today, brief=None, assessment=None):
     """Use verified claim coverage in the CV separately from notes and answers."""
     shortlist.check(isinstance(draft, dict), "Expected an application packet")
     key = shortlist.key_for(draft.get("key"), "packet key")
@@ -22,9 +84,21 @@ def assess(search, draft, index, today):
 
     if not row:
         return report("reconcile-listing")
-    if row["verdict"] in ("tracked", "skip", "verify"):
-        return report({"tracked": "check-history", "skip": "redirect",
-                       "verify": "verify-requirements"}[row["verdict"]])
+    holds = {HOLDS.get(row["verdict"])}
+    history = None
+    if brief is not None:
+        holds.add(brief_hold(brief, key, today))
+    if assessment is not None:
+        step, history = assessment_hold(assessment, search, draft, row)
+        holds.add(step)
+    if row["verdict"] == "tracked":
+        history = "tracked"
+    for step in ("redirect", "check-history", "check-destination", "verify-requirements",
+                 "reconcile-listing", "refresh-assessment", "refresh-brief", "check-preference"):
+        if step in holds:
+            if history == "unknown" or (history == "tracked" and step != "check-history"):
+                return report(step, history=history)
+            return report(step)
     if not isinstance(index, dict) or index.get("key") != key:
         return report("check-destination")
     if any(draft.get(k) != row[k] for k in ("company", "role")) or (
@@ -64,6 +138,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("search", "packet", "index"):
         parser.add_argument(name, type=Path)
+    parser.add_argument("--brief", type=Path, help="current version 1 interview route brief")
+    parser.add_argument("--assessment", type=Path, help="full frozen assessment input for this job")
     parser.add_argument("--rehearse-on", metavar="YYYY-MM-DD",
                         help="past date for an indexed fictional example.org packet only")
     args = parser.parse_args()
@@ -73,7 +149,13 @@ def main():
         if args.rehearse_on is not None:
             today = shortlist.day(args.rehearse_on, "--rehearse-on")
             proof.packet.render(draft, rehearsal=today)
-        result = assess(search, draft, index, today)
+        options = {}
+        for name in ("brief", "assessment"):
+            path = getattr(args, name)
+            if path is not None:
+                options[name] = proof.read(path)
+                shortlist.check(isinstance(options[name], dict), f"--{name} requires an object")
+        result = assess(search, draft, index, today, **options)
     except (ValueError, KeyError, TypeError, OSError, RecursionError) as exc:
         parser.error(str(exc))
     print(json.dumps(result, indent=2))

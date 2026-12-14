@@ -30,7 +30,8 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual(names, {'.nojekyll', 'index.html', 'ledger.md', 'packet.html', 'shortlist.md',
                                  'leverage.md', 'decisions.html', 'outcomes.md', 'discovery.html',
                                  'explore.html', 'explore.css', 'explore.js', 'explore-engine.js',
-                                 'field.html', 'field.css', 'field.js'})
+                                 'field.html', 'field.css', 'field.js',
+                                 'interview.html', 'interview.css', 'interview.js'})
 
     def test_fixture_domains(self):
         path = ROOT / 'examples'

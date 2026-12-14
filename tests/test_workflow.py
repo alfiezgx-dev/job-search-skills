@@ -79,7 +79,7 @@ class WorkflowTests(unittest.TestCase):
     def test_skill_metadata_and_references(self):
         skills = list((hunt.ROOT / "skills").glob("*/SKILL.md"))
         self.assertEqual({p.parent.name for p in skills},
-                         {"job-search", "resume-evidence", "shortlist-jobs", "track-applications"})
+                         {"job-search", "career-interview", "resume-evidence", "shortlist-jobs", "track-applications"})
         for path in skills:
             text = path.read_text(encoding="utf-8")
             self.assertIn("name: " + path.parent.name + "\n", text.split("---")[1])

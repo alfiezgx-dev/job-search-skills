@@ -1,20 +1,29 @@
 # 从一份简历开始求职
 
-[**写一句经历试试 →**](https://alfiezgx-dev.github.io/job-search-skills/explore.html?lang=zh) · [用简历求职](#开始使用) · [带一场工作坊](benchmarks/workshop.md#简体中文) · [English](README.md) · [MIT 许可](LICENSE)
+[**试试 1 分钟职业访谈 →**](https://alfiezgx-dev.github.io/job-search-skills/interview.html?lang=zh) · [用自己的简历](#开始使用) · [只写一句经历](https://alfiezgx-dev.github.io/job-search-skills/explore.html?lang=zh) · [English](README.md) · [MIT 许可](LICENSE)
 
-**有些你每天都在做的事，可能正是另一个行业最需要的能力。**
+**“两个班的预约撞期后，我把调整后的时间表发给了老师。”**
 
-“我核对货架标签和库存清单。” 这件事还能用在哪儿？试试**博物馆藏品助理**的工作。一件展品的标签和登记册对不上，另一件根本没登记。你会怎么记录，哪些地方需要请人核查？
+谁选定了新时间？如果是你选的，下一份工作还想每天处理这种冲突吗？
 
-[**写一句脱敏经历，或选一个例子**](https://alfiezgx-dev.github.io/job-search-skills/explore.html?lang=zh)。无需注册或安装。你可以纠正第一轮猜测，比较两个方向，用 20 分钟试做一项任务。做完分开回答两个问题。做得怎么样？还想再做吗？
+[试着改一次回答](https://alfiezgx-dev.github.io/job-search-skills/interview.html?lang=zh)，看简历里能写什么、哪个方向值得先试。你也可以选“都不想做”，或随时结束。演示用虚构经历和两份岗位说明，浏览器不接收简历。
 
-网页用本地规则识别 12 类工作，可能听不懂你的表述。全部选项都可以否定。请略去姓名、雇主等识别信息。原文留在本页，分享卡默认只有公开邀请，可以自选加入两个预设标签，预览后自行下载。
+## 把自己的经历交给助手
 
-**想直接对话？** 把这句话复制到自己的助手里。
+在私人会话里附上简历。主流程已包含职业访谈，只装一个入口就够了。[安装方法](#开始使用)
 
-> 先问我一件做过的小事。给两种可能的解释，再问一个允许第三种答案的问题。根据我的回答写一句经得起追问的简历表述，给一个意想不到的职业方向、它可能不适合我的最强理由和一个试做任务。
+> 先私下读我的简历，再查相关岗位和行业证据。说出一个我可能低估的能力，也给出另一种解释。每次只问一个会改变建议的问题。根据回答修正，最后帮我选一个方向、指出最大的疑点，并给我一个能试出来的小任务。不要投递。
 
-还可以[私下分析完整简历](#开始使用)、[比较 12 个虚构岗位](https://alfiezgx-dev.github.io/job-search-skills/decisions.html?lang=zh)、[查看岗位看板](https://alfiezgx-dev.github.io/job-search-skills/)或[打开可打印申请材料](https://alfiezgx-dev.github.io/job-search-skills/packet.html)。
+赶时间可以直接说“跳过访谈，先给结果”。想从头到尾找工作，可以直接要求筛选在招岗位、准备申请并记录进度。首次回答就会给出可用结果。
+
+| 你想知道什么 | 助手会核对什么 |
+| --- | --- |
+| 我做得来吗？ | 本人做过的决策、方法、结果与证据缺口 |
+| 我还想做吗？ | 愿意重复的工作、明确不接受的条件与尚未确定的取舍 |
+| 值得长期投入吗？ | 有日期的行业证据、反例、需求减弱的可能性 |
+| 现在能争取吗？ | 招聘原文、硬性要求、个人限制和申请历史 |
+
+[查看访谈方法](skills/career-interview/references/interview.md) · [看回答如何改变建议](skills/career-interview/references/interview-examples.md) · [带一场工作坊](benchmarks/workshop.md#简体中文)
 
 ## 不给旧公司名单，能重新找到值得投的工作吗？
 
@@ -93,11 +102,11 @@ npx skills add alfiezgx-dev/job-search-skills --skill job-search
 
 在**自己的助手会话**里上传一份脱敏简历，发这句话就可以开始。
 
-> 请用 job-search 分析我的简历，找出一个我可能低估的能力，也给出另一种解释。问我一个能改变判断的问题。从日常工作和真实需求出发，比较一个相近方向和一个意想不到的方向。找出最多三个值得争取面试的在招岗位，解释招聘方可能担心什么。为首选岗位准备简历、申请问答、官方投递入口和进度表。个人信息保密，由我本人提交。
+> 请用 job-search 分析我的简历，找出一个我可能低估的能力，也给出另一种解释。如果回答能改变建议，最后问一个问题。从日常工作和真实需求出发，比较一个相近方向和一个意想不到的方向。找出最多三个值得争取面试的在招岗位，解释招聘方可能担心什么。为首选岗位准备简历、申请问答、官方投递入口和进度表。个人信息保密，由我本人提交。
 
 如果知道目标地区、明确不去的行业或其他硬性要求，可以一起写上。只给简历也能开始，缺失条件会标为待核实。联网助手会核对公司招聘页面。没有联网能力时，可以对给定岗位做分析，实时招聘状态会保留为未知。
 
-不用命令行也可以把[主流程](skills/job-search/SKILL.md)、[对话方法](skills/job-search/references/discovery.md)、[方向取舍与试做](skills/job-search/references/choices.md)、[筛选说明](skills/job-search/references/review.md)和[申请材料说明](skills/job-search/references/application.md)一起交给能读附件的助手，要求它在对话里返回结果。能否联网、创建文件和长期保存进度取决于所用客户端。**不要把真实简历上传到 GitHub、公开演示或 Issue。**
+不用命令行也可以把[主流程](skills/job-search/SKILL.md)、[短访谈](skills/job-search/references/interview.md)、[对话方法](skills/job-search/references/discovery.md)、[方向取舍与试做](skills/job-search/references/choices.md)、[筛选说明](skills/job-search/references/review.md)和[申请材料说明](skills/job-search/references/application.md)一起交给能读附件的助手，要求它在对话里返回结果。能否联网、创建文件和长期保存进度取决于所用客户端。**不要把真实简历上传到 GitHub、公开演示或 Issue。**
 
 ## 每一步能拿到什么
 
@@ -127,11 +136,14 @@ npx skills add alfiezgx-dev/job-search-skills --skill job-search
 | 模块 | 可以直接这样问 |
 | --- | --- |
 | [job-search](skills/job-search/SKILL.md) | 这是我的简历，帮我从优势分析走到第一份申请。 |
+| [career-interview](skills/career-interview/SKILL.md) | 只做一次简短的职业探索访谈，用我的回答修正方向。 |
 | [resume-evidence](skills/resume-evidence/SKILL.md) | 方案是我提的，负责人批准，团队推广。怎样准确写出我的个人贡献？ |
 | [shortlist-jobs](skills/shortlist-jobs/SKILL.md) | 我想转行。哪些其他团队也在解决类似问题？找一个看起来匹配、实际应当跳过的岗位。 |
 | [track-applications](skills/track-applications/SKILL.md) | 哪几份有回执，哪几份还没确认？下一场面试最可能追问哪件事？ |
 
 ## 在本地运行虚构示例
+
+运行 `python3 benchmarks/conversation.py`，看一次澄清、一次偏好变化和一次纠正如何分别影响结论。联网检索和语义判断由助手完成。[可选的本地检查](skills/job-search/references/interview-format.md)只处理整理好的证据。
 
 只需 Git 和 Python 3.10 以上，无需 API 密钥。Windows 可把 `python3` 换为 `py -3`。
 

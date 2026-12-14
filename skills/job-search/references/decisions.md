@@ -31,8 +31,8 @@ python3 scripts/leverage.py SEARCH.json PLAN.json --as-of YYYY-MM-DD --json
 
 The baseline contains the actual shortlist. The hypothetical block reports additional distinct jobs for each supported answer and for each pair. A pair's joint_only keys require both. The withdrawals list tests which current jobs would lose essential support if one claim were retracted. Other constraints remain fixed. A missing source stays missing. The tool cannot estimate which questions a person can answer, whether the links are valid or whether a recruiter will respond.
 
-- Show one short decision before asking anything. Give the candidate their current options, the highest-value question and why it matters. Ask at most two questions at once, neutrally, including “none” as an acceptable answer. Resolve a serious contradiction first even if it affects fewer roles.
-- Choose a pair when a priority role requires both facts. If one question alone changes the same jobs, ask only that one. If nothing changes, avoid unnecessary prompts. Check employer-side constraints independently where possible.
+- Show one short decision before asking anything. Give the candidate their current options, the highest-value question and why it matters. Ask at most one neutral question per turn when welcome. Accept “none” or a skip. Resolve a serious contradiction first even if it affects fewer roles.
+- Test paired facts privately when a priority role requires both. Ask a second question only on a later turn if still useful. If one question alone changes the same jobs, ask only that one. If nothing changes, avoid unnecessary prompts. Check employer-side constraints independently where possible.
 - Name all counts as conditional. Do not show the potential gain as pressure to agree. Do not edit the evidence bank based on a scenario. When someone answers, update the claim to the exact facts given, including corrections and sources. Revisit every requirement that cites it and rescreen.
 - Run the same reasoning in prose if tools are unavailable. State what was checked, and avoid an exhaustive claim for a partial comparison.
 
