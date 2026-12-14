@@ -130,6 +130,10 @@ const cases = [
   ['I personally scheduled weekend shifts.', 'scheduling'],
   ['我给前台安排了会议时间。', 'scheduling'],
 
+  ['I trained volunteers. I checked labels against a stock list. Our supervisor did that.', 'teaching'],
+  ['I trained volunteers. Wait, that was Lee.'],
+  ['I trained volunteers. Sorry, that was me.', 'teaching'],
+  ['I trained volunteers. That was yesterday.', 'teaching'],
   // Ordinary corrections can retract a claim without repeating the action.
   ['I trained interns. No, the coordinator did that. I scheduled their sessions.', 'scheduling'],
   ['我教了新人。不对，带教的是师傅，我只安排培训时间。', 'scheduling'],

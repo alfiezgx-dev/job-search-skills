@@ -16,6 +16,22 @@
 
 还可以[私下分析完整简历](#开始使用)、[比较 12 个虚构岗位](https://alfiezgx-dev.github.io/job-search-skills/decisions.html?lang=zh)、[查看岗位看板](https://alfiezgx-dev.github.io/job-search-skills/)或[打开可打印申请材料](https://alfiezgx-dev.github.io/job-search-skills/packet.html)。
 
+## 不给旧公司名单，能重新找到值得投的工作吗？
+
+[**试试博物馆招聘案例 →**](https://alfiezgx-dev.github.io/job-search-skills/field.html?lang=zh) · [查看离线实验](benchmarks/field.py)
+
+改变两段工作经历、一张资格证或一次申请记录，观察哪些会改变岗位匹配，哪些只会改变下一步行动。
+
+> 请私下读我的简历，提取我亲自做过的决策，按这些决策解决的问题去找工作。第一轮不参考我过去的目标公司，先保存搜索结果。核对值得细看的原始招聘要求和我的限制，再对照投递记录。各举一个可能错过的机会、一个容易误判的岗位和一个新方向，说明证据。先不投递。
+
+联网助手负责搜索和判断语义。[本地脚本](skills/job-search/references/market-format.md)负责检查输入、合并重复链接，逐步统计找到、审核过和保留的职位。可用以下命令离线运行虚构案例，其中故意保留了一个漏掉的好岗位。
+
+```sh
+python3 benchmarks/field.py
+python3 skills/job-search/scripts/market.py audit examples/market.json
+python3 skills/job-search/scripts/assessment.py assess examples/assessment.json
+```
+
 ## 如果关键工作实际由同事完成，还能投什么？
 
 “我写了自动检查脚本。” 换成“同事写脚本，我复现了错误并整理重现步骤”之后，测试岗位仍然值得看，独立开发脚本的岗位就需要其他证据。同一件事在简历里写了三次，也只有一个事实来源。

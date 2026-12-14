@@ -276,6 +276,8 @@
       .replace(/(?:\bnot only\b|不仅|不但)/g, ' ')
       .split(/[.,;:。!?、\n]|[—–]|(?:\s-\s)/)
     const result = new Set()
+    let lastClaim = null
+    let handoff = false
     for (const raw of clauses) {
       // Running a macro written by someone else is still running it. Do
       // not treat a description of its author as a second personal action.
@@ -284,6 +286,16 @@
         .replace(/((?:运行|使用|执行|用|跑|按)了?)由(?=.{1,8}(?:写好?|编写|设计|开发|制定)的)/g, '$1')
         .trim()
       if (!clause) continue
+      // "Our analyst did that" retracts the last claim. Do not remove
+      // earlier, unrelated work or interpret a change of shift as a denial.
+      if (/^(?:(?:the|my|our|another) [a-z-]+|he|she|they) (?:actually )?did (?:it|that)$/.test(clause) ||
+          /^(?:that|it) was (?!me$|mine$|correct$|right$|fine$)(?:my |our )?[a-z-]+$/.test(clause) && handoff) {
+        result.delete(lastClaim)
+        lastClaim = null
+        handoff = false
+        continue
+      }
+      handoff = /^(?:wait|hang on|hold on|sorry|one moment)$/.test(clause)
       if (correction.test(clause) || retraction.test(clause)) result.clear()
       if (disowned.test(clause)) {
         const rejected = firstAction(clause)
@@ -306,6 +318,7 @@
         if (/\b(?:were|was|been|are|is|being)$/.test(prefix) && /^[a-z-]+ed\b/.test(piece.slice(act.index))) break
         if (hypothetical.test(prefix) || indirect.test(prefix) || otherActor.test(prefix)) break
         if (act.id === 'checking' && /^(?:核对|核验|复核|比对|校对)了?$/.test(piece.slice(act.index)) && !prefix.includes('把')) continue
+        lastClaim = act.id
         result.add(act.id)
       }
     }

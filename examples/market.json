@@ -1,0 +1,56 @@
+{
+  "queries": [
+    {
+      "id": "q1",
+      "lens": "capability",
+      "query": "bread production Brookmere jobs",
+      "hits": [
+        {
+          "url": "https://board.example.org/loaf-9",
+          "source": "board",
+          "candidate": true,
+          "employer_url": "https://jobs.example.org/bakery?id=17",
+          "disposition": "shortlist"
+        },
+        {
+          "url": "https://jobs.example.org/bakery?id=18",
+          "source": "ats",
+          "candidate": true,
+          "disposition": "verify"
+        },
+        {
+          "url": "https://example.org/courses",
+          "source": "other",
+          "candidate": false
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "lens": "sector",
+      "query": "bread production hospitality Brookmere jobs",
+      "hits": [
+        {
+          "url": "https://jobs.example.org/bakery?utm_medium=feed&id=17",
+          "source": "ats"
+        },
+        {
+          "url": "https://board.example.org/morning-shift",
+          "source": "board",
+          "candidate": true
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "lens": "capability",
+      "query": "pastry decoration Brookmere jobs",
+      "hits": []
+    },
+    {
+      "id": "q4",
+      "lens": "sector",
+      "query": "pastry decoration hospitality Brookmere jobs"
+    }
+  ]
+}

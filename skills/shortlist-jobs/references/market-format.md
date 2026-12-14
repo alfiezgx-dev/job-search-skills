@@ -1,0 +1,73 @@
+# Plan and audit public vacancy searches
+
+Use these optional, offline helpers with private JSON files. The host performs the searches and checks pages. Keep the candidate's documents, employer correspondence, signed links and form data out of both queries and files. Only share public vacancy links and useful conclusions with the candidate.
+
+## 1. Plan before searching
+
+Choose brief, common descriptions of work supported by the candidate's evidence. Omit names, rare identifying details, exact target titles, requisition numbers and held-out examples. Review all terms for privacy before searching. The helper cannot identify names reliably.
+
+```json
+{"capabilities":["bread production","pastry decoration"],"sectors":["hospitality"],"geographies":["Brookmere"]}
+```
+
+```sh
+python3 scripts/market.py plan lenses.json > trace.json
+```
+
+Use at least one capability. Sectors and geographies are optional. Each capability gets a broad search and one per sector in each area. A missing area leaves location unresolved. Adapt the wording for local hiring language. Preserve each query's actual wording, unique ID and lens. Record additional paths, such as a public employer search prompted by a result, as separate queries. Freeze the plan before opening evaluation labels.
+
+## 2. Record the results
+
+Capture every returned link in rank order, including irrelevant pages, repeats and unassessed links. Add a `hits` array to each executed query. Use `[]` for zero hits and omit `hits` for an unrun or failed search. Keep an access failure visible in the search summary. A fictional example follows.
+
+```json
+{"queries":[
+  {"id":"q1","lens":"capability","query":"bread production Brookmere jobs","hits":[
+    {"url":"https://board.example.org/loaf-9","source":"board","candidate":true,
+     "employer_url":"https://jobs.example.org/bakery?id=17","disposition":"verify"},
+    {"url":"https://example.org/courses","source":"other","candidate":false}
+  ]}
+]}
+```
+
+- Require a public HTTPS `url` per hit. Retain job IDs in query strings and hash routes. Replace sensitive links with their public listing equivalents before intake. Report any results that cannot be recorded safely.
+- Set `source` to `employer`, `ats`, `board`, `other` or `unknown` (default). Use `candidate: true` for a plausible individual vacancy and `false` for a non-job. Leave undecided hits unclassified.
+- Add `employer_url` only after checking the exact employer or authorized recruiting page, even when it equals the hit URL. This confirms identity only. Check opening status, date, constraints and evidence separately using [the search format](format.md).
+- Add `aliases` as an array of other verified URLs for the same vacancy. Never alias a general careers page, company or shared title. Links merge transitively. Supply a single consistent assessment per group.
+- Record an existing screening decision as `shortlist`, `verify`, `skip` or `tracked` in `disposition`. Default to `not_assessed`. A confirmed page or a shortlist, verify or tracked decision implies a candidate. Shortlisting requires a confirmed page.
+
+```sh
+python3 scripts/market.py audit trace.json
+```
+
+Read `counts` alongside `queries` and `groups`. Raw counts include all occurrences. Unique groups include non-jobs. Candidate and confirmed counts refer to groups. Dispositions cover all groups. Each path retains query ID, one-based rank, source and normalized URL. Link back to the query for its wording and lens. Report scope and missed checks. Counts describe only the observed result set.
+
+## 3. Check discovery against independent labels
+
+Freeze the trace first. In a separate private file, supply opaque role IDs, public URLs and optional verified aliases. Use `positive` for an independently established target, `control` for a known counterexample and `unknown` for unresolved cases. A submission alone is `unknown`. The helper maps `submitted` to that category.
+
+```json
+{"roles":[
+  {"id":"r1","label":"positive","url":"https://jobs.example.org/bakery?id=17"},
+  {"id":"r2","label":"control","url":"https://jobs.example.org/bakery?id=18"},
+  {"id":"r3","label":"submitted","url":"https://board.example.org/morning-shift"}
+]}
+```
+
+```sh
+python3 scripts/market.py audit trace.json --labels labels.json
+```
+
+Inspect totals, matched groups, candidates, confirmations and shortlists separately for each label. A hit matches a known URL or alias. A control found during discovery becomes a selection error only if shortlisted. A missing group means the trace did not recover that identity. Keep misses in the denominator. If a target informed the queries, disclose that overlap and exclude it from independent evaluation.
+
+## Review a batch
+
+Save one [assessment](assessment-format.md) per distinct reviewed role in a JSON array, using one candidate and one snapshot. Include previously contacted roles. Preserve unresolved leads in the trace and leave unreviewed roles out of the array. For each confirmed open posting, record the exact original employer URL as `employer_url` on at least one hit. Check the group in the trace before attaching a mirror. Keep watchlist-only additions in a separate trace.
+
+```sh
+python3 scripts/review_pool.py trace.json assessments.json --labels labels.json
+```
+
+Omit `--labels` when you have no independent reference set. The optional totals distinguish a URL being found, a private assessment, support for every core outcome, a screen ignoring only contact history, and a current review after history. Treat `screen` solely as a diagnostic. Only `action` takes history into account. Even `review` still needs judgment. Every control that passes the screen deserves an explanation, including possible mistakes in the old label. A submitted role without an independent judgment goes under unknown. The unassessed group count includes noise.
+
+Read eligibility and work evidence independently. A closed posting can have good work evidence and a failed listing check. A new role can be worth investigating with a missing qualification. Confirm every recommendation against its employer page. Reconcile all known applications again before any submission.

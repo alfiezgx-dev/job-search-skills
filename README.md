@@ -18,6 +18,22 @@ The page uses local rules for 12 types of work. It may miss your phrasing. Rejec
 
 To go further, [use a redacted CV privately](#use-with-an-agent), [compare 12 fictional openings](https://alfiezgx-dev.github.io/job-search-skills/decisions.html), [inspect the shortlist](https://alfiezgx-dev.github.io/job-search-skills/) or [open a printable application](https://alfiezgx-dev.github.io/job-search-skills/packet.html).
 
+## Can a fresh search find the jobs you'd want again?
+
+[**Try the museum hiring desk →**](https://alfiezgx-dev.github.io/job-search-skills/field.html) · [Run the offline experiment](benchmarks/field.py)
+
+Change two examples of past work, a certificate or a previous application. See what changes the hiring decision and what only changes your next step.
+
+> Read my CV privately. Identify decisions I owned and search for the problems they solve, without my previous target companies. Save the raw results first. Check each serious lead against the original description and my constraints. Then compare with my history. Show a missed opportunity, a tempting mismatch and a new direction, with evidence for each. Do not apply.
+
+A web-enabled assistant searches and interprets the evidence. The [local scripts](skills/job-search/references/market-format.md) validate the inputs, group repeated listings and measure what was found, assessed and retained. They run offline. Try a fictional comparison including a role the search missed.
+
+```sh
+python3 benchmarks/field.py
+python3 skills/job-search/scripts/market.py audit examples/market.json
+python3 skills/job-search/scripts/assessment.py assess examples/assessment.json
+```
+
 ## What if a colleague wrote the script?
 
 “I wrote a Python check” becomes “I ran a colleague’s check and documented how to reproduce the bug.” Software testing may still fit. Independent automation work needs different proof. Repeating the same story in three places can make one weak assumption look like three solid facts.

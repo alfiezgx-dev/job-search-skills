@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>Would you apply? · Job Search, with Receipts</title>
+  <meta name="description" content="Try a fictional museum job. Change the evidence, first aid certificate or application history to see which decision changes. English and Chinese.">
+  <link rel="stylesheet" href="field.css">
+  <script defer src="field.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg aria-hidden="true" viewBox="0 0 36 40" fill="none"><path d="M3 2h30v36l-5-3-5 3-5-3-5 3-5-3-5 3Z" fill="#204edd" stroke="#204edd" stroke-width="2" stroke-linejoin="round"/><path d="M10 10h16m-16 5h9m-8 9 5 4 9-9" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>Job Search<span class="tail">, with Receipts</span></span>
+  </div>
+  <nav>
+    <button id="reset" type="button"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v5h5M3 8a7 7 0 1 1 1 6"/></svg><span data-copy="reset">Reset</span></button>
+    <button id="lang" type="button" lang="zh-CN">中文</button>
+  </nav>
+</header>
+<noscript>Enable JavaScript to try this fictional case. <span lang="zh-CN">请启用 JavaScript 体验这个虚构案例。</span></noscript>
+<main hidden>
+  <section class="intro">
+    <p class="label" data-copy="case"></p>
+    <h1><span data-copy="title"></span><em data-copy="question"></em></h1>
+    <p data-copy="intro"></p>
+  </section>
+  <section class="controls">
+    <fieldset>
+      <legend id="first" data-copy="first"></legend>
+      <div class="choices">
+        <label><input type="radio" name="aid" value="transfer" checked><span data-copy="workshop"></span></label>
+        <label><input type="radio" name="aid" value="direct"><span data-copy="certificate"></span></label>
+        <label><input type="radio" name="aid" value="conflict"><span data-copy="late"></span></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend data-copy="work"></legend>
+      <label class="toggle">
+        <input type="checkbox" id="booking" checked>
+        <span data-copy="booking"></span>
+      </label>
+      <label class="toggle">
+        <input type="checkbox" id="class" checked>
+        <span data-copy="class"></span>
+      </label>
+    </fieldset>
+    <fieldset>
+      <legend data-copy="history"></legend>
+      <label class="toggle"><input type="checkbox" id="tracked"><span data-copy="tracked"></span></label>
+    </fieldset>
+  </section>
+  <article class="ticket" aria-labelledby="role">
+    <div class="face">
+      <svg class="museum" aria-hidden="true" viewBox="0 0 440 110" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <defs>
+          <g id="tree">
+            <path fill="#d1dfff" d="M0 85c-14 3-25-10-19-24-9-9-2-26 6-29C-13 12 3 6 10 22q4 6 4 12 15 10 8 24C31 71 18 89 0 85Z"/>
+            <path d="M1 100V35m0 29L-9 54M1 52l7-9M1 75l12-12M1 80l-12-10M-5 100H7"/>
+            <g stroke="none" fill="currentColor"><circle cx="-8" cy="38" r="2"/><circle cx="13" cy="55" r="2"/><circle cx="-14" cy="62" r="2"/></g>
+          </g>
+          <g id="window">
+            <path d="M-8 91V69a8 8 0 0 1 16 0v22Z" fill="#c2d4ff"/><path d="M0 61v30m-8-21H8M-8 81H8M-10 92h20"/>
+          </g>
+          <g id="column">
+            <path d="M-4 55h8l1 39H-5ZM-7 51H7v4H-7ZM-7 94H7v4H-7Z" fill="white"/><path d="M0 59v31"/>
+          </g>
+          <g id="wing">
+            <path d="M0 100V54h80v46" fill="#fff"/><path d="M-3 49h80v5H-3ZM1 49l13-10h51l12 10" fill="#d1dfff"/>
+            <use href="#window" x="17"/><use href="#window" x="45"/>
+          </g>
+        </defs>
+        <circle cx="278" cy="37" r="29" fill="#ffcf77" stroke="none"/>
+        <path d="M24 37h15c0-7 9-10 13-6 4-16 24-16 28 1h14M316 24h18c3-10 16-9 18 0h19" stroke="#91aff7"/>
+        <path d="M111 19q6-1 9 5 4-6 9-5M132 13q4-1 7 3 2-4 6-3M339 37q4 0 7 4 3-4 7-4"/>
+        <use href="#tree" x="61"/><use href="#tree" x="379"/>
+        <use href="#wing" x="89"/><use href="#wing" transform="translate(351) scale(-1 1)"/>
+        <path fill="#fff" d="M151 99V47h138v52Z"/>
+        <path d="M206 98V76a14 14 0 0 1 28 0v22Z" fill="#355fd8"/>
+        <path d="M220 65v31m-11-18h22" stroke="white"/>
+        <use href="#window" x="177"/><use href="#window" x="263"/>
+        <use href="#column" x="157"/><use href="#column" x="196"/><use href="#column" x="244"/><use href="#column" x="283"/>
+        <path fill="white" d="M144 51v-6h152v6ZM139 45l81-33 81 33ZM148 98h144v4H148Zm-6 4h156v4H142Z"/>
+        <path d="M163 40l57-22 57 22Z" fill="#dce7ff"/>
+        <circle cx="220" cy="32" r="4" fill="white"/>
+        <path d="M18 100h130m144 0h130M42 105h38m284 0h40M24 89h10m372 0h10"/>
+      </svg>
+      <div class="identity"><p class="label" data-copy="museum"></p><h2 id="role" data-copy="role"></h2></div>
+    </div>
+    <div class="verdict" role="status" aria-atomic="true">
+      <div class="row"><span class="label" data-copy="action"></span><strong id="action"></strong></div>
+      <p id="reason"></p>
+      <p id="workSummary"></p>
+    </div>
+    <div class="receipt">
+      <div class="row"><h3 data-copy="duties"></h3></div>
+      <div class="row"><span data-copy="bookings"></span><strong id="c1"></strong></div>
+      <div class="row"><span data-copy="sessions"></span><strong id="c2"></strong></div>
+      <div class="row"><h3 data-copy="aid"></h3><strong id="eligibility"></strong></div>
+      <div class="row"><h3 data-copy="history"></h3><strong id="history"></strong></div>
+      <div class="row stub"><span class="barcode" aria-hidden="true"></span><span class="label">OM · 0042</span></div>
+    </div>
+  </article>
+  <details>
+    <summary data-copy="why"></summary>
+    <p data-copy="rule"></p>
+    <p data-copy="fixed"></p>
+    <dl id="notes"></dl>
+  </details>
+</main>
+<footer><span data-copy="local"></span><a id="next" href="explore.html" data-copy="next"></a></footer>
+</body>
+</html>

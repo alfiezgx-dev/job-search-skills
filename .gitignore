@@ -51,3 +51,7 @@ __pycache__/
 !benchmarks/pivots/round1.json
 !benchmarks/pivots/round2.json
 !benchmarks/ownership.json
+
+!examples/assessment.json
+!examples/market.json
+!docs/field.html

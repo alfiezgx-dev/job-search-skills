@@ -28,6 +28,17 @@ For a new CV, direction question, pivot or change of mind, read [the discovery c
 - When a concrete incident or preference would change the advice, end with one neutral question. Let the next reply change the interpretation, role order and wording independently. Report the difference. Never promote a hypothesis into application copy.
 - For direction only, stop there. For a full search, weave this into the steps below. For multiple paths or a rescan with structured data, follow [the direction check](references/directions.md). Keep a market hypothesis separate from an eligible job.
 
+## Search and verify in separate passes
+
+For live search use [the market search workflow](references/market-search.md). Build a fresh employer list from the person's decisions and problems. Search by duty, by field and by newly discovered employers. Explore beyond familiar titles. Log every route and the point where it stopped. Limit the recommendations shown to the person separately from the discovery budget.
+
+- Keep a blind run isolated from earlier employers and decisions. Save the results before comparing them to a labeled set. For repeat searches keep both a fresh pass and a separate watchlist pass. Then reconcile every surviving listing against history. Check unsubmitted holds for changed conditions.
+- Use [the search trace](references/market-format.md) and [the work and qualification check](references/assessment-format.md) for new searches. Run the scripts locally when possible. The host performs the research and evidence mapping. If unavailable, preserve the same distinctions in prose. Retain the older weighted format for existing files and sensitivity tests.
+- First read the posting without using candidate strengths as the requirements list. Freeze its criteria. Split independent clauses. Treat the work a hire would do separately from explicit prerequisites for being hired. Review any posting where almost every responsibility has been marked mandatory. Do not remove a genuine requirement to improve a result.
+- Report the decision the candidate would own, direct evidence, transferable evidence and its limit, missing proof, employer constraints, personal goals and prior actions independently. State where the job is more senior, client-facing or technically deep. A form that accepts a sponsorship request does not establish employer support.
+- For a batch, [join assessments to the frozen results](references/market-format.md). Report work support and readiness separately. Preserve prior contacts, unassessed hits and misses. A control can appear in the raw results without being recommended.
+- Say how many queries ran, which sources failed, how many distinct employer postings were verified and how many still need review. Separate rediscovered openings, old leads, new openings and genuinely new types of work. Never count an application as a positive fit label. Preserve a clear reason for each hold or exclusion. A short list of recommendations does not establish how many vacancies exist.
+
 ## Decide how to help
 
 - **One CV or a first search** — Start with the first pass below. With only one story, deliver the strongest supported version immediately. Do not delay useful feedback for structured files.
@@ -66,4 +77,4 @@ For the applicant's own review, show the company, role, public listing, CV versi
 
 Use a private table with job key, employer, title, version, date, stage, source type, next action and due date when known. Preserve history. Do not retain full messages or identifiers. Give a portable table in chat when storage is unavailable. Use the optional companion tracker for a local SQLite history. No inbox access or scheduled actions are required.
 
-For each interview, map the hardest requirement to a source-backed example and a likely follow-up question. Identify the limits of the example and one question for the hiring manager. On a rescan, reconcile earlier applications first. Show changes, distinct roles and companies, outstanding checks and the next action. Use evidence from comparable completed applications to propose one change to the next search.
+For each interview, map the hardest requirement to a source-backed example and a likely follow-up question. Identify the limits of the example and one question for the hiring manager. On a rescan, reconcile earlier applications before recommending a new action. Show changes, distinct roles and companies, outstanding checks and the next action. Use evidence from comparable completed applications to propose one change to the next search.

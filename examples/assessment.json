@@ -1,0 +1,32 @@
+{
+  "employer": {
+    "key": "museum:visits:42",
+    "company": "Fictional Orchard Museum",
+    "role": "School Visits Coordinator",
+    "url": "https://jobs.example.org/museum/42",
+    "requirements": [
+      {"id":"C1","kind":"core","need":"Resolve group booking clashes","basis":"Duties 1. Rebook visiting classes when two groups need the same room."},
+      {"id":"C2","kind":"core","need":"Run object-handling sessions for classes","basis":"Duties 2. Lead classes in examining collection items."},
+      {"id":"I1","kind":"important","need":"Prepare monthly attendance reports","basis":"Duties 3. Report visit totals each month."},
+      {"id":"H1","kind":"hard","need":"Hold a current first aid certificate","basis":"Essential qualifications. First aid certificate must be valid at start."},
+      {"id":"P1","kind":"preference","need":"Read music","basis":"Desirable. Sight-reading for music events."}
+    ]
+  },
+  "sha256": "647c423aa97494efd0a086767a0a0ad71f7902ce8f36e6062cacfc89ec26e7cd",
+  "goal": "Organise school visits and spend part of the week teaching.",
+  "relevance": "target",
+  "history": "new",
+  "gates": {"listing":"pass","weekday schedule":"pass"},
+  "evidence": [
+    {"id":"E1","claim":"Resolved overlapping class bookings for library study rooms.","source":"Fictional CV, library role, line 4","status":"verified"},
+    {"id":"E2","claim":"Led class discussions using photographs of local landmarks.","source":"Fictional CV, library role, line 6","status":"verified"},
+    {"id":"E3","claim":"Completed a first aid workshop last year.","source":"Fictional CV, training, line 9","status":"verified"}
+  ],
+  "matches": [
+    {"id":"C1","match":"direct","evidence":["E1"],"why":"Rescheduled the same type of room conflict for classes."},
+    {"id":"C2","match":"transfer","evidence":["E2"],"why":"Has guided group observation. Handling collection items remains unproven."},
+    {"id":"I1","match":"missing","evidence":[],"why":"No reporting example in the supplied materials."},
+    {"id":"H1","match":"transfer","evidence":["E3"],"why":"Workshop attendance leaves certification and validity unresolved."},
+    {"id":"P1","match":"missing","evidence":[],"why":"No music experience documented."}
+  ]
+}
