@@ -71,3 +71,24 @@ python3 scripts/review_pool.py trace.json assessments.json --labels labels.json
 Omit `--labels` when you have no independent reference set. The optional totals distinguish a URL being found, a private assessment, support for every core outcome, a screen ignoring only contact history, and a current review after history. Treat `screen` solely as a diagnostic. Only `action` takes history into account. Even `review` still needs judgment. Every control that passes the screen deserves an explanation, including possible mistakes in the old label. A submitted role without an independent judgment goes under unknown. The unassessed group count includes noise.
 
 Read eligibility and work evidence independently. A closed posting can have good work evidence and a failed listing check. A new role can be worth investigating with a missing qualification. Confirm every recommendation against its employer page. Reconcile all known applications again before any submission.
+
+## Find leads dropped before review
+
+Keep a public listing heading as optional `title` on each hit. Strip names of people, tracking details and contact data before recording. Use generic work terms from the capability profile, chosen before opening any history. For example, a baker might look for waste reduction or quality checks under unfamiliar titles.
+
+```sh
+python3 scripts/market.py sweep trace.json --focus quality --focus waste --limit 20
+```
+
+- **Skim every heading in `skim`.** One row per unresolved group with a case-insensitive substring match in any recorded heading. The review limit does not truncate this list. Ignore word collisions after reading the heading. Headings without a match and links without headings stay eligible for inspection.
+- **Open the suggested `review` links.** Rotate through lenses in trace order, alternating matches with other results inside each lens. Within each lane favor leads already flagged as candidates, then employer or recruiting links, appearances across lenses and better ranks. Recorded source types are hints, never proof. A small budget can miss a lens. Record decisions and rerun before the next pass.
+- **Read the counts separately.** Both lists draw from `pending`, which excludes explicit non-candidates and all prior dispositions. Lists can overlap. `remaining` is the pending count outside this review batch. `untitled` counts pending groups with no heading. Coverage totals by lens overlap when a link surfaced through multiple routes. Distinguish an empty search from one that never ran. Neither pending links nor headings are verified jobs.
+- **Inspect missed references after freezing.** With audit labels, every reference has a `checkpoint`. Separate `not-found`, `not-reviewed`, `screened-out`, `unconfirmed`, `review`, `tracked`, `skip` and `shortlist`. These reflect recorded evidence only. A candidate marked for verification can still lack employer confirmation. Never mark a missed role as a hit in the frozen run.
+
+Optional planner fields `outcomes` and `adjacent` add separate queries for each geography. Use a cost or consequence in ordinary language and a neighboring kind of work. For example:
+
+```json
+{"capabilities":["bread production"],"outcomes":["reduce food waste"],"adjacent":["quality supervisor"],"geographies":["Brookmere"]}
+```
+
+The planner tries each phrase on its own. It removes case-insensitive duplicates. Sweep accepts neither labels nor application history files. Keep this check private.

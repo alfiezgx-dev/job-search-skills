@@ -41,7 +41,7 @@ For a deeper comparison or pivot use [the discovery conversation](references/dis
 
 ## Search and verify in separate passes
 
-For live search use [the market search workflow](references/market-search.md). Build a fresh employer list from the person's decisions and problems. Search by duty, by field and by newly discovered employers. Explore beyond familiar titles. Log every route and the point where it stopped. Limit the recommendations shown to the person separately from the discovery budget.
+For live search use [the market search workflow](references/market-search.md). Build a fresh employer list from the person's decisions and problems. Search by duty, by field and by newly discovered employers. Explore beyond familiar titles. Log every route and the point where it stopped. Before opening history, scan unresolved headings and sample unfamiliar or untitled results from each route with [the second pass](references/market-format.md). Limit the recommendations shown to the person separately from the discovery budget. Separate retrieval misses from review gaps and closed listings.
 
 - Keep a blind run isolated from earlier employers and decisions. Save the results before comparing them to a labeled set. For repeat searches keep both a fresh pass and a separate watchlist pass. Then reconcile every surviving listing against history. Check unsubmitted holds for changed conditions.
 - Use [the search trace](references/market-format.md) and [the work and qualification check](references/assessment-format.md) for new searches. Run the scripts locally when possible. The host performs the research and evidence mapping. If unavailable, preserve the same distinctions in prose. Retain the older weighted format for existing files and sensitivity tests.

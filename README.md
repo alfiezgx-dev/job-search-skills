@@ -37,9 +37,12 @@ Change two examples of past work, a certificate or a previous application. See w
 
 A web-enabled assistant searches and interprets the evidence. The [local scripts](skills/job-search/references/market-format.md) validate the inputs, group repeated listings and measure what was found, assessed and retained. They run offline. Try a fictional comparison including a role the search missed.
 
+**Where did a promising job disappear?** The [second pass](skills/job-search/references/market-format.md#find-leads-dropped-before-review) scans overlooked headings beyond the first page and rotates through different search routes. A role you never saw needs a different search. A role you saw but never read needs another look. The audit tells those apart before you change your CV.
+
 ```sh
 python3 benchmarks/field.py
 python3 skills/job-search/scripts/market.py audit examples/market.json
+python3 skills/job-search/scripts/market.py sweep examples/market.json --limit 10
 python3 skills/job-search/scripts/assessment.py assess examples/assessment.json
 ```
 

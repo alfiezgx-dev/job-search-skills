@@ -35,9 +35,12 @@
 
 联网助手负责搜索和判断语义。[本地脚本](skills/job-search/references/market-format.md)负责检查输入、合并重复链接，逐步统计找到、审核过和保留的职位。可用以下命令离线运行虚构案例，其中故意保留了一个漏掉的好岗位。
 
+**一个好岗位是在哪一步漏掉的？** [第二轮检查](skills/job-search/references/market-format.md#find-leads-dropped-before-review)会把散落在不同结果页里的相关标题集中起来，再从每条检索路径抽查陌生标题。没搜到的岗位需要换搜索方式，已出现却被跳过的岗位需要重新读职责。先分清两种情况，再决定是否改简历。
+
 ```sh
 python3 benchmarks/field.py
 python3 skills/job-search/scripts/market.py audit examples/market.json
+python3 skills/job-search/scripts/market.py sweep examples/market.json --limit 10
 python3 skills/job-search/scripts/assessment.py assess examples/assessment.json
 ```
 

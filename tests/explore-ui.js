@@ -31,6 +31,11 @@ function exercise(frame) {
     fill('#story', get('#story').value + ' ' + marker)
     get('button.wide').click()
     check(first() === 'checking', 'Sample was not recognised')
+    fill('#reply', zh ? '我安排了培训时间，然后小林教了新人。' : 'I scheduled the sessions and Taylor trained the volunteers.')
+    check(first() === 'scheduling' && !doc.querySelector('#choices > div > [data-route="teaching"]'),
+      'Suggested the other person’s action')
+    fill('#reply', zh ? '我安排了培训时间。撤回上一句。' : 'I scheduled the interns’ shifts. Scratch that, my manager did.')
+    check(!first(), 'Retracted action still suggested')
     fill('#reply', zh ? '整理衣物' : 'I put clothes back on shelves.')
     check(!first(), 'Ambiguous answer retained a previous suggestion')
     get('#choices > .link').click()

@@ -116,6 +116,22 @@ const cases = [
   ['I prioritised tickets. 我核对库存清单。I taught staff. I scheduled shifts.', 'urgency', 'checking', 'teaching'],
   ['I trained staff and scheduled shifts. I trained staff again.', 'teaching', 'scheduling'],
 
+  // A named person after a conjunction starts their own account of the work.
+  ['I scheduled the sessions and Taylor trained the volunteers.', 'scheduling'],
+  ['I checked the invoices, then Sam Lee scheduled the shifts.', 'checking'],
+  ['I scheduled the sessions and Taylor also trained the volunteers.', 'scheduling'],
+  ['我安排了培训时间，然后小林教了新人。', 'scheduling'],
+  ['I scheduled the sessions and personally trained the volunteers.', 'scheduling', 'teaching'],
+  ['I scheduled the sessions and I trained the volunteers.', 'scheduling', 'teaching'],
+  ['我安排了培训时间，然后亲自教了新人。', 'scheduling', 'teaching'],
+
+  // A local retraction keeps independent work and allows a replacement action.
+  ['I scheduled the interns’ shifts. Scratch that, my manager did.'],
+  ['I checked the invoices. I scheduled the sessions. Scratch that, my manager did.', 'checking'],
+  ['I trained the volunteers. Scratch that. I scheduled their sessions.', 'scheduling'],
+  ['我核对了发票。我安排了培训时间。收回上一句。', 'checking'],
+  ['我安排了培训时间。撤回上一句，我只教了新人。', 'teaching'],
+
   // A role, an instruction or a report of someone else's work is not personal credit.
   ['The owner scheduled the weekend shifts. I only followed the checklist.', 'process'],
   ['领班安排了周末班次，我只是按清单通知大家。', 'process'],

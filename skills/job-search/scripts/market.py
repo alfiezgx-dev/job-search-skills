@@ -4,7 +4,7 @@
 import argparse
 import json
 import re
-from collections import Counter
+from collections import Counter, defaultdict, deque
 from itertools import product
 from pathlib import Path
 from urllib.parse import parse_qsl, unquote, urlencode, urlsplit
@@ -24,7 +24,7 @@ def phrase(value, path):
 
 
 def plan(data):
-    record(data, "input", "capabilities sectors geographies")
+    record(data, "input", "capabilities sectors geographies outcomes adjacent")
 
     def terms(name):
         return [phrase(value, f"{name}[{i}]")
@@ -34,12 +34,21 @@ def plan(data):
     check(capabilities, "Supply at least one capability")
     queries = []
     seen = set()
-    for area, work, sector in product(terms("geographies") or [""], capabilities, [""] + terms("sectors")):
+    areas = terms("geographies") or [""]
+    outcomes, adjacent = terms("outcomes"), terms("adjacent")
+    for area, work, sector in product(areas, capabilities, [""] + terms("sectors")):
         query = " ".join(filter(None, (work, sector, area, "jobs")))
         if query.casefold() not in seen:
             queries.append(dict(id=f"q{len(queries) + 1}", query=query,
                                 lens="sector" if sector else "capability"))
             seen.add(query.casefold())
+    # These are independent searches. Appending a mandatory keyword can hide adjacent work.
+    for lens, values in (("outcome", outcomes), ("adjacent", adjacent)):
+        for work, area in product(values, areas):
+            query = " ".join(filter(None, (work, area, "jobs")))
+            if query.casefold() not in seen:
+                queries.append(dict(id=f"q{len(queries) + 1}", query=query, lens=lens))
+                seen.add(query.casefold())
     return {"queries": queries}
 
 
@@ -69,7 +78,7 @@ def links(item, path):
 
 
 def parse_hit(hit, path, query_id, rank):
-    record(hit, path, "url source aliases candidate employer_url disposition")
+    record(hit, path, "url source aliases candidate employer_url disposition title")
     source = hit.get("source", "unknown")
     check(source in SOURCES, f"{path}.source must be one of {SOURCES}")
     url, urls = links(hit, path)
@@ -81,7 +90,13 @@ def parse_hit(hit, path, query_id, rank):
     check(decision in (*DECISIONS, "not_assessed"), f"{path}.disposition is invalid")
     candidate = hit.get("candidate")
     check(candidate is None or type(candidate) is bool, f"{path}.candidate must be boolean or null")
-    return urls, dict(query_id=query_id, rank=rank, url=url,
+    extra = {}
+    if "title" in hit:
+        title = text(hit["title"], path + ".title")
+        check(not re.search(r"(?i)://|\S@\S|(?:token|secret|password|signature)\s*=", title),
+              f"{path}.title must be a public heading without contact details or links")
+        extra["title"] = title
+    return urls, dict(**extra, query_id=query_id, rank=rank, url=url,
                       source=source, candidate=candidate, employer_url=employer, disposition=decision)
 
 
@@ -126,6 +141,98 @@ def group_rows(hits):
     return list(groups.values())
 
 
+def sweep(trace, limit=20, focus=None):
+    """Offer untouched links for review. No history, fit scores or inferred vacancies."""
+    check(type(limit) is int and limit > 0, "limit must be a positive integer")
+    terms = [phrase(t, "focus term").casefold() for t in array([] if focus is None else focus, "focus")]
+    report = audit(trace)
+    lenses = {q["id"]: q["lens"] for q in report["queries"]}
+    bins = {name: [] for name in dict.fromkeys(lenses.values())}
+    counts = {name: Counter() for name in bins}
+    pending = 0
+    skim = []
+    untitled = 0
+    for q in report["queries"]:
+        key = "unrun" if q["hits"] is None else "empty" if not q["hits"] else "with_hits"
+        counts[q["lens"]][key] += 1
+    for g in report["groups"]:
+        paths = defaultdict(list)
+        for hit in g["paths"]:
+            paths[lenses[hit["query_id"]]].append(hit)
+        for lens in paths:
+            counts[lens]["groups"] += 1
+            if g["candidate"] is True:
+                counts[lens]["candidates"] += 1
+        if g["candidate"] is False or g["disposition"] != "not_assessed":
+            continue
+        pending += 1
+        headings = list(dict.fromkeys(hit["title"] for hit in g["paths"] if "title" in hit))
+        matched = sorted({term for term in terms if any(term in h.casefold() for h in headings)})
+        untitled += not headings
+        if matched:
+            preferred = min(g["paths"], key=lambda hit: (
+                hit["source"] not in ("employer", "ats"), hit["rank"]))
+            skim.append(dict(group=g["id"], headings=headings, matched=matched,
+                             url=preferred["url"], source=preferred["source"]))
+        for lens, hits in paths.items():
+            counts[lens]["pending"] += 1
+
+            def order(hit):
+                return (hit["source"] not in ("employer", "ats"), hit["rank"])
+            best = min(hits, key=order)
+            # Favor unassessed candidates, first-party leads and independent routes.
+            rank = (g["candidate"] is not True, order(best)[0], -len(paths), best["rank"])
+            row = dict(group=g["id"], lens=lens, routes=list(paths), url=best["url"],
+                       source=best["source"], rank=best["rank"], query_id=best["query_id"],
+                       headings=headings, matched=matched)
+            bins[lens].append((rank, row))
+    queues = {}
+    for lens, items in bins.items():
+        # Alternate topical leads and open exploration, including links with no title.
+        ordered = [row for _, row in sorted(items, key=lambda x: x[0])]
+        topical = deque(row for row in ordered if row["matched"])
+        other = deque(row for row in ordered if not row["matched"])
+        queue = deque()
+        while topical or other:
+            for lane in (topical, other):
+                if lane:
+                    queue.append(lane.popleft())
+        if queue:
+            queues[lens] = queue
+    seen, review = set(), []
+    while queues and len(review) < limit:
+        for lens, queue in list(queues.items()):
+            while queue and queue[0]["group"] in seen:
+                queue.popleft()
+            if not queue:
+                del queues[lens]
+                continue
+            row = queue.popleft()
+            review.append(row)
+            seen.add(row["group"])
+            if len(review) == limit:
+                break
+    fields = ("unrun", "empty", "with_hits", "groups", "candidates", "pending")
+    coverage = {k: {field: c[field] for field in fields} for k, c in counts.items()}
+    return dict(pending=pending, remaining=pending - len(review), coverage=coverage,
+                untitled=untitled, skim=skim, review=review)
+
+
+def checkpoint(group):
+    """Explain where a held-out posting last appeared, even when never shortlisted."""
+    if group is None:
+        return "not-found"
+    if group["candidate"] is False:
+        return "screened-out"
+    if group["disposition"] in ("tracked", "skip", "shortlist"):
+        return group["disposition"]
+    if group["candidate"] is None:
+        return "not-reviewed"
+    if not group["employer_urls"]:
+        return "unconfirmed"
+    return "review"
+
+
 def evaluate(groups, labels):
     """Match only after grouping. Held-out aliases cannot join or relabel results."""
     record(labels, "labels", "roles")
@@ -158,7 +265,8 @@ def evaluate(groups, labels):
             count["candidates"] += group["candidate"] is True
             count["confirmed"] += bool(group["employer_urls"])
             count["shortlisted"] += group["disposition"] == "shortlist"
-        rows.append(dict(id=rid, label=label, group=group and group["id"]))
+        rows.append(dict(id=rid, label=label, group=group and group["id"],
+                         checkpoint=checkpoint(group)))
     return dict(**totals, roles=rows)
 
 
@@ -191,8 +299,10 @@ def audit(trace, labels=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("plan", "audit"))
+    parser.add_argument("action", choices=("plan", "audit", "sweep"))
     parser.add_argument("file", type=Path)
+    parser.add_argument("--focus", action="append", help="Generic work term for sweep (repeatable)")
+    parser.add_argument("--limit", type=int, help="Maximum unreviewed links for sweep (default 20)")
     parser.add_argument("--labels", type=Path, help="Held-out labels for audit only")
     parser.add_argument("--json", action="store_true", help="JSON is the default")
 
@@ -202,11 +312,16 @@ def main():
         return data
 
     args = parser.parse_args()
-    if args.action == "plan" and args.labels:
+    if (args.limit is not None or args.focus) and args.action != "sweep":
+        parser.error("--limit and --focus are available only for sweep")
+    if args.action != "audit" and args.labels:
         parser.error("--labels is available only after discovery")
     try:
         data = read(args.file)
-        report = plan(data) if args.action == "plan" else audit(data)
+        if args.action == "sweep":
+            report = sweep(data, 20 if args.limit is None else args.limit, args.focus)
+        else:
+            report = plan(data) if args.action == "plan" else audit(data)
         if args.labels:
             report["evaluation"] = evaluate(report["groups"], read(args.labels))
     except (ValueError, OSError, RecursionError) as exc:

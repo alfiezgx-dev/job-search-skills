@@ -260,20 +260,24 @@
   const indirect = /\b(?:told|instructed|invited|trained|taught|shown|learning|learned) (?:how )?to\b|\b(?:while|when|how|after|before) (?:an?|the|our|my|another) \w+|被要求|被安排|叫我|看见|在旁边看|我(?:让|请|要求)/
   const otherActor = /^(?:an?|the|our|my|another) (?!.*\bi\b)|\b(?:he|she|they|we|you|someone else|team|manager|supervisor|boss|coworker|colleague|system|software|staff|trainer|instructor|department|others?)\b|(?:^|[^给为帮向替跟对])(?:他|她|别人|其他人|同事|主管|经理|店长|组长|领班|班长|老板|老师|导师|师傅|同学|搭档|工程师|团队|大家|系统|软件)(?:们|负责|来|在|帮我|已经|亲自|会|先|也|才|才是|当时|主要|自己)*$/
   const disowned = /\b(?:not me|not by me|by someone else|by my (?:team|manager|supervisor))\b|(?:的|由|是)(?:是|由)?(?:主管|经理|别人|同事|老板|店长|团队|系统|他人|其他人)|不是我|与我无关/
+  // Only after a conjunction, a name can switch the subject without a
+  // pronoun. Keep "I", unqualified verbs and adverbs like "personally".
+  const namedSubject = /^(?:\p{Lu}[\p{L}'-]+(?:\s+\p{Lu}[\p{L}'-]+)?|(?:小(?!心)|老|阿)\p{Script=Han}(?:负责|亲自|来|也)?)$/u
+  const retractLast = /^(?:scratch that|(?:我)?(?:撤回|收回)(?:上|前)一句(?:话)?)$/
 
   function suggest(text, lang) {
     if (typeof text !== 'string' || text.length > 4096) return []
-    const input = text.normalize('NFKC').toLowerCase().replace(/[‘’]/g, "'")
-    if (/<\s*[/!a-z]|&lt;|javascript:|data:text\/html/.test(input)) return []
+    const input = text.normalize('NFKC').replace(/[‘’]/g, "'")
+    if (/<\s*[/!a-z]|&lt;|javascript:|data:text\/html/i.test(input)) return []
 
     // No original text is retained or returned. Use exact, bounded tokens
     // for the page to look up in the chosen language.
     const clauses = input
-      .replace(/(?:https?:\/\/|www\.)\S+|\S+@\S+/g, ' ')
-      .replace(/\b(?:rather than|instead of)\b/g, ', not ')
-      .replace(/\b(?:but|however|instead|and i|then i|i (?:only|just))\b|而是|只是|但是|不过|但我|而我/g, ', ')
+      .replace(/(?:https?:\/\/|www\.)\S+|\S+@\S+/gi, ' ')
+      .replace(/\b(?:rather than|instead of)\b/gi, ', not ')
+      .replace(/\b(?:but|however|instead|and i|then i|i (?:only|just))\b|而是|只是|但是|不过|但我|而我/gi, ', ')
       .replace(/我只(?:是|有)?/g, ', 我')
-      .replace(/(?:\bnot only\b|不仅|不但)/g, ' ')
+      .replace(/(?:\bnot only\b|不仅|不但)/gi, ' ')
       .split(/[.,;:。!?、\n]|[—–]|(?:\s-\s)/)
     const result = new Set()
     let lastClaim = null
@@ -281,14 +285,16 @@
     for (const raw of clauses) {
       // Running a macro written by someone else is still running it. Do
       // not treat a description of its author as a second personal action.
-      const clause = raw
-        .replace(/\b(?:written|created|designed|built|drafted|prepared|set) by\b.*/, '')
+      const original = raw
+        .replace(/\b(?:written|created|designed|built|drafted|prepared|set) by\b.*/i, '')
         .replace(/((?:运行|使用|执行|用|跑|按)了?)由(?=.{1,8}(?:写好?|编写|设计|开发|制定)的)/g, '$1')
         .trim()
-      if (!clause) continue
+      if (!original) continue
+      const clause = original.toLowerCase()
       // "Our analyst did that" retracts the last claim. Do not remove
       // earlier, unrelated work or interpret a change of shift as a denial.
-      if (/^(?:(?:the|my|our|another) [a-z-]+|he|she|they) (?:actually )?did (?:it|that)$/.test(clause) ||
+      if (retractLast.test(clause) ||
+          /^(?:(?:the|my|our|another) [a-z-]+|he|she|they) (?:actually )?did (?:it|that)$/.test(clause) ||
           /^(?:that|it) was (?!me$|mine$|correct$|right$|fine$)(?:my |our )?[a-z-]+$/.test(clause) && handoff) {
         result.delete(lastClaim)
         lastClaim = null
@@ -305,10 +311,13 @@
       }
       // A denial also covers a list of actions until a new subject or
       // contrast starts. Repeated matches never increase a suggestion's rank.
-      const pieces = clause.split(/\b(?:and|then|also)\b|然后|并且|同时|还(?:有|负责)?|并(?!非|没|不|未)/)
-      for (const [i, piece] of pieces.entries()) {
+      const pieces = original.split(/\b(?:and|then|also)\b|然后|并且|同时|还(?:有|负责)?|并(?!非|没|不|未)/i)
+      for (const [i, part] of pieces.entries()) {
+        const piece = part.toLowerCase()
         // Connected details can span “and”, as in “urgent and moved to the front”.
         const act = firstAction(piece) || (i === 0 && pieces.length > 1 && firstAction(clause))
+        // A name can occupy a whole part when followed by "also".
+        if (i > 0 && namedSubject.test(part.slice(0, act ? act.index : undefined).trim())) break
         if (!act || act.index >= piece.length) continue
         const prefix = piece.slice(0, act.index).trim()
         if (denial.test(prefix)) {
