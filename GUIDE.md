@@ -1,6 +1,8 @@
 # Job Search with Receipts · field guide
 
-[Quick start](README.md) · [中文手册](GUIDE.zh-CN.md) · [Plan your time](https://alfiezgx-dev.github.io/job-search-skills/plan.html) · [Full worked example](https://alfiezgx-dev.github.io/job-search-skills/hour.html)
+**English** · [简体中文](GUIDE.zh-CN.md)
+
+[Quick start](README.md) · [Plan your time](https://alfiezgx-dev.github.io/job-search-skills/plan.html) · [Full worked example](https://alfiezgx-dev.github.io/job-search-skills/hour.html)
 
 ## Follow a decision from search to review
 
@@ -16,7 +18,9 @@ From a checkout, run `python3 benchmarks/hour.py` to replay the [fictional case]
 
 ## Try it with your own experience
 
-Attach your CV in a private assistant. [Install the main skill](#use-with-an-agent) once. It includes the conversation.
+[Try a fictional career interview](https://alfiezgx-dev.github.io/job-search-skills/interview.html) · [Explore a career change](https://alfiezgx-dev.github.io/job-search-skills/explore.html)
+
+For a conversation about your own work, [install the main skill](#use-with-an-agent) and attach a redacted CV in a private chat. You can ask in English or Chinese.
 
 > Read my CV privately. Check the actual work and industry evidence first. Show me a strength I may have overlooked and one other explanation. Ask one question at a time, only when my answer could change the advice. Revise as we go. Finish with one direction, the strongest objection and a small way to try the work. Do not apply.
 
@@ -86,7 +90,7 @@ All four methods suggested the automation job before the correction. All four wi
 
 > “Tracked lighting faults between shows.”
 
-[**Try the 60-second conversation →**](https://alfiezgx-dev.github.io/job-search-skills/discovery.html) · [中文体验](https://alfiezgx-dev.github.io/job-search-skills/discovery.html?lang=zh) · [Replay 12 career changes](benchmarks/discovery.md)
+[**Try the 60-second conversation →**](https://alfiezgx-dev.github.io/job-search-skills/discovery.html) · [Replay 12 career changes](benchmarks/discovery.md)
 
 A theatre assistant wants a change. What happened the last time a light failed?
 

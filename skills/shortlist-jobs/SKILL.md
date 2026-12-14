@@ -1,6 +1,6 @@
 ---
 name: shortlist-jobs
-description: "Find and verify real job openings, map transferable strengths to unfamiliar job titles, check hiring constraints, avoid duplicates and rank a defensible shortlist. Use for job search, target-company research, JD screening, career changes and rescans. 用于求职扫描、职业转型、投递范围筛选、匹配岗位与去重。"
+description: "Find and verify job openings, including roles with unfamiliar titles. Use in English or Chinese to research employers, screen job descriptions, check hiring constraints, remove duplicates and rank roles by transferable skills."
 ---
 
 # Shortlist jobs

@@ -1,6 +1,6 @@
 ---
 name: job-search
-description: "Plan the next hour of applications, review employer feedback and check work-rights questions. 求职时间分配、核对雇主担保问法、寻找新兴职责、复盘招聘反馈。 Find international jobs from one sentence, CV, résumé or posting. Evaluate salary expectations, compare UK and US public vacancies, and review ATS or Career-Ops exports. 海外求职、评估期望薪资、比较税前年薪、按职责筛选英语市场岗位。 Run a short Socratic career interview grounded in CV and industry evidence. 支持基于简历与行业资料的苏格拉底式职业短访谈。 Use to find hidden strengths, explore pivots, compare opportunity costs, challenge a choice, try a 20-minute work sample, decide when to stop editing, find openings, prepare an application and track results. 从一句经历或一份简历开始求职。发现可迁移能力，追问纠偏，比较职业选择与机会成本，模拟真实任务，判断简历何时可以停改，筛选岗位、准备投递并复盘。"
+description: "Find and compare jobs from a CV, résumé, project story or posting. Supports English and Chinese, with a focus on public UK and US vacancies. Use for career interviews, transferable skills, career changes, emerging roles, salary expectations, sponsorship questions and ATS or Career-Ops exports. Plan application time, try a work sample, decide when to stop editing a CV, prepare an application and review employer feedback."
 ---
 
 # Job Search with Receipts

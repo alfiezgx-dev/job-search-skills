@@ -2,6 +2,7 @@
 
 {
   const en = {
+    missing: 'Open this page alongside hour-data.js.',
     kicker: 'Three fictional jobs · No uploads',
     title: 'Which jobs deserve', accent: 'your next hour?',
     story: 'Alex spotted expired reservations at a library, checked the records and taught colleagues the reminder process. Change one detail to see which applications are worth preparing.',
@@ -38,6 +39,7 @@
     minutes: 'min', pts: 'pts'
   }
   const zh = {
+    missing: '请将此页与 hour-data.js 放在同一目录下打开。',
     kicker: '三个虚构岗位 · 无需上传',
     title: '下一小时，', accent: '值得为哪些岗位做准备？',
     story: '图书馆职员小林发现有些预约过期了，于是核查记录，还教会同事如何发提醒。试着改一个条件，看看优先准备的申请会怎么变。',
@@ -86,7 +88,7 @@
   const total = (keys, field) => keys.reduce((sum, k) => sum + jobs[k][field], 0)
   const value = name => document.querySelector('input[name="' + name + '"]:checked').value
   const initial = new URLSearchParams(location.search)
-  let chinese = initial.get('lang') === 'zh'
+  let chinese = /^zh(?:-(?:cn|hans(?:-cn)?))?$/i.test(initial.get('lang'))
   // Only accept values that appear on the fictional exercise's radio buttons.
   for (const input of inputs) {
     if (initial.get(input.name) === input.value) input.checked = true
@@ -190,6 +192,7 @@
     const t = chinese ? zh : en
     document.documentElement.lang = chinese ? 'zh-CN' : 'en'
     document.title = t.title + (chinese ? '' : ' ') + t.accent + ' · Job Search with Receipts'
+    get('lang').hidden = false
     get('lang').textContent = chinese ? 'English' : '中文'
     get('lang').lang = chinese ? 'en' : 'zh-CN'
     const suffix = chinese ? '?lang=zh' : ''

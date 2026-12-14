@@ -1,6 +1,6 @@
 ---
 name: track-applications
-description: "Prepare a tailored application packet for review and keep a local job tracker from redacted, user-supplied observations. Use for cover letters, preflight checklists, application status, progress reports, rejection analysis and interview preparation. 用于定制求职材料、投递前自查、管理用户提供的申请进度与面试复盘。"
+description: "Prepare application materials and track progress locally from redacted updates in English or Chinese. Use for cover letters, final checks, application status, rejection analysis and interview preparation or review."
 ---
 
 # Track applications

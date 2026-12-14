@@ -1,6 +1,8 @@
 # 求职有据 · 使用手册
 
-[快速开始](README.zh-CN.md) · [English guide](GUIDE.md) · [规划申请时间](https://alfiezgx-dev.github.io/job-search-skills/plan.html?lang=zh) · [完整决策示例](https://alfiezgx-dev.github.io/job-search-skills/hour.html?lang=zh)
+[English](GUIDE.md) · **简体中文**
+
+[快速开始](README.zh-CN.md) · [规划申请时间](https://alfiezgx-dev.github.io/job-search-skills/plan.html?lang=zh) · [完整决策示例](https://alfiezgx-dev.github.io/job-search-skills/hour.html?lang=zh)
 
 ## 从搜索到复盘
 
@@ -16,7 +18,9 @@
 
 ## 把自己的经历交给助手
 
-在私人会话里附上简历。主流程已包含职业访谈，只装一个入口就够了。[安装方法](#开始使用)
+[用虚构案例体验职业访谈](https://alfiezgx-dev.github.io/job-search-skills/interview.html?lang=zh) · [探索转行方向](https://alfiezgx-dev.github.io/job-search-skills/explore.html?lang=zh)
+
+想分析自己的经历，可以在私人会话里附上脱敏简历，用中文提问。主流程已包含职业访谈，只装一个入口就够了。[安装方法](#开始使用)
 
 > 先私下读我的简历，再查相关岗位和行业证据。说出一个我可能低估的能力，也给出另一种解释。每次只问一个会改变建议的问题。根据回答修正，最后帮我选一个方向、指出最大的疑点，并给我一个能试出来的小任务。不要投递。
 
@@ -123,7 +127,7 @@ python3 skills/job-search/scripts/assessment.py assess examples/assessment.json
 
 **五个岗位的要求都有证据支持，为什么只有一个值得优先申请？** 一个已关闭，一个属于明确排除的行业，一个还要核实担保条件，另一个已经投过。反而有个覆盖率只有 75% 的岗位，缺的仅是加分项。
 
-在示例里点 **Mossline** 查看卡在哪一项，点 **Lumen Desk** 看缺了哪段经验。再打开 [Kite Index 申请包](https://alfiezgx-dev.github.io/job-search-skills/packet.html) 试试打印预览。只有简历会进入打印版，申请问答和面试笔记会自动隐藏。演示中的候选人、公司和岗位均为虚构。
+上方是[英文岗位看板](https://alfiezgx-dev.github.io/job-search-skills/)。点 **Mossline** 查看卡在哪一项，点 **Lumen Desk** 看缺了哪段经验。再打开 [Kite Index 英文申请包](https://alfiezgx-dev.github.io/job-search-skills/packet.html) 试试打印预览。只有简历会进入打印版，申请问答和面试笔记会自动隐藏。演示中的候选人、公司和岗位均为虚构。
 
 ## 开始使用
 
@@ -195,6 +199,6 @@ python3 skills/job-search/scripts/packet.py examples/packet.json --out out/packe
 
 工具本身不联网。你使用的 AI 助手有自己的数据处理规则，点击外部链接会访问对应网站。简历、申请包、数据库和看板均未加密，请保存在私人目录，**只向雇主提供核对后的简历，不要发送整个 HTML 文件**。仓库的 `docs/` 会公开发布，禁止在其中生成个人报告。
 
-[本地操作示例](GUIDE.md#bring-your-own-search) · [岗位筛选格式](docs/shortlist.md) · [进度记录命令](docs/ledger.md) · [申请前检查](skills/track-applications/references/submission.md)
+[本地操作示例（英文）](GUIDE.md#bring-your-own-search) · [岗位筛选格式](docs/shortlist.md) · [进度记录命令](docs/ledger.md) · [申请前检查](skills/track-applications/references/submission.md)
 
 如果碰到容易误判的情况，欢迎用[虚构案例](https://github.com/alfiezgx-dev/job-search-skills/issues/new?template=example.md)说明你期待的判断。觉得有帮助，可以点 Star 收藏。

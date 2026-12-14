@@ -147,7 +147,7 @@ details[open] summary:after{content:'−'}
  <nav>
   <a id="board" href="https://alfiezgx-dev.github.io/job-search-skills/">Sample board</a>
   <a id="packet" href="https://alfiezgx-dev.github.io/job-search-skills/packet.html">Sample CV</a>
-  <button id="language" lang="zh-CN">中文</button>
+  <button id="language" hidden lang="zh-CN">中文</button>
   <a id="start" href="https://github.com/alfiezgx-dev/job-search-skills#use-with-an-agent">Use your own CV ↗</a>
  </nav>
 </header>
@@ -159,7 +159,7 @@ details[open] summary:after{content:'−'}
   <div class="line controls"><h2 id="pick"></h2><span id="impact"></span></div>
   <div id="choices" role="group" aria-labelledby="pick"></div>
   <p id="privacy" class="note"></p>
-  <noscript>Enable JavaScript to try the fictional scenarios. 请启用 JavaScript 体验模拟场景。</noscript>
+  <noscript>Enable JavaScript to try the fictional scenarios. <details lang="zh-CN"><summary>中文</summary>请启用 JavaScript 体验模拟场景，或阅读<a href="https://github.com/alfiezgx-dev/job-search-skills/blob/main/README.zh-CN.md">中文说明</a>。</details></noscript>
  </section>
  <section id="receipt" tabindex="-1" aria-labelledby="heading">
   <div class="line"><h2 class="micro" id="heading"></h2><span class="barcode" aria-hidden="true"></span></div>
@@ -189,7 +189,7 @@ const singles = new Set(scenarios.filter(s => s.kind === 'question').flatMap(s =
 const possible = new Set(scenarios.filter(s => s.kind !== 'withdraw').flatMap(s => s.jobs))
 const blocked = roles.filter(r => r.status !== 'shortlist' && !possible.has(r.id))
 let selected = scenarios[0]
-let zh = new URLSearchParams(location.search).get('lang')?.startsWith('zh') || false
+let zh = /^zh(?:-(?:cn|hans(?:-cn)?))?$/i.test(new URLSearchParams(location.search).get('lang'))
 const t = (en,cn) => zh ? cn : en
 const field = (item,key) => zh ? item[key + '_zh'] || item[key] : item[key]
 const el = (tag,cls,label='') => {
@@ -255,8 +255,11 @@ function render(){
   document.title = t('What could change the shortlist?','哪些岗位能入围？')+' · Job Search with Receipts'
   $('language').lang = zh?'en':'zh-CN'
   put('language','中文','English')
-  put('board','Sample board','岗位看板')
-  put('packet','Sample CV','简历样例')
+  $('language').hidden = false
+  put('board','Sample board','英文看板')
+  put('packet','Sample CV','英文简历')
+  $('start').href = 'https://github.com/alfiezgx-dev/job-search-skills' +
+    t('#use-with-an-agent','/blob/main/README.zh-CN.md#开始使用')
   put('start','Use your own CV ↗','用自己的简历试试 ↗')
   put('demo','Fictional example · '+number(roles.length),'虚构示例 · '+number(roles.length))
   put('headline','What could change','补上哪些证据，')
@@ -291,7 +294,11 @@ $('back').onclick = event=>{
   $('choices').querySelector('[aria-pressed=true]').focus({preventScroll:true})
   $('choices').scrollIntoView()
 }
-$('language').onclick = ()=>{zh=!zh;render()}
+$('language').onclick = ()=>{
+  zh = !zh
+  render()
+  if (location.protocol !== 'file:') history.replaceState(null, '', location.pathname + (zh ? '?lang=zh' : ''))
+}
 render()
 </script>
 </body>

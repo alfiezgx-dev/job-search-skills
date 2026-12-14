@@ -3,7 +3,7 @@ from pathlib import Path
 import json
 import re
 import unittest
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -22,6 +22,26 @@ class ReleaseTests(unittest.TestCase):
                     text = dest.read_text(encoding="utf-8")
                     headings = [h.lower().replace(" ", "-") for h in re.findall(r'^#+ (.+)$', text, re.M)]
                     self.assertIn(anchor, headings)
+
+    def test_public_language_choices(self):
+        # English documentation has one explicit opt-in. Localized demo links
+        # should never drop a Chinese reader into the English version.
+        for name in ("README", "GUIDE"):
+            english = (ROOT / f"{name}.md").read_text(encoding="utf-8")
+            switch = f"[简体中文]({name}.zh-CN.md)"
+            self.assertEqual(english.count(switch), 1)
+            self.assertNotRegex(english.replace(switch, ""), r"[一-鿿]")
+            chinese = (ROOT / f"{name}.zh-CN.md").read_text(encoding="utf-8")
+            self.assertIn(f"[English]({name}.md)", chinese)
+            for text, locale in ((english, ["en"]), (chinese, ["zh"])):
+                for href in re.findall(r"\]\((https://alfiezgx-dev.github.io/job-search-skills/[^)]+)\)", text):
+                    url = urlsplit(href)
+                    if url.path.endswith(".html") and not url.path.endswith("packet.html"):
+                        self.assertEqual(parse_qs(url.query).get("lang", ["en"]), locale, href)
+        for doc in (ROOT / "skills").glob("*/SKILL.md"):
+            header = doc.read_text(encoding="utf-8").split("---", 2)[1]
+            self.assertNotRegex(header, r"[一-鿿]", doc)
+            self.assertIn("Chinese", header, doc)
 
     def test_public_files_are_known(self):
         """Keep real searches, exported receipts and private documents out of Pages."""

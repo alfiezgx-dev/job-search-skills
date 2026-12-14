@@ -53,6 +53,10 @@ try {
   check(el('timeline').value === 0 && el('reasons').children.length === 3, 'All held')
   el('lang').click()
   check(el('status-A').value === 'check' && el('slots').value === '1', 'Lost selection')
+  check(el('home').href.endsWith(zh ? 'job-search-skills' : 'README.zh-CN.md'), 'Home language')
+  check(el('interview').getAttribute('href') === (zh ? 'interview.html' : 'interview.html?lang=zh'), 'Interview language')
+  const demo = new URL(el('fit').href)
+  check((demo.searchParams.get('lang') === 'zh') === !zh && demo.searchParams.get('floor') === '38', 'CV example language')
   check(el('example').getAttribute('href') === (zh ? 'hour.html' : 'hour.html?lang=zh'), 'Translated link')
   el('reset').click()
   plan('B + C')
@@ -88,7 +92,12 @@ class PlanTests(unittest.TestCase):
         for name in ('plan-engine.js', 'plan.js'):
             code = (DOCS / name).read_text(encoding='utf-8')
             self.assertNotRegex(code, r'\b(localStorage|sessionStorage|indexedDB|sendBeacon|innerHTML|fetch|'
-                                      r'XMLHttpRequest|pushState|replaceState|cookie)\b')
+                                      r'XMLHttpRequest|pushState|cookie)\b')
+
+        # Allow exactly one fixed language-only URL update, never planner data.
+        code = (DOCS / 'plan.js').read_text(encoding='utf-8')
+        self.assertEqual(code.count('replaceState'), 1)
+        self.assertIn("history.replaceState(null, '', location.pathname + (zh ? '?lang=zh' : ''))", code)
 
     @unittest.skipUnless(shutil.which('node'), 'Node unavailable')
     def test_same_choices_tradeoffs_and_budget_thresholds(self):

@@ -1,20 +1,29 @@
 # Job Search with Receipts
 
-**Find jobs you can make a case for. Decide which ones deserve your next hour.**
+**Find roles your job title might miss. See which parts of your experience make the case.**
 
-[**Try the planner →**](https://alfiezgx-dev.github.io/job-search-skills/plan.html) · [Watch a CV correction change the shortlist](https://alfiezgx-dev.github.io/job-search-skills/hour.html) · [Install](#use-with-an-agent) · [简体中文](README.zh-CN.md)
+[**Try the interactive example →**](https://alfiezgx-dev.github.io/job-search-skills/hour.html?time=60&floor=38&proof=1) · [Use your own CV](#use-with-an-agent) · [简体中文](README.zh-CN.md)
 
-Start with one project or a redacted CV. This skill for Codex and Claude Code looks beyond job titles, checks each claim against what you did and prepares a tailored application for your review. English and Chinese. Best for public UK and US vacancies.
+“I trained the team to send reminders.” Does that qualify me for a service design job?
 
-[![One hour, three jobs. Compare A with B and C, then change the time limit.](docs/plan-card.png)](https://alfiezgx-dev.github.io/job-search-skills/plan.html)
+**Who decided when to send the reminders?** In this fictional example, the design role requires that decision. If Alex chose the timing, the role makes the shortlist. If a supervisor chose it, Alex can still make a strong case for a training role.
 
-**Try it in 30 seconds.** In the [browser planner](https://alfiezgx-dev.github.io/job-search-skills/plan.html), change 60 minutes to 75. B + C becomes A + C. Set a limit of one application and A wins. Replace the examples with 2–6 anonymous jobs. The page keeps inputs in memory and sends none of them to a server.
+[Open the example](https://alfiezgx-dev.github.io/job-search-skills/hour.html?time=60&floor=38&proof=1) and switch **Alex** to **The supervisor**. The pay floor and time budget stay the same. See what changes and why. No account or upload needed.
 
-The planner adds up your interest points. If your favourite is worth more to you than every other job combined, choose one slot. **Points cannot predict interviews.**
+## What can I try?
+
+| Your question | Try it in your browser |
+| --- | --- |
+| What did I actually contribute to a team project? | [Answer a one-minute career interview](https://alfiezgx-dev.github.io/job-search-skills/interview.html) |
+| Which roles could open up if I confirm one more detail? | [Compare 12 fictional jobs](https://alfiezgx-dev.github.io/job-search-skills/decisions.html) |
+| What can I say on my CV and defend in an interview? | [Read a sample CV and the evidence behind it](https://alfiezgx-dev.github.io/job-search-skills/packet.html) |
+| Which applications should I work on today? | [Plan your time across 2–6 jobs](https://alfiezgx-dev.github.io/job-search-skills/plan.html) |
+
+The demos use fictional examples or anonymous inputs. For a live search, use the skill with Codex or Claude Code. It can suggest unfamiliar job titles, check public vacancies against your experience and pay expectations, and draft an application for you to review. It works best with public UK and US listings.
 
 ## Use with an agent
 
-**No install needed to try the question.** Copy this into a private chat with a short, anonymised project story and two job descriptions.
+**Try one question without installing anything.** Give your assistant a short, anonymised project story and two job descriptions in a private chat.
 
 > Which job can I make a stronger case for? Show one sentence I can defend in an interview, one claim to leave out and the single question most likely to change your advice. I have an hour. What should I prepare first?
 
@@ -24,25 +33,31 @@ The planner adds up your interest points. If your favourite is worth more to you
 npx skills add alfiezgx-dev/job-search-skills --skill job-search
 ```
 
-> Use $job-search with my redacted CV. Find up to three jobs, including one with a title I might miss. Verify the employer pages, my evidence, pay and past attempts. Show the strongest plan, what I give up and one fact that could change it. Prepare a draft for me to review. Leave submission to me.
+> Use $job-search with my redacted CV. Find up to three jobs, including one with a title I might miss. Check the employer’s listing, my evidence, pay and past applications. Show your first choice, what I’d give up and one fact that could change the plan. Prepare a draft for my review. Leave submission to me.
 
-Live search requires web access. Offline, supply the descriptions yourself. Private networks and sign-in-only jobs can be missed. Keep personal files out of GitHub. The public tools do not apply for jobs.
+Live search requires web access. Offline, supply the descriptions yourself. Private networks and sign-in-only jobs can be missed. Keep personal files out of GitHub. You review and submit your own applications.
 
 ## Which fact changes the answer?
 
-Alex checked reservation records at a library and trained staff to send reminders. Try the three versions of this fictional case.
+Alex checked reservation records at a library and trained staff to send reminders. Compare three versions of the same example.
 
 | What changes | Which applications to prepare | Why |
 | --- | --- | --- |
 | [One hour, £34k minimum](https://alfiezgx-dev.github.io/job-search-skills/hour.html) | Records analyst + training coordinator | Both fit in 55 minutes and together earn six interest points. |
 | [Raise the minimum to £38k](https://alfiezgx-dev.github.io/job-search-skills/hour.html?time=60&floor=38&proof=1) | Service designer | The records role tops out at £37k. The design role is worth five points. |
-| [Correct who chose the timing](https://alfiezgx-dev.github.io/job-search-skills/hour.html?time=60&floor=38&proof=0) | Training coordinator | A supervisor made the design decision. Alex can still prove the training work. |
+| [Correct who chose the timing](https://alfiezgx-dev.github.io/job-search-skills/hour.html?time=60&floor=38&proof=0) | Training coordinator | A supervisor made the design decision. Alex can still demonstrate the training work. |
 
-[Try the career interview](https://alfiezgx-dev.github.io/job-search-skills/interview.html) · [Inspect a shortlist](https://alfiezgx-dev.github.io/job-search-skills/) · [Preview a printable CV](https://alfiezgx-dev.github.io/job-search-skills/packet.html)
+## Plan your next hour
+
+[![One hour, three jobs. Compare A with B and C, then change the time limit.](docs/plan-card.png)](https://alfiezgx-dev.github.io/job-search-skills/plan.html)
+
+In the [browser planner](https://alfiezgx-dev.github.io/job-search-skills/plan.html), change 60 minutes to 75. B + C becomes A + C. Set a limit of one application and A wins. Try your own estimates using letters for job names. Your inputs stay in memory and clear when you reload.
+
+The planner adds up your interest points. If your favourite is worth more to you than every other job combined, choose one slot. **Points cannot predict interviews.**
 
 ## Bring your own search
 
-The [field guide](GUIDE.md#bring-your-own-search) covers private files and local commands. See how the assistant [checks pay](skills/job-search/references/pay.md), [distinguishes sponsorship questions](skills/job-search/references/work-rights.md) and [reviews outcomes](skills/job-search/references/decision.md). You remain responsible for confirming eligibility and submitting any application.
+[Inspect a sample shortlist](https://alfiezgx-dev.github.io/job-search-skills/) or read the [field guide](GUIDE.md#bring-your-own-search) for private files and local commands. See how the assistant [checks pay](skills/job-search/references/pay.md), [distinguishes sponsorship questions](skills/job-search/references/work-rights.md) and [reviews outcomes](skills/job-search/references/decision.md). You remain responsible for confirming eligibility.
 
 To replay the example locally with Python 3.10+ and Git, run
 

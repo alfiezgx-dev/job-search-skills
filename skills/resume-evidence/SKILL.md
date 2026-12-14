@@ -1,7 +1,6 @@
 ---
 name: resume-evidence
-description: >-
-  Turn a résumé, CV, project notes, performance feedback or a career story into source-backed strengths and tailored achievement bullets. Use for résumé rewrites, career pivots, clarifying ownership, checking metrics or building evidence for job matching. 用于梳理工作经历、提炼可迁移能力、核实职责和业绩数据、按目标岗位改写简历，或为转行和职位匹配整理证据。
+description: "Turn a CV, résumé, project notes or feedback into achievement bullets backed by evidence. Use in English or Chinese to check metrics, clarify personal contributions and show transferable skills for a target role or career change."
 ---
 
 # Resume Evidence

@@ -131,12 +131,14 @@ html:lang(zh-CN) label,html:lang(zh-CN) p{line-height:1.6}
  </div>
  <nav>
   <a id="decisions" href="https://alfiezgx-dev.github.io/job-search-skills/decisions.html" data-zh="选岗模拟">Shortlist demo</a>
-  <a href="https://alfiezgx-dev.github.io/job-search-skills/" data-zh="岗位看板">Sample board</a>
+  <a href="https://alfiezgx-dev.github.io/job-search-skills/" data-zh="岗位看板（英文）">Sample board</a>
   <button type="button" id="language" lang="zh-CN" data-zh="English">中文</button>
  </nav>
 </header>
 <main>
- <noscript>Enable JavaScript to compare fictional answers. <span lang="zh-CN">请启用 JavaScript 体验虚构示例。</span></noscript>
+ <noscript>Enable JavaScript to compare fictional answers.
+  <details lang="zh-CN"><summary>中文</summary>请启用 JavaScript 体验虚构示例，或阅读<a href="https://github.com/alfiezgx-dev/job-search-skills/blob/main/README.zh-CN.md">中文说明</a>。</details>
+ </noscript>
  <div class="grid case">
   <section>
    <p class="micro step" data-zh="01 · 虚构简历">01 · Fictional CV</p>
@@ -263,7 +265,7 @@ const $ = id => document.getElementById(id)
 const labels = Array.from(document.querySelectorAll('[data-zh]'), node => [node, node.textContent])
 const installURL = $('start').href
 const decisionsURL = $('decisions').href
-let zh = new URLSearchParams(location.search).get('lang')?.startsWith('zh') || false
+let zh = /^zh(?:-(?:cn|hans(?:-cn)?))?$/i.test(new URLSearchParams(location.search).get('lang'))
 
 function show(group, options) {
   const index = document.querySelector('input[name="' + group + '"]:checked').value
@@ -292,6 +294,7 @@ for (const input of document.querySelectorAll('input[name="market"]')) {
 $('language').addEventListener('click', () => {
   zh = !zh
   render()
+  if (location.protocol !== 'file:') history.replaceState(null, '', location.pathname + (zh ? '?lang=zh' : ''))
 })
 $('back').addEventListener('click', event => {
   event.preventDefault()

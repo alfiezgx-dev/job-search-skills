@@ -1,6 +1,6 @@
 ---
 name: career-interview
-description: "Guide a short Socratic career conversation grounded in a CV, real work and industry evidence. Use for career self-discovery, role trade-offs, hidden strengths, a change of direction or correcting career assumptions. 结合简历和行业资料进行职业探索短访谈，核实个人贡献、期待、偏好、职业取舍与盲点。"
+description: "Explore a career change through a short Socratic interview in English or Chinese. Use a CV, project story and industry evidence to uncover strengths, check personal contributions and weigh career options."
 ---
 
 # Career interview

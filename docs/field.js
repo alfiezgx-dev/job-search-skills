@@ -102,7 +102,7 @@ const copy = {
 };
 
 const byId = id => document.getElementById(id);
-let language = new URLSearchParams(location.search).get("lang") === "zh" ? "zh" : "en";
+let language = /^zh(?:-(?:cn|hans(?:-cn)?))?$/i.test(new URLSearchParams(location.search).get("lang")) ? "zh" : "en";
 
 // Mirrors the reachable branches of assessment.assess() with fixed, passing gates.
 function assess(aid, booking, teaching, tracked) {
@@ -170,7 +170,7 @@ byId("lang").addEventListener("click", () => {
   language = language === "zh" ? "en" : "zh";
   translate();
   if (location.protocol !== "file:") {
-    history.replaceState(null, "", location.pathname + "?lang=" + language);
+    history.replaceState(null, "", location.pathname + (language === "zh" ? "?lang=zh" : ""));
   }
 });
 byId("reset").addEventListener("click", () => {
@@ -179,4 +179,5 @@ byId("reset").addEventListener("click", () => {
 });
 document.querySelector(".controls").addEventListener("change", render);
 translate();
+document.querySelector("nav").hidden = false;
 document.querySelector("main").hidden = false;

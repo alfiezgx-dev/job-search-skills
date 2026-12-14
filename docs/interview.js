@@ -3,7 +3,7 @@
 // Only the scripted choices live in memory. All advice is derived from the
 // current prefix, so replaying a turn removes its downstream assumptions.
 const byId = id => document.getElementById(id);
-let zh = new URLSearchParams(location.search).get("lang") === "zh";
+let zh = /^zh(?:-(?:cn|hans(?:-cn)?))?$/i.test(new URLSearchParams(location.search).get("lang"));
 let answers = [];
 let reviewing = false;
 const t = (en, cn) => zh ? cn : en;
@@ -181,6 +181,7 @@ function render(focus = true) {
   document.title = copy.title + copy.accent + " · Job Search with Receipts";
   byId("lang").textContent = t("中文", "English");
   byId("lang").lang = t("zh-CN", "en");
+  byId("home").href = "https://github.com/alfiezgx-dev/job-search-skills" + t("", "/blob/main/README.zh-CN.md");
   byId("next").href = t("explore.html", "explore.html?lang=zh");
   document.querySelectorAll("[data-copy]").forEach(node => node.textContent = copy[node.dataset.copy]);
   byId("conversation").hidden = reviewing;
@@ -267,3 +268,4 @@ byId("copy").onclick = async () => {
   }
 };
 render(false);
+document.querySelector("nav").hidden = false;

@@ -6,7 +6,7 @@
   const api = globalThis.ExploreEngine
   const site = 'https://alfiezgx-dev.github.io/job-search-skills/explore.html'
   const repo = 'https://github.com/alfiezgx-dev/job-search-skills'
-  let zh = new URLSearchParams(location.search).get('lang')?.startsWith('zh') || false
+  let zh = /^zh(?:-(?:cn|hans(?:-cn)?))?$/i.test(new URLSearchParams(location.search).get('lang'))
   const t = (en, cn) => zh ? cn : en
   const routes = () => api.routes(t('en','zh'))
   const route = id => routes().find(r => r.id === id)
@@ -510,7 +510,8 @@
     $('clear').hidden = s.step===1 && !s.story
     $('privacy').textContent=t('Local rules suggest 12 types of work. No model calls, accounts or saved answers.',
       '本地规则覆盖 12 类工作。页面不调用模型，不要求注册，不保存回答。')
-    $('guide').href=repo+t('#use-with-an-agent','/blob/main/README.zh-CN.md#开始使用')
+    $('home').href=repo+t('','/blob/main/README.zh-CN.md')
+    $('guide').href=$('home').href+t('#use-with-an-agent','#开始使用')
     $('guide').textContent=t('Full workflow ↗','完整求职流程 ↗')
     $('app').replaceChildren([null,screenOne,screenTwo,screenThree][s.step]())
     if (s.step===3) showClock()
@@ -533,9 +534,11 @@
     if (s.sample>=0) s.story=examples()[s.sample][1]
     s.done=[false,false,false]
     render()
+    if (location.protocol !== 'file:') history.replaceState(null, '', location.pathname+t('','?lang=zh'))
   })
   $('clear').addEventListener('click',reset)
   window.addEventListener('pagehide',reset)
   window.addEventListener('pageshow',e=>{ if (e.persisted) reset() })
   render()
+  document.querySelector('nav').hidden=false
 })()

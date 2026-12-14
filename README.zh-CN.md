@@ -1,16 +1,25 @@
 # 求职有据 · Job Search with Receipts
 
-**从你亲手做过的事里找机会，再决定今晚的一小时花在哪份申请上。**
+**从你做过的事里发现容易错过的岗位，看清每项推荐的依据。**
 
-[**试试申请时间规划 →**](https://alfiezgx-dev.github.io/job-search-skills/plan.html?lang=zh) · [改一句经历，看推荐怎么变](https://alfiezgx-dev.github.io/job-search-skills/hour.html?lang=zh) · [安装](#开始使用) · [English](README.md)
+[**试试互动案例 →**](https://alfiezgx-dev.github.io/job-search-skills/hour.html?lang=zh&time=60&floor=38&proof=1) · [用自己的简历开始](#开始使用) · [English](README.md)
 
-用中文讲一段项目经历，或给私人助手一份脱敏简历。Codex 或 Claude Code 可以跨职称找机会，逐条核对你能证明的贡献，再为选中的岗位准备英文申请材料。支持中英文，尤其适合探索英国、美国的公开英文招聘机会。
+“我培训过同事，教他们给读者发预约提醒。”凭这段经历，可以去做服务设计师吗？
 
-[![一小时，三个岗位。比较 A 和 B 加 C，再改一下时间。](docs/plan-card-zh.png)](https://alfiezgx-dev.github.io/job-search-skills/plan.html?lang=zh)
+关键在于，**提醒时间是谁定的？** 示例中的服务设计岗要求应聘者亲自做过这类决定。如果是小林定的，就值得优先准备。如果是主管定的，小林仍然有扎实的培训经验，可以优先考虑培训协调员。
 
-**花 30 秒试一次。** 打开[在线规划](https://alfiezgx-dev.github.io/job-search-skills/plan.html?lang=zh)，把 60 分钟改成 75 分钟，首选从 B + C 变成 A + C。再把份数限制为一份，首选就变成 A。你也可以用字母代替自己的 2–6 个岗位。页面只在内存中计算，不会上传这些输入。
+[打开虚构案例](https://alfiezgx-dev.github.io/job-search-skills/hour.html?lang=zh&time=60&floor=38&proof=1)，把“小林自己”切换为“主管”。薪资底线和准备时间都不变，看看推荐为什么会变。无需注册或上传简历。
 
-规划器会把意愿分相加。如果你只想全力争取最喜欢的岗位，就把份数设为一份。**分数无法预测面试概率。**
+## 在线体验
+
+| 你关心的问题 | 可以先试试 |
+| --- | --- |
+| 团队成果里，哪部分能算作我的贡献？ | [用一分钟体验职业访谈](https://alfiezgx-dev.github.io/job-search-skills/interview.html?lang=zh) |
+| 多确认一条经历，哪些岗位就值得考虑？ | [对比 12 个虚构岗位](https://alfiezgx-dev.github.io/job-search-skills/decisions.html?lang=zh) |
+| 哪些经历写进简历，经得起面试追问？ | [查看英文简历样例和依据](https://alfiezgx-dev.github.io/job-search-skills/packet.html) |
+| 今天先准备哪几份申请？ | [为 2–6 个岗位分配时间](https://alfiezgx-dev.github.io/job-search-skills/plan.html?lang=zh) |
+
+在线演示使用虚构案例或匿名输入。要查找真实岗位，可以在 Codex 或 Claude Code 中用中文讲一段经历，或提供一份脱敏简历。助手会寻找你可能没想过的职称，核对岗位要求、你的经历和薪资预期，再准备英文申请草稿。尤其适合英国、美国的公开招聘机会。
 
 ## 开始使用
 
@@ -38,11 +47,17 @@ npx skills add alfiezgx-dev/job-search-skills --skill job-search
 | [底线提高到 £38k](https://alfiezgx-dev.github.io/job-search-skills/hour.html?lang=zh&time=60&floor=38&proof=1) | 服务设计师 | 记录分析师最高只给 £37k。设计师单份的意愿有 5 分。 |
 | [更正由谁决定提醒时间](https://alfiezgx-dev.github.io/job-search-skills/hour.html?lang=zh&time=60&floor=38&proof=0) | 培训协调员 | 做设计决策的是主管。小林依然能证明自己做过培训。 |
 
-[体验职业访谈](https://alfiezgx-dev.github.io/job-search-skills/interview.html?lang=zh) · [看筛选结果](https://alfiezgx-dev.github.io/job-search-skills/) · [看可打印的英文简历](https://alfiezgx-dev.github.io/job-search-skills/packet.html)
+## 安排下一小时
+
+[![一小时，三个岗位。比较 A 和 B 加 C，再改一下时间。](docs/plan-card-zh.png)](https://alfiezgx-dev.github.io/job-search-skills/plan.html?lang=zh)
+
+**花 30 秒试一次。** 打开[在线规划](https://alfiezgx-dev.github.io/job-search-skills/plan.html?lang=zh)，把 60 分钟改成 75 分钟，首选从 B + C 变成 A + C。再把份数限制为一份，首选就变成 A。你也可以用字母代替自己的 2–6 个岗位。页面只在内存中计算，不会上传这些输入。
+
+规划器会把意愿分相加。如果你只想全力争取最喜欢的岗位，就把份数设为一份。**分数无法预测面试概率。**
 
 ## 在本地运行
 
-[中文手册](GUIDE.zh-CN.md)介绍了怎样保护隐私、[检查薪资](skills/job-search/references/pay.md)、[区分不同的担保问题](skills/job-search/references/work-rights.md)和[复盘申请](skills/job-search/references/decision.md)。工作资格和实际提交都需要本人确认。
+可以先看[英文岗位看板样例](https://alfiezgx-dev.github.io/job-search-skills/)，或阅读[中文手册](GUIDE.zh-CN.md)，了解怎样保护隐私、[检查薪资](skills/job-search/references/pay.md)、[区分不同的担保问题](skills/job-search/references/work-rights.md)和[复盘申请](skills/job-search/references/decision.md)。工作资格和实际提交都需要本人确认。
 
 安装 Git 和 Python 3.10 或更新版本后，运行以下命令复现示例。
 

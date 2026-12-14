@@ -37,7 +37,9 @@ h1 { font-size:clamp(32px,8.5vw,58px); margin:7px 0 10px }
 h1 em { color:var(--blue) }
 html:lang(zh) h1 { font-weight:700; letter-spacing:-.03em; line-height:1.24; font-size:clamp(27px,6.8vw,46px) }
 html:lang(zh) h1 em { font-style:normal }
-.intro p:last-child { color:var(--soft); font-size:clamp(15px,1.52vw,17px) }
+.intro [data-i="intro"] { color:var(--soft); font-size:clamp(15px,1.52vw,17px) }
+.examples { display:flex; gap:0 16px; flex-wrap:wrap; margin-top:7px; font-size:14px }
+.examples a { display:inline-flex; align-items:center; padding-block:7px }
 .limits { display:grid; grid-template-columns:1fr 1fr; gap:12px }
 label, thead th { font-size:14px; font-weight:650 }
 input,select {

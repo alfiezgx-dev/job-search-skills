@@ -5,7 +5,7 @@ if (typeof planEngine !== 'undefined') {
   const letters = 'ABCDEF'
   const sample = [[50, 5], [30, 3], [25, 3]]
   const rows = new Map()
-  let zh = new URLSearchParams(location.search).get('lang') === 'zh'
+  let zh = /^zh(?:-(?:cn|hans(?:-cn)?))?$/i.test(new URLSearchParams(location.search).get('lang'))
   const say = (en, cn) => zh ? cn : en
   const mins = n => say(n + ' min', n + ' 分钟')
   const score = n => say(n + (n === 1 ? ' point' : ' points'), n + ' 分')
@@ -16,6 +16,8 @@ if (typeof planEngine !== 'undefined') {
     accent: ['fit today?', '哪几份申请？'],
     intro: ['Use letters for 2–6 jobs. Replace the examples with the minutes still needed and your interest in each job.',
       '用字母代表 2–6 个岗位。把示例改成你还需要的准备时间，以及你有多想做这份工作。'],
+    fit: ['See how a CV changes the shortlist →', '改一句经历，看推荐怎么变 →'],
+    interview: ['Try a career interview →', '体验职业访谈 →'],
     available: ['Available minutes', '可用分钟数'],
     maxJobs: ['Max. applications', '最多准备几份'],
     job: ['Job', '岗位'], mins: ['Minutes', '剩余分钟'], interest: ['Interest', '意愿'], status: ['Status', '状态'],
@@ -70,9 +72,12 @@ if (typeof planEngine !== 'undefined') {
     document.title = label('title') + say(' ', '') + label('accent') + ' · Job Search with Receipts'
     get('lang').textContent = say('中文', 'English')
     get('lang').lang = say('zh-CN', 'en')
+    const repo = 'https://github.com/alfiezgx-dev/job-search-skills' + say('', '/blob/main/README.zh-CN.md')
+    get('home').href = get('star').href = repo
+    get('assistant').href = repo + say('#use-with-an-agent', '#开始使用')
     get('example').href = say('hour.html', 'hour.html?lang=zh')
-    get('assistant').href = 'https://github.com/alfiezgx-dev/job-search-skills' +
-      say('#use-with-an-agent', '/blob/main/README.zh-CN.md#开始使用')
+    get('fit').href = 'hour.html?' + say('', 'lang=zh&') + 'time=60&floor=38&proof=1'
+    get('interview').href = say('interview.html', 'interview.html?lang=zh')
     get('editor').setAttribute('aria-label', say('My jobs', '我的岗位'))
     for (const el of document.querySelectorAll('[data-i]')) el.textContent = label(el.dataset.i)
     for (const [k, {cost, interest, status}] of rows) {
@@ -246,9 +251,15 @@ if (typeof planEngine !== 'undefined') {
     rows.delete(k)
     translate()
   })
-  get('lang').addEventListener('click', () => { zh = !zh; translate() })
+  get('lang').addEventListener('click', () => {
+    zh = !zh
+    translate()
+    // Only the language choice can enter the URL. Never encode planner inputs.
+    if (location.protocol !== 'file:') history.replaceState(null, '', location.pathname + (zh ? '?lang=zh' : ''))
+  })
   get('reset').addEventListener('click', reset)
   reset()
   get('missing').hidden = true
+  get('lang').hidden = false
   document.querySelector('main').hidden = document.querySelector('footer').hidden = false
 }
