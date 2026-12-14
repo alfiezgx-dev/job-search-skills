@@ -17,7 +17,10 @@ def fixture(site):
         shutil.copyfile(ROOT/"docs"/name, site/name)
     shutil.copyfile(ROOT/"tests/interview-ui.js", site/"interview-ui.js")
     (site/"index.html").write_text(
-        '<!doctype html><meta charset="utf-8"><body><script src="interview-ui.js"></script>',
+        '<!doctype html><meta charset="utf-8"><body>'
+        '<iframe width="360" height="880" src="interview.html?lang=zh"></iframe>'
+        '<iframe width="1280" height="880" src="interview.html?lang=en"></iframe>'
+        '<script src="interview-ui.js"></script>',
         encoding="utf-8")
 
 

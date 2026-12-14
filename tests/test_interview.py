@@ -125,6 +125,18 @@ class ConversationTests(unittest.TestCase):
         item=json.loads(content.split("```json")[1].split("```")[0])
         self.assertEqual(interview.plan(item)["question"]["id"],"allocation")
 
+    def test_reexport_cannot_extend_access_by_another_week(self):
+        route = dict(id="r", jobs=["kite:17"])
+        session = dict(as_of="2026-04-06", sources=[], routes=[route], questions=[])
+        observation(session, "r", "can", "demonstrated", "Ran a pilot.")
+        observation(session, "r", "want", "yes", "Interested.")
+        observation(session, "r", "access", "clear", "Checked.")
+        session["as_of"] = "2026-04-13"
+        brief = interview.plan(session)["brief"]
+        self.assertIsNone(next_move.brief_hold(brief, "kite:17", date(2026, 4, 13)))
+        self.assertEqual(next_move.brief_hold(brief, "kite:17", date(2026, 4, 20)),
+                         "verify-requirements")
+
     def test_real_handoff_boundary(self):
         # Fictional packet with a high legacy score. A new task boundary still matters.
         search, draft, mapping = (proof.read(ROOT / "examples" / (f+".json"))

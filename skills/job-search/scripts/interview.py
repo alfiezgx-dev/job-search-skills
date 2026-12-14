@@ -78,6 +78,7 @@ def snapshot(data):
     """Only explicit sourced observations enter the handoff. No free text travels."""
     fields(data, "as_of sources routes questions", "mode budget history")
     sources = sources_of(data)
+    checks = {s["id"]: s["dated"] for s in data["sources"] if s["kind"] == "check"}
     routes = {}
     for route in items(data["routes"]):
         fields(route, "id jobs", " ".join(STATES))
@@ -96,6 +97,8 @@ def snapshot(data):
                     state = "unknown"
                 else:
                     require(kind == EVIDENCE[dim], f"{dim} needs {EVIDENCE[dim]} evidence")
+            if dim == "access" and state == "clear":
+                result["access_checked"] = checks[ref]
             result[dim] = state
         routes[rid] = result
     require(routes, "Provide one or more possible directions")

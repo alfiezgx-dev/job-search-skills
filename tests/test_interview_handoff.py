@@ -23,8 +23,8 @@ class HandoffTests(unittest.TestCase):
         self.index = proof.index(self.search, self.draft, support, "v1")
         self.job = self.search["jobs"][0]
         self.route = dict(id="a", jobs=["kite:17"], want="yes", access="clear",
-                          can="demonstrated", future="supported")
-        self.brief = dict(version=1, routes=[self.route])
+                          can="demonstrated", future="supported", access_checked="2026-04-19")
+        self.brief = dict(version=1, as_of="2026-04-20", routes=[self.route])
         employer = {k: self.job[k] for k in ("key", "company", "role", "url")}
         employer["requirements"] = [
             dict(id="C1", kind="core", need=self.job["requirements"][0]["need"], basis="Duty 1"),
@@ -37,6 +37,32 @@ class HandoffTests(unittest.TestCase):
 
     def check_job(self, **options):
         return next_move.assess(self.search, self.draft, self.index, date(2026, 4, 20), **options)
+
+    def test_original_check_must_still_be_current_on_each_matching_route(self):
+        other = dict(self.route, id="b")
+        self.brief["routes"].append(other)
+        for day in ("2026-04-12", "2026-04-21", None):
+            other["access_checked"] = day
+            self.assertEqual(self.check_job(brief=self.brief)["step"], "verify-requirements")
+        other.pop("access_checked")
+        self.assertEqual(self.check_job(brief=self.brief)["step"], "verify-requirements")
+        other["access_checked"] = "2026-04-13"
+        self.assertEqual(self.check_job(brief=self.brief)["step"], "practice-review")
+        self.brief.pop("as_of")
+        self.assertEqual(self.check_job(brief=self.brief)["step"], "refresh-brief")
+        other["want"] = "no"
+        self.assertEqual(self.check_job(brief=self.brief)["step"], "redirect")
+
+    def test_assessment_hard_evidence_only_in_answers(self):
+        # E7 appears only in an answer. The older weighted requirements still pass.
+        evidence = next(row for row in self.search["evidence"] if row["id"] == "E7")
+        self.data["evidence"].append(deepcopy(evidence))
+        employer = self.data["employer"]
+        employer["requirements"][1]["need"] = evidence["claim"]
+        self.data["sha256"] = assessment.freeze(employer)
+        self.data["matches"][1].update(evidence=["E7"], why=evidence["claim"])
+        result = self.check_job(assessment=self.data, brief=self.brief)
+        self.assertEqual((result["step"], result["assessment_ids"]), ("review-cv-evidence", ["H1"]))
 
     def test_expired_brief_holds_current_packet_and_keeps_a_refusal(self):
         for day in ("2026-04-12", "2026-04-21"):
@@ -64,7 +90,7 @@ class HandoffTests(unittest.TestCase):
             other = dict(self.route, id="b", jobs=["KITE:17"], **changes)
             for routes in ([self.route, other], [other, self.route]):
                 with self.subTest(changes=changes):
-                    actual = self.check_job(brief=dict(version=1, routes=routes), assessment=self.data)
+                    actual = self.check_job(brief=dict(self.brief, routes=routes), assessment=self.data)
                     self.assertEqual(actual["step"], step)
         self.route.update(jobs=["moss:3"], want="no")
         self.assertEqual(self.check_job(brief=self.brief)["step"], "reconcile-listing")

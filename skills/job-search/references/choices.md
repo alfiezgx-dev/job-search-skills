@@ -43,7 +43,7 @@ For structured inputs, use [the proof index](proof.md) and run the local check b
 python3 scripts/next_move.py SEARCH.json PACKET.json INDEX.json
 ```
 
-The check uses current listing data, existing evidence links and the indexed CV. Inspect meaning yourself. It can detect that evidence for a must-have appears only in interview notes, for example. It cannot certify honesty, quality or user consent. A clean check only permits a personal review. Never bypass it by altering a date or deleting a tracked entry. Without files use the four checks in prose.
+The check uses current listing data, existing evidence links and the indexed CV. With a separate assessment, `review-cv-evidence` also lists hard criteria without linked CV evidence under `assessment_ids`. Check where proof belongs. Keep sensitive eligibility details in the designated private form and handle those cases by personal review. Inspect meaning yourself. It can detect that evidence for a must-have appears only in interview notes, for example. It cannot certify honesty, quality or user consent. A clean check only permits a personal review. Never bypass it by altering a date or deleting a tracked entry. Without files use the four checks in prose.
 
 ## Optional sharing and workshops
 

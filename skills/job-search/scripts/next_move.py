@@ -28,7 +28,7 @@ def brief_hold(brief, key, today):
     seen, matches = set(), []
     for i, route in enumerate(shortlist.array(brief.get("routes"), "brief.routes")):
         path = f"brief.routes[{i}]"
-        shortlist.record(route, path, "id jobs want access can future")
+        shortlist.record(route, path, "id jobs want access can future access_checked")
         rid = shortlist.key_for(route.get("id"), path + ".id")
         shortlist.check(rid not in seen, f"{path} repeats a route")
         seen.add(rid)
@@ -43,12 +43,21 @@ def brief_hold(brief, key, today):
         return "reconcile-listing"
     if any(r["want"] == "no" or r["access"] == "blocked" for r in matches):
         return "redirect"
-    if "as_of" in brief and not 0 <= (today - shortlist.day(brief["as_of"], "brief.as_of")).days <= 7:
+    if not brief.get("as_of"):
+        return "refresh-brief"
+    reviewed = shortlist.day(brief["as_of"], "brief.as_of")
+    if not 0 <= (today - reviewed).days <= 7:
         return "refresh-brief"
     if any(r["want"] != "yes" for r in matches):
         return "check-preference"
     if any(r["access"] != "clear" or r["can"] in ("unknown", "gap") for r in matches):
         return "verify-requirements"
+    for route in matches:
+        if not route.get("access_checked"):
+            return "verify-requirements"
+        checked = shortlist.day(route["access_checked"], "route.access_checked")
+        if checked > reviewed or (today - checked).days > 7:
+            return "verify-requirements"
     return None
 
 
@@ -129,8 +138,15 @@ def assess(search, draft, index, today, brief=None, assessment=None):
     missing = [i for i, req in enumerate(job["requirements"])
                if req.get("must") and not cv_claims.intersection(
                    ref.strip() for ref in req.get("evidence", []))]
-    if missing:
-        return report("review-cv-evidence", requirement_indices=missing)
+    gaps = {"requirement_indices": missing} if missing else {}
+    if assessment is not None:
+        hard = {r["id"] for r in assessment["employer"]["requirements"] if r["kind"] == "hard"}
+        absent = [m["id"].strip() for m in assessment["matches"] if m["id"].strip() in hard
+                  and not cv_claims.intersection(ref.strip() for ref in m["evidence"])]
+        if absent:
+            gaps["assessment_ids"] = sorted(absent)
+    if gaps:
+        return report("review-cv-evidence", **gaps)
     return report("practice-review" if draft.get("fictional") else "personal-review")
 
 
