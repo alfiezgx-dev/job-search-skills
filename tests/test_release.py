@@ -26,7 +26,7 @@ class ReleaseTests(unittest.TestCase):
 
     def test_browser_assets_match_pages(self):
         # A cached script can leave the language switch hidden on newer HTML.
-        for name in ("hour", "plan", "interview", "field", "explore"):
+        for name in ("hour", "plan", "interview", "field", "explore", "chatgpt"):
             page = ROOT / "docs" / (name + ".html")
             html = page.read_text(encoding="utf-8")
             assets = re.findall(r'(?:href|src)="([a-z-]+\.(?:js|css))([^"]*)"', html)
@@ -65,6 +65,8 @@ class ReleaseTests(unittest.TestCase):
                                  'explore.html', 'explore.css', 'explore.js', 'explore-engine.js',
                                  'field.html', 'field.css', 'field.js',
                                  'plan-card.png', 'plan-card-zh.png', 'career-card.png',
+                                 'chatgpt.html', 'chatgpt.css', 'chatgpt.js',
+                                 'Job-Search-with-Receipts-ChatGPT-v3.2.0.txt',
                                  'plan.html', 'plan.css', 'plan.js', 'plan-engine.js',
                                  'hour.html', 'hour.css', 'hour.js', 'hour-data.js',
                                  'interview.html', 'interview.css', 'interview.js'})
