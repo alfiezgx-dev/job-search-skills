@@ -56,7 +56,21 @@ const planEngine = (() => {
     return better.length ? Math.min(...better.map(p => p.minutes)) : null
   }
 
-  return {allocate, nextBudget, scores}
+  // Fictional assessments checked against benchmarks/weekly_work.py.
+  function weeklyWork(focus) {
+    const status = {
+      trial: {A: 'aligned', B: 'limited'},
+      coach: {A: 'unknown', B: 'aligned'}
+    }[focus]
+    const jobs = {}
+    for (const [key, practice] of Object.entries(status)) {
+      jobs[key] = {minutes: 30, points: 4, practice,
+        priority: practice === 'aligned' ? 'primary' : 'secondary'}
+    }
+    return {jobs, first: allocate(jobs, 30, 1).chosen.keys[0]}
+  }
+
+  return {allocate, nextBudget, scores, weeklyWork}
 })()
 
 if (typeof module !== 'undefined') module.exports = planEngine

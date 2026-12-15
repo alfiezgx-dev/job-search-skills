@@ -16,9 +16,9 @@
   <meta property="og:image:height" content="640">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://alfiezgx-dev.github.io/job-search-skills/plan-card.png">
-  <link rel="stylesheet" href="plan.css?v=ef55689e66">
-  <script defer src="plan-engine.js?v=d0ca95f84f"></script>
-  <script defer src="plan.js?v=07cc3acafd"></script>
+  <link rel="stylesheet" href="plan.css?v=629dcb6c0d">
+  <script defer src="plan-engine.js?v=5776ce31fd"></script>
+  <script defer src="plan.js?v=64393c32ae"></script>
 </head>
 <body>
   <header>
@@ -32,6 +32,31 @@
     <details lang="zh-CN"><summary>中文</summary>请启用 JavaScript，并把本页和两个配套脚本放在同一目录下，或阅读<a href="https://github.com/alfiezgx-dev/job-search-skills/blob/main/README.zh-CN.md">中文说明</a>。</details>
   </div>
   <main hidden>
+    <details id="practice">
+      <summary><span data-i="practiceTitle"></span><span class="label" data-i="practiceExample"></span></summary>
+      <div class="exercise">
+        <div>
+          <p data-i="practiceStory"></p>
+          <fieldset>
+            <legend data-i="practiceGoal"></legend>
+            <button type="button" id="trial" data-i="trial" aria-pressed="true"></button>
+            <button type="button" id="coach" data-i="coach" aria-pressed="false"></button>
+          </fieldset>
+          <p class="aside" data-i="practiceHint"></p>
+        </div>
+        <div class="comparison">
+          <div>
+            <strong>Northbank</strong><span id="priority-A"></span>
+            <p data-i="northbank"></p>
+          </div>
+          <div>
+            <strong>Cobalt</strong><span id="priority-B"></span>
+            <p data-i="cobalt"></p>
+          </div>
+          <p id="practice-result" role="status" aria-atomic="true"></p>
+        </div>
+      </div>
+    </details>
     <div class="left">
       <section class="intro">
         <p class="label" data-i="kicker"></p>

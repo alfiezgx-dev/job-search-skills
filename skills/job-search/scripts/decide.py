@@ -79,6 +79,7 @@ def checked_assessments(items, search):
         stale = any(saved[ref.strip()] != current.get(ref.strip())
                     for m in item["matches"] for ref in m["evidence"])
         checked[key] = (item["employer"], result, stale)
+    assessment.check_development_batch(items)
     return checked
 
 
@@ -162,7 +163,7 @@ def decide(data, as_of, minutes=None, slots=None):
         record(raw, "action", "key minutes points reason deadline priority")
         priority = priority_of(raw)
         basis = "candidate-choice" if priority == "secondary" else "default"
-        core_gaps = None
+        core_gaps = development = None
         key = key_for(raw.get("key"), "action.key")
         check(key in rows and key not in tasks, "Use a distinct, deduplicated job for each action")
         row = rows[key]
@@ -214,12 +215,14 @@ def decide(data, as_of, minutes=None, slots=None):
             else:
                 employer, result, stale = assessments[key]
                 action = result["action"]
-                core_gaps = result["work"]["core"]["missing"]
                 if result["priority"] == "secondary" or priority == "primary":
                     priority, basis = result["priority"], result["priority_basis"]
                 if (any(employer[k] != job[k] for k in ("company", "role"))
                         or market.public(employer["url"], "url") != url):
                     holds.append("identity")
+                elif "reconcile-copies" not in holds:
+                    core_gaps = result["work"]["core"]["missing"]
+                    development = result.get("development")
                 if action != "review":
                     holds.append("assessment-" + action)
                 if stale:
@@ -242,6 +245,8 @@ def decide(data, as_of, minutes=None, slots=None):
         task = dict(minutes=cost, points=points, reason=reason, evidence=linked,
                     holds=holds, screen=row["verdict"], core_gaps=core_gaps,
                     priority=None if holds else priority, priority_basis=None if holds else basis)
+        if development:
+            task["development"] = development
         if advice:
             task["quote_check"] = advice
         if key in rights:

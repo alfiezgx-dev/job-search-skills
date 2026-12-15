@@ -13,6 +13,7 @@ Take the trainer in the example above. Suppose the best part of the job was spot
 | Your question | Try it in your browser |
 | --- | --- |
 | If both jobs paid the same, which would I enjoy more? | [Try a fictional career interview](https://alfiezgx-dev.github.io/job-search-skills/interview.html) |
+| I could do either job. Which would let me practise the work I want? | [Change one preference and compare the same two jobs](https://alfiezgx-dev.github.io/job-search-skills/plan.html#practice) |
 | Could I use a familiar skill in a different kind of job? | [Start with one sentence and try a work sample](https://alfiezgx-dev.github.io/job-search-skills/explore.html) |
 | Which roles could open up if I confirm one more detail? | [Compare 12 fictional jobs](https://alfiezgx-dev.github.io/job-search-skills/decisions.html) |
 | What can I say on my CV and defend in an interview? | [Read a sample CV and the evidence behind it](https://alfiezgx-dev.github.io/job-search-skills/packet.html) |
@@ -32,7 +33,7 @@ The demos use fictional examples or anonymous inputs. For a live search, use the
 npx skills add alfiezgx-dev/job-search-skills --skill job-search
 ```
 
-> Use $job-search with my redacted CV. Take account of what I want to keep doing and what I want to leave behind. Find up to three jobs, including one with a title I might miss. Check each employer’s listing against my experience, pay expectations and past applications. Explain which job you’d prioritise, what I’d give up and what might change your recommendation. Prepare a draft for my review. Leave submission to me.
+> Use $job-search with my redacted CV. Take account of what I want to keep doing and what I want to leave behind. Find up to three jobs, including one with a title I might miss. Check each employer’s listing against my experience, pay expectations and past applications. Show me which decisions I’d make regularly, what remains unclear and what I’d give up by choosing your first pick. Prepare a draft for my review. Leave submission to me.
 
 Live search requires web access. Offline, supply the descriptions yourself. Private networks and sign-in-only jobs can be missed. Keep personal files out of GitHub. You review and submit your own applications.
 

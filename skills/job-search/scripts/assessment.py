@@ -81,9 +81,59 @@ def secondary_case(data, kinds, core):
     return anchor in core["direct"] and set(gaps) == set(core["missing"])
 
 
+RESPONSIBILITIES = ("decide", "recommend", "deliver")
+
+
+def development_check(item, kinds):
+    """Match the requested work to cited duties without changing evidence of past fit."""
+    record(item, "development", "practice responsibility importance duties question tradeoff")
+    for field in ("practice", "question", "tradeoff"):
+        text(item.get(field), "development." + field)
+    want, importance = item.get("responsibility"), item.get("importance")
+    check(want in RESPONSIBILITIES, "Choose which responsibility to practise")
+    check(importance in ("preference", "required"), "Specify how much the work matters")
+    by_duty = {}
+    for duty in array(item.get("duties"), "development.duties"):
+        record(duty, "development duty", "id responsibility frequency basis")
+        rid = text(duty.get("id"), "development duty id")
+        check(rid not in by_duty and kinds.get(rid) in ("core", "important"),
+              "Cite each relevant work duty once, using its frozen ID")
+        text(duty.get("basis"), "development duty basis")
+        role, freq = duty.get("responsibility"), duty.get("frequency")
+        check(role in RESPONSIBILITIES + ("unknown",), "Invalid duty responsibility")
+        check(freq in ("regular", "occasional", "unknown"), "Invalid duty frequency")
+        # Never combine authority on one task with frequency on another.
+        if freq == "occasional" or role not in (want, "unknown"):
+            by_duty[rid] = "limited"
+        elif role == "unknown" or freq == "unknown":
+            by_duty[rid] = "unknown"
+        else:
+            by_duty[rid] = "aligned"
+
+    # One regular opportunity is enough. Silence cannot establish a mismatch.
+    states = by_duty.values()
+    if "aligned" in states:
+        status = "aligned"
+    elif not by_duty or "unknown" in states:
+        status = "unknown"
+    else:
+        status = "limited"
+    return dict(status=status, responsibility=want, importance=importance, duties=by_duty)
+
+
+def check_development_batch(items):
+    """Only compare validated assessments made against the same candidate choice."""
+    targets = set()
+    for item in items:
+        goal = item.get("development")
+        targets.add((goal["practice"].strip(), goal["responsibility"], goal["importance"])
+                    if goal else None)
+    check(len(targets) <= 1, "Use the same development goal for every assessment in the batch")
+
+
 def assess(data):
     """Keep the original order and denominators independent of candidate and history."""
-    record(data, "assessment", "employer sha256 goal relevance history gates evidence matches secondary")
+    record(data, "assessment", "employer sha256 goal relevance history gates evidence matches secondary development")
     employer = data.get("employer")
     fingerprint = freeze(employer)
     check(data.get("sha256") == fingerprint, "Employer criteria differ from the frozen fingerprint")
@@ -131,12 +181,16 @@ def assess(data):
                 and not (important["direct"] or important["transfer"]))
     limited = secondary_case(data, kinds, core)
     needs_case = bool(core["missing"]) or "secondary" in data
-    if eligibility == "fail" or "fail" in gates.values() or relevance == "outside":
+    practice = development_check(data["development"], kinds) if "development" in data else None
+    required = practice and practice["importance"] == "required"
+    if (eligibility == "fail" or "fail" in gates.values() or relevance == "outside"
+            or (required and practice["status"] == "limited")):
         action = "skip"
     elif history == "tracked":
         action = "tracked"
     elif (eligibility == "unknown" or history == "unknown" or relevance == "unknown"
           or gates.get("listing") != "pass" or "unknown" in gates.values()
+          or (required and practice["status"] == "unknown")
           or isolated or (needs_case and not limited)):
         action = "verify"
     else:
@@ -151,6 +205,8 @@ def assess(data):
             priority, basis = "secondary", "adjacent"
         elif not core["direct"]:
             priority, basis = "secondary", "transfer-only"
+        elif practice and practice["status"] != "aligned":
+            priority, basis = "secondary", "development-" + practice["status"]
         else:
             priority, basis = "primary", "target"
 
@@ -159,7 +215,7 @@ def assess(data):
                 goal=goal, relevance=relevance, history=history,
                 work=dict(core=core, important=important), fit=fit, gaps=gaps,
                 hard=hard, eligibility=eligibility, preference=groups["preference"],
-                gates=gates, action=action)
+                gates=gates, action=action, **({"development": practice} if practice else {}))
 
 
 def main():

@@ -67,10 +67,34 @@ The example still returns `verify` while the first aid certificate (H1) is uncon
 - Honour every mandatory condition, including required experience or the ability to perform a task independently on day one. If the posting is unclear about a prerequisite, verify it. Never recast a prerequisite as routine work to clear a hold. A missing example of applying a method in a particular setting can be acceptable when the employer welcomes other backgrounds.
 - Require a defensible application using existing evidence. Testing a simulated failure can establish test design. It cannot establish production integration. If most of the job is implementation and the candidate wants product decisions, retain it as secondary only if they welcome the implementation work. Never count unrelated keywords as an anchor.
 
+## What the person would practise
+
+Use the optional `development` field alongside `matches` when the candidate identifies a responsibility to practise regularly. Derive it from their own words. Leave it out if they have no such goal. Never infer ambition from their strongest skill, a recent rejection or a job title.
+
+```json
+{
+  "practice": "Handling clashes between school visits",
+  "responsibility": "decide",
+  "importance": "preference",
+  "duties": [
+    {"id":"C1","responsibility":"unknown","frequency":"unknown","basis":"Duties 1 mentions rebooking. It leaves authority and frequency open."}
+  ],
+  "tradeoff": "I would still consider this role for the time spent teaching.",
+  "question": "When two groups needed the same room last month, who chose which visit to move?"
+}
+```
+
+- **Identify the work first.** Pick one specific activity. Search for teams that do it, including teams outside the candidate's last industry. Keep the same `practice`, `responsibility` and `importance` across a batch. When the person changes direction, remap the relevant duties for every role. Keep employer criteria and past evidence fixed unless new facts change them.
+- **Check the verb.** Choose `decide` for making the choice, `recommend` for advising someone else, or `deliver` for doing the work hands-on. Treat these as distinct preferences of equal value. Use `required` only for an explicit deal breaker. Use `preference` when the person would consider the trade-off. Keep refusals and unresolved willingness separate.
+- **Show the evidence.** Cite each relevant frozen `core` or `important` ID once. Split independent tasks before freezing. Use `regular` for recurring work, `occasional` for occasional involvement, and `unknown` for unclear frequency or responsibility. Mark a different responsibility only when the source establishes the difference. A role using a tool might say nothing about who can change it. With no relevant duty, send `duties: []`. Never cite a prerequisite, attractive title or generic company claim. Record the cost of choosing the job and a concrete question that could change the decision.
+- **Read the result.** `development.status` is `aligned` when at least one duty offers the requested responsibility regularly. A confirmed mismatch or occasional exposure limits that duty. If none align and any remain plausible but unconfirmed, or the description is silent, return `unknown`. Otherwise return `limited`. Review the status by ID in `development.duties`. The engine checks the supplied mapping. The assistant must verify its meaning.
+- **Make a decision.** For a preference, limited or unknown practice caps an otherwise viable role at secondary. For a requirement, limited gives `skip` and unknown needs verification. No match can lift an existing restriction or supply missing experience. For the example above, a confirmed first aid certificate would still leave authority open. A regular right to choose the new slot would resolve that question.
+- **Explain the choice.** Give the strongest past result, the work the person would get to repeat, what they would give up and one fact that could reverse the ranking. Recheck when they learn who actually does the work. Never promise career progression or add a learning goal to CV evidence.
+
 ## Read the result
 
 - Read `work` by requirement ID. For core outcomes only, `fit` is `direct` if all have direct evidence, `transfer` if all have support and some rely on analogies, `incomplete` if some lack evidence, and `unsupported` if none have support. `gaps` lists transferable and missing core or important work to investigate. Explain the remaining difference in ordinary language. Keep preferences separate.
 - Read `eligibility` solely against explicit employer conditions. Any conflict gives `fail`. A missing or transferable qualification leaves it `unknown` even with excellent work evidence. All directly supported gives `pass`. No listed hard conditions gives `none`.
-- Read `action` before assigning time. A failed gate, hard conflict or outside goal gives `skip`. Otherwise existing history gives `tracked`. Unknown eligibility, goal relevance, history or gates, or an absent listing check gives `verify`. Preserve unresolved checks even on tracked rows.
+- Read `action` before assigning time. A failed gate, hard conflict, confirmed conflict with required practice or outside goal gives `skip`. Otherwise existing history gives `tracked`. Unconfirmed required practice, eligibility, goal relevance, history, gates or listing status gives `verify`. Preserve unresolved checks even on tracked rows.
 - Missing core work normally gives `verify`. Only a current secondary case can retain it for review, with `fit` still `incomplete`. An unsupported anchor or changed gap list needs verification. If every core outcome relies on analogy and every listed important duty lacks evidence, verify first.
-- Only `review` has a `priority`. A target role with direct core evidence and no missing core work defaults to `primary`. Adjacent work, wholly transferable cases and accepted secondary cases are `secondary`. Inspect `priority_basis` and the underlying evidence. Review is a prompt for human comparison. Recheck the live posting and all constraints before recommending an application.
+- Only `review` has a `priority`. A target role with direct core evidence and no missing core work defaults to `primary`. Adjacent work, wholly transferable cases and accepted secondary cases are `secondary`. Check the development limit above. Inspect `priority_basis` and the underlying evidence. Review is a prompt for human comparison. Recheck the live posting and all constraints before recommending an application.

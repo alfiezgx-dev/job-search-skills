@@ -16,6 +16,16 @@
 
 From a checkout, run `python3 benchmarks/hour.py` to replay the [fictional case](benchmarks/hour.py). The points express the candidate’s priorities. They do not predict interviews.
 
+## Which job gives you the practice you want?
+
+[Try two Service Lead jobs](https://alfiezgx-dev.github.io/job-search-skills/plan.html#practice). Both libraries need someone who understands booking reminders. At Northbank you choose the timing to test each week. At Cobalt you train new colleagues on a schedule set by head office. Which would you look forward to doing on a Monday morning?
+
+Switch from designing trials to coaching. The same candidate can show evidence for both jobs. The first choice changes because Cobalt offers regular coaching. Northbank leaves that part open. One useful question for Northbank would be “Who trained the last two starters?”
+
+> For each job, show me what I could prove in an interview and what I would actually get to practise. Would I make the decision, advise someone or carry it out? If the advert is silent, tell me what to check.
+
+Run `python3 benchmarks/weekly_work.py` from the project root to replay both choices offline. Add `--inputs trial` or `--inputs coach` to see the fictional records. The [development check](skills/job-search/references/assessment-format.md#what-the-person-would-practise) treats a preference and a deal breaker differently. A gap in a required qualification always stays visible.
+
 ## Would you apply if you had time left?
 
 Imagine you built a tool to test appointment reminders. One job would let you decide when to send them. Another requires both designing release tests and installing the system at client sites. You want to own service decisions, but you would consider installation work. The employer accepts a test project and teaches installation.

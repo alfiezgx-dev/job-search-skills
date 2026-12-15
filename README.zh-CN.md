@@ -13,6 +13,7 @@
 | 你关心的问题 | 可以先试试 |
 | --- | --- |
 | 如果薪水一样，我还愿意做哪件事？ | [试试模拟职业访谈](https://alfiezgx-dev.github.io/job-search-skills/interview.html?lang=zh) |
+| 两份工作都能做，哪份能让我常做想做的事？ | [只改一个偏好，看看首选怎么变](https://alfiezgx-dev.github.io/job-search-skills/plan.html?lang=zh#practice) |
 | 换个行业，我擅长的事还能派上用场吗？ | [写一句经历，试做一项任务](https://alfiezgx-dev.github.io/job-search-skills/explore.html?lang=zh) |
 | 多确认一条经历，哪些岗位就值得考虑？ | [对比 12 个虚构岗位](https://alfiezgx-dev.github.io/job-search-skills/decisions.html?lang=zh) |
 | 哪些经历写进简历，经得起面试追问？ | [查看英文简历样例和依据](https://alfiezgx-dev.github.io/job-search-skills/packet.html) |
@@ -32,7 +33,7 @@
 npx skills add alfiezgx-dev/job-search-skills --skill job-search
 ```
 
-> 请用 $job-search 看我的脱敏简历，结合我想继续做和想少做的事，找最多三个值得争取的岗位，包括一个我可能想不到的职称。核对招聘原文、我的经历、薪资和历史申请。给出首选方案、放弃了什么、哪条事实会让你改主意。准备一份英文草稿给我审核，由我本人提交。
+> 请用 $job-search 看我的脱敏简历，结合我想继续做和想少做的事，找最多三个值得争取的岗位，包括一个我可能想不到的职称。核对招聘原文、我的经历、薪资和历史申请。说清楚我能经常做哪些决定，哪些还不确定，选了第一份会放弃什么。准备一份英文草稿给我审核，由我本人提交。
 
 核验在招岗位需要联网。离线时可以提供职位描述。登录后才能查看的招聘、私域机会和内推容易遗漏。请勿把个人材料发到 GitHub。公开工具不会代投。
 

@@ -16,6 +16,16 @@
 
 在仓库目录运行 `python3 benchmarks/hour.py` 可复现[虚构案例](benchmarks/hour.py)。分值代表个人偏好，无法预测面试概率。
 
+## 同样能胜任，选哪份工作更有机会练到想练的本事？
+
+[试试这两份服务主管的工作](https://alfiezgx-dev.github.io/job-search-skills/plan.html?lang=zh#practice)。两家图书馆都希望减少读者预约后未到场的情况。在 Northbank，你每周都能决定测试哪个提醒时段。在 Cobalt，总部定好时间，你负责教会新同事。周一早晨，你更期待哪件事？
+
+把偏好从「设计实验」切换到「培训同事」。两份岗位都能用过去的经历证明胜任，但 Cobalt 明确给你每周带新人的机会，所以排到了前面。Northbank 没写这一点。最有用的追问是「最近两位新同事是谁带的？」
+
+> 请分别告诉我，面试时我能拿出哪些成果，入职后又能经常练习什么。是我做决定、向别人提建议，还是亲手执行？招聘信息没说清楚的地方，请告诉我怎么核实。
+
+在项目根目录运行 `python3 benchmarks/weekly_work.py` 可离线复现两种选择。加上 `--inputs trial` 或 `--inputs coach` 可查看虚构输入。[职责与目标对照](skills/job-search/references/assessment-format.md#what-the-person-would-practise)会区分个人偏好和必要条件，保留尚未核实的任职要求。
+
 ## 有时间就投，和最想争取的工作怎么分？
 
 假设你做过预约提醒的自动化测试。一份工作让你决定何时提醒用户，另一份要求设计上线测试，还要花大部分时间去客户现场安装系统。你更希望负责服务设计，也愿意尝试实施工作。第二家接受测试作品，并提供安装培训。

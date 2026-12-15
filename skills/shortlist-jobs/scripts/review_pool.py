@@ -6,7 +6,7 @@ from collections import Counter
 import json
 from pathlib import Path
 
-from assessment import assess
+from assessment import assess, check_development_batch
 from market import LABELS, audit, evaluate, public
 from shortlist import array, check, unique_fields
 
@@ -37,6 +37,9 @@ def review(trace, assessments, labels=None):
                          screen_priority=independent["priority"], priority=result["priority"],
                          priority_basis=result["priority_basis"],
                          history=result["history"], action=result["action"])
+        if "development" in result:
+            rows[gid]["development"] = result["development"]
+    check_development_batch(assessments)
     summary = dict(trace=report["counts"], assessed=len(rows),
                    unassessed_groups=len(report["groups"]) - len(rows),
                    actions=dict(Counter(r["action"] for r in rows.values())),

@@ -121,10 +121,11 @@ class PlanTests(unittest.TestCase):
             self.assertNotRegex(code, r'\b(localStorage|sessionStorage|indexedDB|sendBeacon|innerHTML|fetch|'
                                       r'XMLHttpRequest|pushState|cookie)\b')
 
-        # Allow exactly one fixed language-only URL update, never planner data.
+        # Allow only a language change and the fixed exercise anchor, never planner data.
         code = (DOCS / 'plan.js').read_text(encoding='utf-8')
         self.assertEqual(code.count('replaceState'), 1)
-        self.assertIn("history.replaceState(null, '', location.pathname + (zh ? '?lang=zh' : ''))", code)
+        self.assertIn("const anchor = location.hash === '#practice' ? '#practice' : ''", code)
+        self.assertIn("history.replaceState(null, '', location.pathname + (zh ? '?lang=zh' : '') + anchor)", code)
 
     @unittest.skipUnless(shutil.which('node'), 'Node unavailable')
     def test_same_choices_tradeoffs_and_budget_thresholds(self):

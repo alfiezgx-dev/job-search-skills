@@ -68,6 +68,8 @@ Save one [assessment](assessment-format.md) per distinct reviewed role in a JSON
 python3 scripts/review_pool.py trace.json assessments.json --labels labels.json
 ```
 
+For a shared [development goal](assessment-format.md#what-the-person-would-practise), map all assessed jobs to the same activity, responsibility and importance. Use empty duties for a silent description. Keep `development.status` separate from `fit`, including for previous applications. A change of goal can change the screen priority without changing past evidence or reopening a tracked job.
+
 Omit `--labels` when you have no independent reference set. The optional totals distinguish a URL being found, a private assessment, support for every core outcome, a screen ignoring only contact history, and a current review after history. Use `screen` and `screen_priority` only to see how a new posting would fare. Use `action` and `priority` for current decisions. The `priorities` totals count only jobs open for review. A secondary job can pass with a documented gap, so report fully supported jobs separately. Even `review` still needs judgment. Every control that passes the screen deserves an explanation, including possible mistakes in the old label. A submitted role without an independent judgment goes under unknown. The unassessed group count includes noise.
 
 Read eligibility and work evidence independently. A closed posting can have good work evidence and a failed listing check. A new role can be worth investigating with a missing qualification. Confirm every recommendation against its employer page. Reconcile all known applications again before any submission.

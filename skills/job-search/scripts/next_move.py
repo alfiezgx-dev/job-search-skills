@@ -66,6 +66,11 @@ def route_hold(brief, matches, today):
     return None
 
 
+def copies_of(search, row):
+    return [j for j in search["jobs"] if shortlist.key_for(j["key"], "key") == row["key"]
+            or shortlist.clean_url(j["url"], "url") == row["url"]]
+
+
 def assessment_hold(data, search, draft, row):
     """Recompute the decision and compare the cited facts with today's claim bank."""
     result = job_assessment.assess(data)
@@ -73,6 +78,7 @@ def assessment_hold(data, search, draft, row):
     # Preserve vacancy IDs even when a site uses ?ref= for them.
     url = job_assessment.clean_url(employer["url"], "employer.url")
     if (result["key"] != row["key"] or any(employer[k] != row[k] for k in ("company", "role"))
+            or any(draft.get(k) != row[k] for k in ("company", "role"))
             or job_assessment.clean_url(draft.get("url"), "packet.url") != url
             or any(job_assessment.clean_url(job["url"], "job.url") != url
                    for job in search["jobs"] if shortlist.key_for(job["key"], "key") == row["key"])):
@@ -93,13 +99,17 @@ def assess(search, draft, index, today, brief=None, assessment=None):
     rows = shortlist.evaluate(search, today)["rows"]
     row = next((r for r in rows if r["key"] == key), None)
 
+    history = decision = None
+
     def report(step, **details):
+        if (decision and "development" in decision
+                and step not in ("check-destination", "reconcile-listing") and len(copies_of(search, row)) == 1):
+            details["development"] = decision["development"]
         return dict(key=key, step=step, practice=draft.get("fictional") is True, **details)
 
     if not row:
         return report("reconcile-listing")
     holds = {HOLDS.get(row["verdict"])}
-    history = decision = None
     if brief is not None:
         holds.add(brief_hold(brief, key, today))
     if assessment is not None:
@@ -135,8 +145,7 @@ def assess(search, draft, index, today, brief=None, assessment=None):
                  if part == "summary" or ".bullet." in part or part.startswith("education.")
                  for ref in refs}
     # Avoid silently choosing a convenient copy among conflicting job descriptions.
-    copies = [j for j in search["jobs"] if shortlist.key_for(j["key"], "key") == key
-              or shortlist.clean_url(j["url"], "url") == row["url"]]
+    copies = copies_of(search, row)
     if len(copies) != 1:
         return report("reconcile-listing")
     job = copies[0]

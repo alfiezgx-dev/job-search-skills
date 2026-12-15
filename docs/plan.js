@@ -12,6 +12,17 @@ if (typeof planEngine !== 'undefined') {
   const names = plan => plan.keys.join(' + ')
   const hasSecondary = eligible => Object.values(eligible).some(job => job.priority === 'secondary')
   const labels = {
+    practiceTitle: ['What would I get to practise?', '这份工作能让我练到什么？'],
+    practiceExample: ['Try an example', '试一试'],
+    practiceStory: ['You’ve tested booking reminders and trained staff. Two fictional libraries are hiring a Service Lead. You’d take either job and have 30 minutes for one application.',
+      '两家虚构的图书馆都在招服务主管。你做过预约提醒实验，也培训过同事。两个岗位你都愿意投，手头的 30 分钟只够准备一份。'],
+    practiceGoal: ['Which would you like to do every week?', '你希望每周都能做哪件事？'],
+    trial: ['Design trials', '设计实验'], coach: ['Coach staff', '培训同事'],
+    practiceHint: ['Changing the example leaves your plan below untouched.', '切换示例不会改变下方的申请计划。'],
+    northbank: ['Choose which reminder times to test each week and measure missed bookings.',
+      '每周决定测试哪些提醒时段，观察预约后未到场的人数。'],
+    cobalt: ['Coach new staff every week on a reminder schedule set by head office.',
+      '每周指导新同事按总部定好的时间发送提醒。'],
     kicker: ['Application planner', '申请时间规划'],
     title: ['Which applications', '今天先准备'],
     accent: ['fit today?', '哪几份申请？'],
@@ -40,6 +51,22 @@ if (typeof planEngine !== 'undefined') {
     demo: ['Try a fictional salary check →', '试试虚构案例中的薪资核验 →'],
     issue: ['Feedback on GitHub · fictional cases only', '在 GitHub 上反馈 · 请只用虚构案例'],
     star: ['Helpful? Star on GitHub ☆', '有帮助？在 GitHub 上点个 Star ☆']
+  }
+
+  // Both jobs are eligible and equally attractive. Change only the weekly task.
+  // Keep the example separate from the editable rows and the copied plan.
+  function practise(trial) {
+    get('trial').setAttribute('aria-pressed', String(trial))
+    get('coach').setAttribute('aria-pressed', String(!trial))
+    const {jobs, first} = planEngine.weeklyWork(trial ? 'trial' : 'coach')
+    for (const [key, job] of Object.entries(jobs)) {
+      const badge = get('priority-' + key)
+      badge.dataset.priority = job.priority
+      badge.textContent = say(...labels[job.priority === 'primary' ? 'ready' : 'secondary'])
+    }
+    get('practice-result').textContent = first === 'A'
+      ? say('Start with Northbank. You choose the next trial. At Cobalt, head office sets the timing.', '先准备 Northbank。你能决定下一轮实验测什么。Cobalt 的提醒时间由总部定。')
+      : say('Start with Cobalt. You coach new starters every week. Northbank leaves that open.', '先准备 Cobalt。你每周都能带新人。Northbank 没写明谁负责培训。')
   }
 
   function addRow(minutes = 30, points = 3) {
@@ -82,6 +109,7 @@ if (typeof planEngine !== 'undefined') {
     if (get('interview')) get('interview').href = say('interview.html', 'interview.html?lang=zh')
     get('editor').setAttribute('aria-label', say('My jobs', '我的岗位'))
     for (const el of document.querySelectorAll('[data-i]')) el.textContent = label(el.dataset.i)
+    practise(get('trial').getAttribute('aria-pressed') === 'true')
     for (const [k, {cost, interest, status}] of rows) {
       cost.setAttribute('aria-label', k + ' ' + label('mins'))
       interest.setAttribute('aria-label', k + ' ' + label('interest'))
@@ -276,10 +304,14 @@ if (typeof planEngine !== 'undefined') {
   get('lang').addEventListener('click', () => {
     zh = !zh
     translate()
-    // Only the language choice can enter the URL. Never encode planner inputs.
-    if (location.protocol !== 'file:') history.replaceState(null, '', location.pathname + (zh ? '?lang=zh' : ''))
+    // Only the language and public exercise anchor can survive. Never encode planner inputs.
+    const anchor = location.hash === '#practice' ? '#practice' : ''
+    if (location.protocol !== 'file:') history.replaceState(null, '', location.pathname + (zh ? '?lang=zh' : '') + anchor)
   })
   get('reset').addEventListener('click', reset)
+  get('trial').addEventListener('click', () => practise(true))
+  get('coach').addEventListener('click', () => practise(false))
+  if (location.hash === '#practice') get('practice').open = true
   reset()
   get('missing').hidden = true
   get('lang').hidden = false

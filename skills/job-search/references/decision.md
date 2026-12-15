@@ -16,6 +16,8 @@ Use the person's actual budget, including urgent deadlines. Return one concrete 
 
 Separate willingness to apply from priority. Use [the work assessment](assessment-format.md#keep-a-secondary-option) first. Ask which decision the hire would own every week and whether it builds experience the person wants. Preserve promising adjacent roles as secondary. Keep held roles out of both queues. An unresolved mandatory condition always takes precedence.
 
+When a [development goal](assessment-format.md#what-the-person-would-practise) matters, inspect `tasks[key].development` beside `priority_basis` and `holds`. Compare the best alternatives under the same time and slot limits. Change the desired work only when the person says so or as a labelled scenario. Keep time, points, qualifications and history fixed. Show what moves ahead and which work the candidate would forgo. Keep a learning opportunity out of their record of achievements.
+
 For example, someone who tests workflow changes may want to own service design. An implementation role could require designing release tests but spend most of the week configuring systems at client sites. If that trade-off is welcome, use a short application based on the tests, and say precisely which integration experience is missing. Give the service design application first call on time. Reconsider if the scope changes or the applicant decides they want implementation work.
 
 ## Learn without overreacting
