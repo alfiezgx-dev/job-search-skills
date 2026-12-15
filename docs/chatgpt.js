@@ -4,21 +4,29 @@ const byId = id => document.getElementById(id)
 const zh = new URLSearchParams(location.search).get('lang') === 'zh'
 if (zh) {
   document.documentElement.lang = 'zh-CN'
-  document.title = '用 ChatGPT 开始 · 求职有据'
+  document.title = '用 ChatGPT 找工作 · 求职有据'
   const copy = {
-    start: '用 ChatGPT 开始',
-    question: '做过的工作里，',
-    accent: '哪些你还想再做？',
-    steps: '复制口令，粘贴到 ChatGPT 新对话里。再讲一个你在工作、学习或个人项目中做过的决定。',
-    example: '“我负责培训新人。最有意思的部分，是弄清楚大家为什么总在同一步卡住。”',
-    message: '第一条消息',
-    prompt: '从我的经历看，我可能低估了什么能力？请用中文结合具体细节说明。每次只问一个问题，帮我想清楚哪些事还想再做。比较两个职业方向，包括一个我可能没想过的方向。了解我的目标地区和偏好后，到雇主官网核实最多三个在招岗位并附链接。不能联网就给我搜索词。如有附件《求职有据》，请参考它。投递由我本人完成。',
-    copyLabel: '复制口令',
+    brand: '求职有据',
+    question: '从一段经历出发，',
+    accent: '找到适合你的工作',
+    lead: '用 ChatGPT 找出你擅长、也愿意继续做的事，再对照招聘信息挑岗位。',
+    copyLabel: '复制提示词',
     open: '打开 ChatGPT',
-    heading: '想用完整指南？',
-    scope: '可以在同一对话中附上这份中英文指南，用它核对薪资、比较岗位、准备定向简历。文件内含 19 份参考文档，不会安装软件或运行脚本。',
+    notice: '粘贴后，讲一段自己的经历。没有简历也可以。',
+    preview: '查看完整提示词',
+    prompt: '请用中文帮我找适合的工作。如果我还没发简历或讲经历，先请我讲一件具体做过的事。从细节中找出我可能低估的长处，说明依据。每次只问一个问题，弄清我做过哪些决定、哪些事还想再做。比较两个职业方向，包括一个我可能没想过的方向。了解我的目标地区和偏好后，到雇主官网核实最多三个在招岗位，给出链接，解释日常职责、匹配点和需要确认的地方。不能联网就给我搜索词。如附有《求职有据》指南，请参考它。搜索时不要使用我的个人信息。投递由我本人完成。',
+    sample: '简历示例 · 试试两种回答',
+    story: '“我负责培训新人。”',
+    ask: '你更想继续做哪件事？',
+    design: '弄清新人为什么总在同一步卡住',
+    coach: '现场示范，手把手带新人练习',
+    resultLabel: '值得探索的岗位',
+    role: '课程设计师',
+    work: '改写教程，测试新人能否独立完成操作。',
+    heading: '想针对具体岗位准备申请？',
+    scope: '把这份中英文指南附在同一段对话里，比较薪资、调整简历、跟踪申请进度。指南含 19 份参考文档，不需要安装或运行脚本。',
     download: '下载指南',
-    privacy: '分享经历前请隐去姓名和联系方式。本页不会向 ChatGPT 发送内容，由你决定粘贴或上传什么。',
+    privacy: '分享经历前请隐去姓名和联系方式。页面上的示例不会随提示词一起复制。',
     source: '查看 GitHub 使用说明'
   }
   for (const [id, text] of Object.entries(copy)) byId(id).textContent = text
@@ -29,16 +37,41 @@ if (zh) {
   lang.href = '?lang=en'
   lang.textContent = 'English'
 }
+
+const roles = {
+  design: [byId('role').textContent, byId('work').textContent],
+  coach: zh
+    ? ['企业培训师', '设计模拟场景，带新人练习，针对每个人的表现给出反馈。']
+    : ['Training facilitator', 'Run a practice session, watch each new starter try the task and give them feedback.']
+}
+const choices = byId('choices')
+function showRole() {
+  const selected = choices.querySelector('input:checked')
+  const [title, work] = roles[selected.value]
+  byId('role').textContent = title
+  byId('work').textContent = work
+}
+choices.disabled = false
+choices.addEventListener('change', showRole)
+showRole()
+
 const promptText = byId('prompt')
 const notice = byId('notice')
 byId('copy').hidden = false
 byId('copy').addEventListener('click', async () => {
   try {
     await navigator.clipboard.writeText(promptText.textContent)
-    notice.textContent = zh ? '已复制。打开 ChatGPT，粘贴后补上你的经历。' : 'Copied. Paste into ChatGPT and add your story.'
+    notice.textContent = zh ? '到 ChatGPT 粘贴，再讲一段经历。' : 'Copied. Paste into ChatGPT, then add your story or CV.'
+    byId('copyLabel').textContent = zh ? '已复制' : 'Copied'
+    byId('copy').classList.add('done')
   } catch {
+    byId('copyLabel').textContent = zh ? '复制提示词' : 'Copy prompt'
+    byId('copy').classList.remove('done')
+    byId('instructions').open = true
+    notice.textContent = zh ? '请手动复制下方提示词，再粘贴到 ChatGPT。' : 'Copy the prompt below manually, then paste it into ChatGPT.'
+    promptText.focus({preventScroll: true})
     const selection = window.getSelection()
     if (selection) selection.selectAllChildren(promptText)
-    notice.textContent = zh ? '请手动复制上面的口令，再粘贴到 ChatGPT。' : 'Copy the text above manually, then paste it into ChatGPT.'
+    byId('instructions').scrollIntoView({block: 'nearest'})
   }
 })

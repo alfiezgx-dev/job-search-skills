@@ -13,38 +13,59 @@
   <meta property="og:image" content="https://alfiezgx-dev.github.io/job-search-skills/career-card.png">
   <meta property="og:image:alt" content="A trainer discovers they enjoy figuring out why people get stuck.">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="chatgpt.css?v=201bcf3af2">
-  <script defer src="chatgpt.js?v=d97bbb1c30"></script>
+  <link rel="stylesheet" href="chatgpt.css?v=a2f04b1458">
+  <script defer src="chatgpt.js?v=6fef46e50b"></script>
 </head>
 <body>
 <header>
   <a id="home" href="https://github.com/alfiezgx-dev/job-search-skills">
     <svg aria-hidden="true" viewBox="0 0 36 40" fill="none"><path d="M3 2h30v36l-5-3-5 3-5-3-5 3-5-3-5 3Z" fill="#204edd" stroke="#204edd" stroke-width="2" stroke-linejoin="round"/><path d="M10 10h16m-16 5h9m-8 9 5 4 9-9" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <span>Job Search with Receipts</span>
+    <span id="brand">Job Search with Receipts</span>
   </a>
   <a id="lang" href="?lang=zh" lang="zh-CN">简体中文</a>
 </header>
-<noscript><p lang="zh-CN">请手动复制口令，或查看<a href="https://github.com/alfiezgx-dev/job-search-skills/blob/main/README.zh-CN.md#用-chatgpt-开始">中文说明</a>。</p></noscript>
+<noscript><p>Expand the prompt to copy it manually. <a lang="zh-CN" href="https://github.com/alfiezgx-dev/job-search-skills/blob/main/README.zh-CN.md#用-chatgpt-开始">查看中文说明</a></p></noscript>
 <main>
-  <section class="intro">
-    <p class="label" id="start">Start with ChatGPT</p>
-    <h1><span id="question">Which parts of your work </span><em id="accent">would you choose again?</em></h1>
-    <p id="steps">Copy the prompt into a new chat. Add a few lines about a decision you made at work, at university or on a personal project.</p>
-    <p class="example" id="example">“I trained the new starters. My favourite part was finding out why everyone got stuck at the same step.”</p>
+  <section class="intro" aria-labelledby="title">
+    <h1 id="title"><span id="question">What can a job search teach you </span><em id="accent">about yourself?</em></h1>
+    <p id="lead">Use ChatGPT to spot strengths you take for granted and find jobs where you’d enjoy using them.</p>
   </section>
-  <section class="paper" aria-labelledby="message">
-    <h2 class="label" id="message">Your first message</h2>
-    <p id="prompt">Use my story to spot a strength I take for granted. Show me the evidence. Ask one question at a time about what I decided and what I’d do again. Compare two career paths, including one I might overlook. Once you know my preferences, check up to three openings and link to each employer’s listing. If you can’t browse, give me search terms. Use the attached guide if available. I’ll submit applications myself.</p>
+
+  <section id="example" aria-labelledby="sample">
+    <div class="cv">
+      <h2 class="label" id="sample">CV example · Try both answers</h2>
+      <p id="story">“I trained new staff.”</p>
+    </div>
+    <div class="sheet">
+      <fieldset id="choices" disabled>
+        <legend id="ask">Which part would you do again?</legend>
+        <label><input type="radio" name="task" value="design" checked><span id="design">Figure out why people get stuck</span></label>
+        <label><input type="radio" name="task" value="coach"><span id="coach">Coach people as they practise</span></label>
+      </fieldset>
+      <div class="outcome" role="status" aria-atomic="true">
+        <p class="label" id="resultLabel">A role to explore</p>
+        <h3 id="role">Learning designer</h3>
+        <p id="work">Rewrite a confusing step in a guide. Can new starters now follow it on their own?</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="start">
     <div class="actions">
       <button id="copy" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></svg><span id="copyLabel">Copy prompt</span></button>
       <a id="open" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Open ChatGPT</a>
     </div>
-    <p id="notice" role="status"></p>
-  </section>
+    <p id="notice" role="status">Paste into ChatGPT, then describe something you did at work or on a project. No CV needed.</p>
+    <details id="instructions">
+      <summary id="preview">Read the prompt</summary>
+      <p id="prompt" tabindex="-1">Help me work out which jobs suit me. If I haven’t shared a CV or a story, ask for one example of something I did. Point out a strength I might overlook and show me the evidence. Ask one question at a time about my decisions and what I’d enjoy doing again. Compare two career paths, including one I might not have considered. Once you know my preferred location and priorities, check up to three openings on employers’ websites. Link to each one and explain what I’d do regularly, what fits and what to check. If you can’t browse, give me search terms. Use the attached guide if available. Keep personal details out of searches. I’ll submit applications myself.</p>
+    </details>
+  </div>
+
   <section class="guide" aria-labelledby="heading">
     <div>
-      <h2 id="heading">Want the full guide?</h2>
-      <p id="scope">Attach this optional text file in the same chat for help checking pay, comparing vacancies and drafting a tailored CV. It includes 19 references and runs no code.</p>
+      <h2 id="heading">Want help with a specific application?</h2>
+      <p id="scope">Attach this optional guide in the same chat to compare pay, tailor your CV and keep track of applications. The text file includes 19 references and runs no code.</p>
     </div>
     <a class="download" href="Job-Search-with-Receipts-ChatGPT-v3.2.0.txt" download>
       <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
