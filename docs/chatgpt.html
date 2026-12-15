@@ -8,13 +8,11 @@
   <title>Start with ChatGPT · Job Search with Receipts</title>
   <meta name="description" content="Turn one story from work into two career directions. Copy a prompt for ChatGPT or download the bilingual guide. No installation needed.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="What can a job search teach you about yourself?">
-  <meta property="og:description" content="Start with a story, explore what you want to do again and compare real roles in ChatGPT.">
-  <meta property="og:image" content="https://alfiezgx-dev.github.io/job-search-skills/career-card.png">
-  <meta property="og:image:alt" content="A trainer discovers they enjoy figuring out why people get stuck.">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="chatgpt.css?v=a2f04b1458">
-  <script defer src="chatgpt.js?v=6fef46e50b"></script>
+  <meta property="og:title" content="An Open-Source AI Toolkit for Career Discovery and Job Search">
+  <meta property="og:description" content="Find out what you want as you look for work. Find roles, tailor your CV and track applications.">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="chatgpt.css?v=d720415f04">
+  <script defer src="chatgpt.js?v=bf1587c998"></script>
 </head>
 <body>
 <header>
@@ -27,8 +25,8 @@
 <noscript><p>Expand the prompt to copy it manually. <a lang="zh-CN" href="https://github.com/alfiezgx-dev/job-search-skills/blob/main/README.zh-CN.md#用-chatgpt-开始">查看中文说明</a></p></noscript>
 <main>
   <section class="intro" aria-labelledby="title">
-    <h1 id="title"><span id="question">What can a job search teach you </span><em id="accent">about yourself?</em></h1>
-    <p id="lead">Use ChatGPT to spot strengths you take for granted and find jobs where you’d enjoy using them.</p>
+    <h1 id="title"><span id="opening">Find out</span> <em id="accent">what you want</em> <span id="closing">as you look for work.</span></h1>
+    <p id="lead">Find roles, tailor your CV and track applications.</p>
   </section>
 
   <section id="example" aria-labelledby="sample">
@@ -38,9 +36,9 @@
     </div>
     <div class="sheet">
       <fieldset id="choices" disabled>
-        <legend id="ask">Which part would you do again?</legend>
-        <label><input type="radio" name="task" value="design" checked><span id="design">Figure out why people get stuck</span></label>
-        <label><input type="radio" name="task" value="coach"><span id="coach">Coach people as they practise</span></label>
+        <legend id="ask">Which part did you enjoy most?</legend>
+        <label><input type="radio" name="task" value="design" checked><span id="design">Rewriting the confusing instructions.</span></label>
+        <label><input type="radio" name="task" value="coach"><span id="coach">Coaching people as they practised.</span></label>
       </fieldset>
       <div class="outcome" role="status" aria-atomic="true">
         <p class="label" id="resultLabel">A role to explore</p>
