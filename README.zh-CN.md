@@ -8,11 +8,13 @@
 
 求职有据是一套开源 AI 求职工具。它从这样的细节问起，帮你回顾自己做过的决定，在不同经历中发现习以为常的长处，想清楚哪些事还愿意继续做。带着这些认识，再去看招聘信息里每天要做的工作，判断哪些岗位值得尝试。
 
+**再找一轮时，哪些岗位值得花时间？** 按职责和不同职称搜索，核对雇主招聘编号和已有记录，再看岗位最关键的决定有没有做过、规模是否相当。[查看如何复查](GUIDE.zh-CN.md#重新搜索与核验)
+
 ## 用 ChatGPT 开始
 
 [复制中文口令](https://alfiezgx-dev.github.io/job-search-skills/chatgpt.html?lang=zh)，粘贴到 ChatGPT 新对话里，再讲一件你亲自做过决定的事。还没准备简历、没想好目标职位也能开始，无需安装。
 
-想用详细流程，可以[下载中英文指南（TXT，150 KB）](https://alfiezgx-dev.github.io/job-search-skills/Job-Search-with-Receipts-ChatGPT-v3.2.0.txt)，在 ChatGPT 里作为附件上传。如果浏览器直接显示了文字，请先保存文件。指南收录 v3.2.0 主流程及 19 份参考文档，供本次对话阅读，不会安装技能或运行 Python 脚本。
+想用详细流程，可以[下载中英文指南（TXT）](https://alfiezgx-dev.github.io/job-search-skills/Job-Search-with-Receipts-ChatGPT-v3.3.0.txt)，在 ChatGPT 里作为附件上传。如果浏览器直接显示了文字，请先保存文件。指南收录 v3.3.0 主流程及配套参考文档，供本次对话阅读，不会安装技能或运行 Python 脚本。
 
 > 请参考附件《求职有据》，从我的经历找出一个我可能低估的能力，说清依据。每次只问一个问题，帮我想清楚哪些工作还愿意再做。再按我的目标地区比较最多三个在招岗位，附上雇主官网的招聘链接。
 

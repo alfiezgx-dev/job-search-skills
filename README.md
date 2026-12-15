@@ -8,11 +8,13 @@ Job Search with Receipts is an open-source AI toolkit that helps you work out **
 
 Take the trainer in the example above. Suppose the best part of the job was spotting a confusing instruction, rewriting it and watching the next group get through the task unaided. That’s a reason to explore **learning design**. As you read job descriptions, ask yourself how much of the week you’d spend testing and improving training materials and how much you’d spend running workshops.
 
+**Searching again?** Look beyond familiar titles, check which vacancies you have already seen, and find out whether your strongest example covers the decisions you would own. [See how a rescan works](GUIDE.md#search-again-and-check-the-results)
+
 ## Start with ChatGPT
 
 [Copy a starter prompt](https://alfiezgx-dev.github.io/job-search-skills/chatgpt.html) and paste it into a new chat. Tell one short story about a decision you made. You can start without a CV, a job title or an installation.
 
-For the detailed workflow, [download the bilingual guide (TXT, 150 KB)](https://alfiezgx-dev.github.io/job-search-skills/Job-Search-with-Receipts-ChatGPT-v3.2.0.txt) and attach it in ChatGPT. If the file opens as text, save it from your browser. The guide contains the v3.2.0 instructions and 19 references. It works as reading material in that chat. It does not install a skill or run Python.
+For the detailed workflow, [download the bilingual guide (TXT)](https://alfiezgx-dev.github.io/job-search-skills/Job-Search-with-Receipts-ChatGPT-v3.3.0.txt) and attach it in ChatGPT. If the file opens as text, save it from your browser. The guide contains the v3.3.0 instructions and supporting references. It works as reading material in that chat. It does not install a skill or run Python.
 
 > Use the attached guide. Show me one strength I might overlook and the evidence for it. Ask one question at a time about what I want to do again. Then compare up to three vacancies in my preferred location and link to each employer's posting.
 

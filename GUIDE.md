@@ -26,6 +26,20 @@ Switch from designing trials to coaching. The same candidate can show evidence f
 
 Run `python3 benchmarks/weekly_work.py` from the project root to replay both choices offline. Add `--inputs trial` or `--inputs coach` to see the fictional records. The [development check](skills/job-search/references/assessment-format.md#what-the-person-would-practise) treats a preference and a deal breaker differently. A gap in a required qualification always stays visible.
 
+## Search again and check the results
+
+Try asking, “I decided how to staff the busiest shifts. Find roles where I could make similar decisions. Exclude my earlier applications and show me which part of the strongest match depends on an assumption.”
+
+[Search in waves](skills/job-search/references/search-waves.md) for familiar titles and other teams solving the same problem. Set aside some queries for employers you discover. [Check posting IDs and dates](skills/job-search/references/rescan.md) to separate recent openings, first discoveries, earlier holds and completed applications. [Challenge the evidence](skills/job-search/references/stress.md) for each defining duty. Choosing staffing levels across several sites may demand more than coordinating one shift.
+
+Keep all private files outside the project. The first command plans queries offline. The host searches and checks postings. The second command uses a completed trace, assessments and dated checks. The third compares gains and losses against independent labels.
+
+```sh
+python3 skills/job-search/scripts/discover.py lenses.json --budget 16
+python3 skills/job-search/scripts/review_pool.py trace.json assessments.json --records checks.json --stress
+python3 skills/job-search/scripts/compare_search.py before.json after.json labels.json --depth 5
+```
+
 ## Would you apply if you had time left?
 
 Imagine you built a tool to test appointment reminders. One job would let you decide when to send them. Another requires both designing release tests and installing the system at client sites. You want to own service decisions, but you would consider installation work. The employer accepts a test project and teaches installation.

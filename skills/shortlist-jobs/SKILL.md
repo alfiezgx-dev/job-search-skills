@@ -9,7 +9,11 @@ Return decisions the candidate can act on. Search and screening alone give no au
 
 ## Search and verify in separate passes
 
-For live search use [the market search workflow](references/market-search.md). Build a fresh employer list from the person's decisions and problems. Search by duty, by field and by newly discovered employers. Explore beyond familiar titles. Log every route and the point where it stopped. Limit the recommendations shown to the person separately from the discovery budget.
+For a new search or rescan, use [search waves](references/search-waves.md) and the [market workflow](references/market-search.md). Start with the decision the person wants to make and the cost of getting it wrong. Search across titles, public boards and unrestricted employer pages. Use `scripts/discover.py` for a limited English-language plan. Reserve a later wave for newly discovered employers, undercovered regions and alternate wording. Use [the sweep](references/market-format.md) for unfamiliar results. Keep searches, employer checks and personal screening separate.
+
+For a rescan, reconcile [the vacancy and earlier attempts](references/rescan.md). Use dated employer checks and prior observations with `review_pool.py --records`. Never recommend a tracked, closed or unresolved attempt again. Preserve a separate list of useful holds with the exact next check. Distinguish first discovery from a verified recent posting.
+
+For a serious shortlist, use [the decision stress test](references/stress.md) and the batch review with scope notes. Separate roles with direct evidence for the defining work from stretches and unchecked cases. Compare one assumption at a time. Keep a strong stretch when useful, flag the decisive gap and name the smallest check that would change the order. For a comparison of versions, report missed jobs alongside gains under matched budgets.
 
 - Keep a blind run isolated from earlier employers and decisions. Save the results before comparing them to a labeled set. For repeat searches keep both a fresh pass and a separate watchlist pass. Then reconcile every surviving listing against history. Check unsubmitted holds for changed conditions.
 - Use [the search trace](references/market-format.md) and [the work and qualification check](references/assessment-format.md) for new searches. Run the scripts locally when possible. The host performs the research and evidence mapping. If unavailable, preserve the same distinctions in prose. Retain the older weighted format for existing files and sensitivity tests.

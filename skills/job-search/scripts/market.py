@@ -343,7 +343,7 @@ def audit(trace, labels=None):
     queries, hits, ids = [], [], set()
     for i, query in enumerate(array(trace.get("queries"), "queries")):
         path = f"queries[{i}]"
-        record(query, path, "id lens query hits status scan")
+        record(query, path, "id lens query hits status scan area")
         qid = key_for(query.get("id"), path + ".id")
         check(qid not in ids, f"{path}.id repeats a query ID")
         ids.add(qid)
@@ -355,6 +355,8 @@ def audit(trace, labels=None):
         queries.append(dict(id=qid, status=status, lens=phrase(query.get("lens"), path + ".lens"),
                             query=phrase(query.get("query"), path + ".query"),
                             hits=len(results) if "hits" in query else None))
+        if "area" in query:
+            queries[-1]["area"] = phrase(query["area"], path + ".area")
         if "scan" in query:
             scan = query["scan"]
             record(scan, path + ".scan",

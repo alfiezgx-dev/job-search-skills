@@ -2,6 +2,8 @@
 
 Use these optional, offline helpers with private JSON files. The host performs the searches and checks pages. Keep the candidate's documents, employer correspondence, signed links and form data out of both queries and files. Only share public vacancy links and useful conclusions with the candidate.
 
+For a new search use [the two-pass planner](search-waves.md) with these inputs. Keep the original commands below for baseline comparisons.
+
 ## 1. Plan before searching
 
 Choose brief, common descriptions of work supported by the candidate's evidence. Omit names, rare identifying details, exact target titles, requisition numbers and held-out examples. Review all terms for privacy before searching. The helper cannot identify names reliably.
@@ -110,3 +112,14 @@ python3 scripts/market.py plan lenses.json --budget 12
 The example hosts are fictional. Choose real public sites for a live search. A budget limits the total number of planned queries. It rotates areas and varies the site used for each family. While both streams have entries, two family searches alternate with one exploratory search. Exploratory searches rotate among outcomes, adjacent work and capabilities. The context term stays out of these exploratory routes. With no hosts the family searches run across sites. The planner never fetches pages.
 
 The ratio is a starting point. With few queries, verify that each target area has a useful route. Without a budget the planner lists the full set in its original order, followed by any family searches. Keep query counts, available results per query and follow-up checks alongside comparisons.
+
+## Recheck the batch before recommending
+
+```sh
+python3 scripts/review_pool.py trace.json assessments.json --records checks.json --stress
+python3 scripts/review_pool.py trace.json assessments.json --records checks.json --review scope.json
+```
+
+Use the [dated checks](rescan.md) and [scope notes](stress.md). The first command finds evidence dependencies without scope notes. The second includes them. The batch keeps the stricter constraint when sources differ. Supply the verified employer URL on the exact trace group. A missing listing gate, an unresolved attempt or an earlier hold requires explicit resolution in an updated assessment. Never let a live page erase an earlier attempt. Assess each identity once.
+
+Use `queues` for preparation. Among primary roles, `supported` means every nominated defining duty has direct proof at comparable scope. A role with a wider, different, uncertain or indirectly supported defining duty is a `stretch`. Include all defining duties, even uncomfortable ones. Keep `scope_unchecked` separate until reviewed. Compare the flags even within a queue. Secondary roles retain their limits. Keep `verify`, `tracked` and `skip` outside recommendations. Never use the diagnostic screen that ignores history as the action list. Report how many checks still depend on a human reading of the employer's wording.

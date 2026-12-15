@@ -26,6 +26,20 @@
 
 在项目根目录运行 `python3 benchmarks/weekly_work.py` 可离线复现两种选择。加上 `--inputs trial` 或 `--inputs coach` 可查看虚构输入。[职责与目标对照](skills/job-search/references/assessment-format.md#what-the-person-would-practise)会区分个人偏好和必要条件，保留尚未核实的任职要求。
 
+## 重新搜索与核验
+
+从一句话开始，比如“我经常要决定高峰期怎样安排人员，想找一份还能做这种决策的工作。请查找我没投过的岗位，说明哪一项经历最能证明我能胜任，哪一个假设可能改变排序。”
+
+先按决策内容、常见职称和相邻领域[分两轮找岗位](skills/job-search/references/search-waves.md)，给新发现的雇主留出搜索次数。通过[招聘编号和日期](skills/job-search/references/rescan.md)区分新发布、刚发现、以前卡住和已经投过的机会。再用[证据检查](skills/job-search/references/stress.md)区分直接做过和需要跨场景迁移的岗位。没有可信的发布日期就保留未知。
+
+使用脚本时，把求职资料留在项目之外。第一条命令只生成公开查询，联网检索和岗位核验由助手执行。第二条需要已经记录的搜索结果、岗位评估和核实记录，第三条用独立样本对比两次搜索各自找到与遗漏的岗位。
+
+```sh
+python3 skills/job-search/scripts/discover.py lenses.json --budget 16
+python3 skills/job-search/scripts/review_pool.py trace.json assessments.json --records checks.json --stress
+python3 skills/job-search/scripts/compare_search.py before.json after.json labels.json --depth 5
+```
+
 ## 有时间就投，和最想争取的工作怎么分？
 
 假设你做过预约提醒的自动化测试。一份工作让你决定何时提醒用户，另一份要求设计上线测试，还要花大部分时间去客户现场安装系统。你更希望负责服务设计，也愿意尝试实施工作。第二家接受测试作品，并提供安装培训。

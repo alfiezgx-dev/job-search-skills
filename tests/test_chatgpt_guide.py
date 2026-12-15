@@ -6,13 +6,15 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 import threading
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGE = "https://alfiezgx-dev.github.io/job-search-skills/chatgpt.html"
-GUIDE = "Job-Search-with-Receipts-ChatGPT-v3.2.0.txt"
+ARCHIVE = "Job-Search-with-Receipts-ChatGPT-v3.2.0.txt"
+GUIDE = "Job-Search-with-Receipts-ChatGPT-v3.3.0.txt"
 DRIVER = """
 async function exercise(frame) {
   const win = frame.contentWindow
@@ -76,11 +78,24 @@ class ChatGPTGuideTests(unittest.TestCase):
             with self.subTest(name=name):
                 self.assertIn(f"]({PAGE}{query})", (ROOT / name).read_text(encoding="utf-8"))
 
-    def test_versioned_download(self):
+    def test_archived_download(self):
         # Pin the reviewed snapshot independently of subsequent edits to the skill.
-        data = (ROOT / "docs" / GUIDE).read_bytes()
+        data = (ROOT / "docs" / ARCHIVE).read_bytes()
         self.assertEqual(hashlib.sha256(data).hexdigest(),
                          "748439e3cfc022bca15faafccdbed4be1c3b833c1258fb3d6cc09ee084ed3309")
+
+    def test_versioned_download(self):
+        subprocess.run([sys.executable, str(ROOT / "examples/render_chatgpt.py"), "--check"],
+                       check=True, capture_output=True)
+        guide = (ROOT / "docs" / GUIDE).read_text(encoding="utf-8")
+        skill = ROOT / "skills/job-search"
+        main = (skill / "SKILL.md").read_text(encoding="utf-8")
+        references = set(re.findall(r"\]\((references/[^)#]+\.md)", main))
+        self.assertIn(f"及 {len(references)} 份参考文档", guide)
+        self.assertIn(f"and {len(references)} references", guide)
+        for path in ["SKILL.md", *sorted(references)]:
+            self.assertIn((skill / path).read_text(encoding="utf-8").rstrip(), guide)
+        self.assertTrue(guide.endswith((ROOT / "LICENSE").read_text(encoding="utf-8").rstrip() + "\n"))
         html = (ROOT / "docs/chatgpt.html").read_text(encoding="utf-8")
         downloads = re.findall(r"<a\b[^>]*\sdownload(?=[\s=>])[^>]*>", html)
         self.assertTrue(any(f'href="{GUIDE}"' in link for link in downloads), GUIDE)

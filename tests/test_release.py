@@ -67,6 +67,7 @@ class ReleaseTests(unittest.TestCase):
                                  'plan-card.png', 'plan-card-zh.png', 'career-card.png',
                                  'chatgpt.html', 'chatgpt.css', 'chatgpt.js', 'chatgpt-card.jpg',
                                  'Job-Search-with-Receipts-ChatGPT-v3.2.0.txt',
+                                 'Job-Search-with-Receipts-ChatGPT-v3.3.0.txt',
                                  'plan.html', 'plan.css', 'plan.js', 'plan-engine.js',
                                  'hour.html', 'hour.css', 'hour.js', 'hour-data.js',
                                  'interview.html', 'interview.css', 'interview.js'})

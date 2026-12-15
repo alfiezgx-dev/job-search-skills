@@ -60,6 +60,7 @@ __pycache__/
 !docs/plan.html
 !docs/chatgpt.html
 !docs/Job-Search-with-Receipts-ChatGPT-v3.2.0.txt
+!docs/Job-Search-with-Receipts-ChatGPT-v3.3.0.txt
 !examples/interview.json
 !examples/board.json
 !examples/pay.json
